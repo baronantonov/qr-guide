@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#05070c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #05070c;
@@ -40,13 +40,13 @@
 
     body {
       margin: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.58;
+      line-height: 1.54;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
     }
 
     /* Ambient layers */
@@ -768,27 +768,17 @@
     }
     /* Bottom zoom badge */
     .phone-zoom {
-      position: absolute;
-      right: 12px;
-      bottom: 14px;
-      z-index: 4;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(5, 8, 15, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #f8fafc;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      pointer-events: none;
-      opacity: 0.9;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      display: none;
     }
-    .phone-frame:hover .phone-zoom {
-      opacity: 1;
-      transform: scale(1.05);
+    .zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cyan);
+      cursor: pointer;
     }
     .phone-frame img {
       display: block;
@@ -1067,7 +1057,7 @@
     }
 
     @media (max-width: 780px) {
-      body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+      body { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
       .nav-desktop { display: none; }
       .bottom-nav { display: flex; }
       .toast { bottom: calc(86px + env(safe-area-inset-bottom)); font-size: 13px; padding: 10px 16px; }
@@ -1096,14 +1086,17 @@
         line-height: 1.25;
       }
 
-      /* Fit comparison table cleanly inside mobile width */
+      /* Fit comparison table cleanly inside mobile width (zero micro-scroll) */
       .cmp-table {
         min-width: 0;
+        width: 100%;
+        table-layout: fixed;
         font-size: 12px;
       }
       .cmp-table th, .cmp-table td {
-        padding: 10px 7px;
+        padding: 9px 5px;
         vertical-align: top;
+        word-wrap: break-word;
       }
 
       .step {
@@ -1438,7 +1431,7 @@
                 </div>
               </div>
             </div>
-            <div class="shot-cap"><b>Bitget Wallet:</b> копируем адрес сети BNB Chain (BEP-20)</div>
+            <div class="shot-cap"><b>Bitget Wallet:</b> копируем адрес сети BNB Chain (BEP-20) · <span style="color:var(--cyan);">нажми, чтобы увеличить</span></div>
           </div>
           <div class="alert">
             <strong class="head"><svg class="ico ico-inline ico-red"><use href="#i-alert"/></svg>Только сеть BNB Smart Chain (BEP-20)</strong>
@@ -1499,7 +1492,7 @@
                 </div>
               </div>
             </div>
-            <div class="shot-cap"><b>whitebird.io:</b> Multitransfer · сеть BEP-20 · внешний адрес · применён промокод <code>baronantonov</code> (курс для примера).</div>
+            <div class="shot-cap"><b>whitebird.io:</b> Multitransfer · BEP-20 · внешний адрес · промокод <code>baronantonov</code> · <span style="color:var(--cyan);">нажми, чтобы увеличить</span></div>
           </div>
         </div>
       </article>
@@ -1632,14 +1625,14 @@
       <p>Больше энергии — больше свежих и честных гайдов.</p>
       <a class="btn btn-donate" href="https://t.me/tribute/app?startapp=dOq2" target="_blank" rel="noopener">ПОДДЕРЖАТЬ</a>
 
-      <div style="margin:24px auto 0;max-width:460px;text-align:left;padding:16px;border-radius:16px;background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.12);">
+      <div style="margin:24px auto 0;max-width:560px;text-align:left;padding:16px;border-radius:16px;background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.12);">
         <div style="font-size:13.5px;font-weight:700;color:#fff;margin-bottom:6px;">Или заодно проверь, как работает перевод между кошельками</div>
         <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;line-height:1.45;">
           Отправить → Криптовалюту → <strong>USDT</strong> → сеть <strong>BNB Chain (BEP-20)</strong> → вставь адрес:
         </div>
-        <div class="promo-row" style="gap:8px;">
-          <span class="promo-code" style="font-size:12px;word-break:break-all;line-height:1.35;">0x04Ae1D284AED43a0A9a50F9AF32b433996d47542</span>
-          <button class="copy-btn" type="button" data-copy="0x04Ae1D284AED43a0A9a50F9AF32b433996d47542">Копировать</button>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="promo-code" style="font-size:12px;background:rgba(0,0,0,0.34);border:1px dashed rgba(255,255,255,0.2);border-radius:11px;padding:10px 12px;word-break:break-all;line-height:1.4;text-align:center;">0x04Ae1D284AED43a0A9a50F9AF32b433996d47542</div>
+          <button class="copy-btn" type="button" data-copy="0x04Ae1D284AED43a0A9a50F9AF32b433996d47542" style="width:100%;">Копировать адрес</button>
         </div>
       </div>
 
@@ -1695,21 +1688,21 @@
     );
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-    // Reliable scroll-spy for mobile bottom nav
+    // Reliable scroll-spy for mobile bottom nav (none highlighted inside Hero)
     const navLinks = Array.from(document.querySelectorAll(".bottom-nav a"));
     const navTargets = navLinks.map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) })).filter((t) => t.el);
     const updateActiveNav = () => {
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
-      let active = navTargets[0];
+      let active = null;
       if (atBottom) {
         active = navTargets[navTargets.length - 1];
       } else {
-        const marker = window.scrollY + window.innerHeight * 0.3;
+        const marker = window.scrollY + window.innerHeight * 0.32;
         for (const t of navTargets) {
           if (t.el.offsetTop <= marker) active = t;
         }
       }
-      navLinks.forEach((a) => a.classList.toggle("active", active && a === active.link));
+      navLinks.forEach((a) => a.classList.toggle("active", Boolean(active && a === active.link)));
     };
     window.addEventListener("scroll", updateActiveNav, { passive: true });
     updateActiveNav();
