@@ -1472,12 +1472,43 @@
     }
     /* === UNIFIED TYPOGRAPHIC GRADE SYSTEM === */
     /* Grade 1: Hero h1 | Grade 2: Section h2 & donate h3 | Grade 3: Step h3 | Grade 4: Card/Spoiler/Alert titles */
+    .section-head {
+      margin: 60px 0 22px;
+      padding: 0 2px;
+    }
+    .eyebrow {
+      margin-bottom: 9px;
+      display: block;
+    }
+    h2 {
+      gap: 11px !important;
+      margin: 0 0 11px !important;
+    }
+    h2 .ico-h2,
+    h2 .wb-mark {
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 11px !important;
+      padding: 6px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      box-sizing: border-box;
+      margin: 0 !important;
+    }
+    h2 .wb-mark {
+      padding: 0 !important;
+      border-color: rgba(125, 211, 252, 0.35);
+    }
+    .section-sub {
+      line-height: 1.6 !important;
+      margin-top: 2px;
+    }
     .donate-card h3 {
       font-size: clamp(22px, 4.4vw, 28px);
       font-weight: 800;
       line-height: 1.22;
       letter-spacing: -0.02em;
-      margin: 0 0 8px;
+      margin: 0 0 10px;
     }
     .panel > strong,
     .alert strong.head,
@@ -1497,14 +1528,20 @@
     .alert,
     .pay-desc {
       font-size: 13px;
-      line-height: 1.52;
+      line-height: 1.54;
     }
     @media (max-width: 780px) {
+      .section-head {
+        margin: 46px 0 18px;
+      }
+      .eyebrow {
+        margin-bottom: 8px;
+      }
       h2, .donate-card h3 {
-        font-size: 21px;
+        font-size: 20px;
         font-weight: 800;
         line-height: 1.22;
-        margin-bottom: 8px;
+        margin-bottom: 10px !important;
       }
       .step-head h3 {
         font-size: 17px;
@@ -1522,11 +1559,11 @@
       }
       .section-sub {
         font-size: 13px;
-        line-height: 1.52;
+        line-height: 1.58 !important;
       }
       .step-body p {
         font-size: 14px;
-        line-height: 1.56;
+        line-height: 1.58;
       }
       .step-list li,
       .checklist li,
@@ -1534,7 +1571,7 @@
       .alert,
       .pay-desc {
         font-size: 13px;
-        line-height: 1.52;
+        line-height: 1.54;
       }
     }
 
