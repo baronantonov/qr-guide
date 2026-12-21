@@ -1127,27 +1127,31 @@
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 6px 16px rgba(0, 102, 255, 0.36);
       vertical-align: -0.35em;
-      margin-right: 7px;
+      margin-right: 8px;
       flex-shrink: 0;
     }
-    .wb-mark svg { width: 18px; height: 18px; }
+    .wb-mark img, .ico-node.wb-node img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
     .pay-name-row {
       display: inline-flex;
       align-items: center;
       gap: 7px;
     }
     .ico-node.wb-node {
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      border-color: rgba(125, 211, 252, 0.45);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      padding: 0;
+      overflow: hidden;
+      border-color: rgba(125, 211, 252, 0.35);
+      box-shadow: 0 6px 16px rgba(0, 102, 255, 0.36);
     }
 
     @media (max-width: 780px) {
@@ -1248,7 +1252,6 @@
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
     <symbol id="i-sim" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><rect x="8" y="13" width="8" height="6" rx="1"/></symbol>
     <symbol id="i-trending" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
-    <symbol id="i-whitebird" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.5 6.8c-1.8-.9-3.9-.8-5.6.2-1.2.7-2.2 1.8-2.9 3-1.4-1.6-3.7-2.4-6-2.1 1.6 1.2 2.7 2.8 3.1 4.6-1.9.3-3.7 1.1-5.1 2.4 2.4.6 4.8.3 6.9-.7 1.1 1.8 2.9 3.1 5 3.6-1.1-1.3-1.6-3-1.4-4.7 1.8-1 3.9-1.1 5.8-.3-.5-1.4-1.4-2.6-2.5-3.4.9-.8 2-1.7 2.7-2.6z"/></symbol>
     <!-- Crisp vector country flags -->
     <symbol id="f-id" viewBox="0 0 24 16"><rect width="24" height="8" fill="#e11d48"/><rect y="8" width="24" height="8" fill="#f8fafc"/></symbol>
     <symbol id="f-vn" viewBox="0 0 24 16"><rect width="24" height="16" fill="#da251d"/><polygon points="12,3.4 13.1,6.9 16.8,6.9 13.8,9 14.9,12.5 12,10.3 9.1,12.5 10.2,9 7.2,6.9 10.9,6.9" fill="#ffde00"/></symbol>
@@ -1299,7 +1302,7 @@
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-node">
-            <span class="ico-node wb-node"><svg><use href="#i-whitebird"/></svg></span>
+            <span class="ico-node wb-node"><img src="assets/whitebird-favicon.png" alt="WhiteBird" /></span>
             <div class="title">WhiteBird</div>
             <div class="sub">Обмен в USDT</div>
           </div>
@@ -1374,7 +1377,7 @@
     <!-- 3. WHY NOT P2P -->
     <div class="section-head reveal" id="compare">
       <div class="eyebrow">Коротко о главном</div>
-      <h2><span class="wb-mark"><svg viewBox="0 0 24 24"><use href="#i-whitebird"/></svg></span>Почему WhiteBird, а не P2P</h2>
+      <h2><span class="wb-mark"><img src="assets/whitebird-favicon.png" alt="WhiteBird" /></span>Почему WhiteBird, а не P2P</h2>
       <p class="section-sub"><strong>WhiteBird</strong> — один из крупнейших регулируемых криптообменников в СНГ (резидент ПВТ Беларуси). Это не серый бот-однодневка, а крупная лицензированная площадка с официальными платёжными шлюзами и прозрачными условиями.</p>
     </div>
 
@@ -1468,7 +1471,7 @@
       <article class="step reveal">
         <div class="step-num">1</div>
         <div class="step-body">
-          <h3><span class="wb-mark" style="width:24px;height:24px;border-radius:7px;vertical-align:-0.25em;"><svg viewBox="0 0 24 24" style="width:15px;height:15px;"><use href="#i-whitebird"/></svg></span>Регистрация и проверка паспорта (KYC) в WhiteBird</h3>
+          <h3><span class="wb-mark" style="width:24px;height:24px;border-radius:7px;vertical-align:-0.25em;"><img src="assets/whitebird-favicon.png" alt="WhiteBird" /></span>Регистрация и проверка паспорта (KYC) в WhiteBird</h3>
           <p>
             Открой <a href="https://whitebird.io/signup?refid=P3SmMhf8udW53q" target="_blank" rel="noopener">сайт WhiteBird (регистрация)</a> и пройди KYC (проверку паспорта). В будни с чёткими фото аппрувят за <strong>10–30 минут — пару часов</strong> (в выходные/при нагрузке — <strong>до 24–72 часов</strong>).
           </p>
