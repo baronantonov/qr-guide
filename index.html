@@ -4,303 +4,722 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Survival Guide 2026 — Оплата по QR за границей из рублей</title>
+  <meta name="description" content="Актуальный пошаговый гайд 2026: как пополнить Bitget Wallet с российской карты через WhiteBird (Multitransfer 0%, МТС Банк, СБП) и платить по QR за границей без P2P и риска 161-ФЗ." />
+  <meta property="og:title" content="Survival Guide 2026 — Оплата по QR за границей из рублей" />
+  <meta property="og:description" content="Пошаговая инструкция с промокодами и актуальными нюансами по санкциям, KYC и комиссиям. Обновлено в декабре 2026." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#07090e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0e14;
-      --surface: #121722;
-      --surface-2: #171e2c;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #eef2f7;
-      --muted: #9aa6b8;
-      --accent: #38bdf8;
-      --accent-2: #a78bfa;
-      --green: #22c55e;
-      --green-bg: rgba(34, 197, 94, 0.1);
-      --green-border: rgba(34, 197, 94, 0.35);
-      --red: #f87171;
-      --red-bg: rgba(248, 113, 113, 0.1);
-      --red-border: rgba(248, 113, 113, 0.35);
-      --amber: #fbbf24;
-      --amber-bg: rgba(251, 191, 36, 0.1);
-      --amber-border: rgba(251, 191, 36, 0.35);
+      --bg: #06080d;
+      --bg-soft: #0b0f18;
+      --surface: rgba(15, 20, 32, 0.78);
+      --surface-solid: #101624;
+      --surface-2: rgba(22, 29, 46, 0.85);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f6fc;
+      --text-soft: #cbd5e1;
+      --muted: #8fa0b8;
+      --cyan: #22d3ee;
+      --indigo: #6366f1;
+      --violet: #a78bfa;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #f43f5e;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background:
-        radial-gradient(900px 500px at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
-        radial-gradient(800px 500px at 85% 0%, rgba(167, 139, 250, 0.12), transparent 60%),
-        var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background:
+        radial-gradient(60vw 45vh at 12% -5%, rgba(34, 211, 238, 0.16), transparent 62%),
+        radial-gradient(55vw 45vh at 88% 4%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(45vw 40vh at 50% 95%, rgba(16, 185, 129, 0.09), transparent 60%);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse 80% 55% at 50% 10%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 10%, #000 30%, transparent 100%);
+    }
+
+    /* Top progress bar & sticky nav */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--violet));
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+      transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 3px;
+      z-index: 90;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 8, 13, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.8);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .container {
-      max-width: 860px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 36px 20px 80px;
     }
 
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
+    /* Hero */
+    .hero {
+      padding: 40px 0 28px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      margin-bottom: 18px;
+      color: #67e8f9;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.12);
+      margin-bottom: 22px;
+    }
+
+    .pill-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(34, 211, 238, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
     }
 
     h1 {
-      font-size: clamp(28px, 4.8vw, 44px);
-      line-height: 1.15;
-      margin: 0 0 18px;
-      font-weight: 800;
-      background: linear-gradient(120deg, #ffffff 10%, #7dd3fc 55%, #c4b5fd 100%);
+      font-size: clamp(32px, 5.4vw, 54px);
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+      margin: 0 auto 20px;
+      max-width: 820px;
+      background: linear-gradient(125deg, #ffffff 8%, #a5f3fc 48%, #c4b5fd 88%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .lead {
-      font-size: 17px;
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 18.5px);
       color: var(--muted);
-      margin: 0 0 14px;
+      max-width: 680px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
     }
 
-    .updated-note {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-
-    h2 {
-      font-size: 24px;
-      margin: 46px 0 8px;
-      line-height: 1.25;
-      font-weight: 750;
-    }
-
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-top: 46px;
-      margin-bottom: 4px;
-    }
-
-    .eyebrow + h2 { margin-top: 0; }
-
-    .section-sub {
-      color: var(--muted);
-      margin: 0 0 20px;
-      font-size: 15px;
-    }
-
-    .callout {
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin: 22px 0;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .callout-title {
-      font-weight: 750;
-      margin: 0 0 8px;
-      font-size: 16px;
-    }
-
-    .callout p { margin: 0 0 8px; }
-    .callout p:last-child { margin-bottom: 0; }
-
-    .callout.red {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-    }
-    .callout.red .callout-title { color: #fca5a5; }
-
-    .callout.amber {
-      background: var(--amber-bg);
-      border-color: var(--amber-border);
-    }
-    .callout.amber .callout-title { color: #fcd34d; }
-
-    .callout.green {
-      background: var(--green-bg);
-      border-color: var(--green-border);
-    }
-    .callout.green .callout-title { color: #86efac; }
-
-    .callout.cyan {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-    .callout.cyan .callout-title { color: #7dd3fc; }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .card h3 {
-      font-size: 16px;
-      margin: 0 0 8px;
-      color: var(--text);
-    }
-
-    .card p {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .timeline {
+    .hero-cta {
       display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .step {
-      position: relative;
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-    }
-
-    .step-num {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(167, 139, 250, 0.25));
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #fff;
-    }
-
-    .step h3 {
-      margin: 2px 0 10px;
-      font-size: 20px;
-      font-weight: 750;
-    }
-
-    .step p {
-      margin: 0 0 10px;
-      color: #d6dde8;
-      font-size: 15px;
-    }
-
-    .step ul {
-      margin: 8px 0 12px;
-      padding-left: 18px;
-      color: #d6dde8;
-      font-size: 15px;
-    }
-
-    .step li { margin-bottom: 6px; }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.92em;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 2px 7px;
-      border-radius: 6px;
-      color: #e0f2fe;
-    }
-
-    .kv-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .kv {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .kv-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-
-    .kv-val {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 12px;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 14px;
       font-weight: 700;
       font-size: 15px;
       text-decoration: none !important;
-      transition: transform 0.15s ease, filter 0.15s ease;
-      margin: 6px 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background 0.18s ease;
     }
 
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn:active { transform: translateY(0); }
 
     .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      background: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
       color: #ffffff;
-      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
+      box-shadow: 0 12px 32px rgba(6, 182, 212, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
     }
 
     .btn-donate {
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
       color: #ffffff;
-      box-shadow: 0 0 28px rgba(245, 158, 11, 0.35);
-      padding: 14px 30px;
+      padding: 15px 34px;
+      font-size: 15px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 0 36px rgba(245, 158, 11, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .stat {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+    }
+
+    .stat-val {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Section headings */
+    .section-head {
+      margin: 58px 0 22px;
+      scroll-margin-top: 76px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: clamp(24px, 3.2vw, 31px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin: 0;
+      font-size: 15.5px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .callout-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 750;
+      font-size: 15.5px;
+      margin: 0 0 8px;
+    }
+
+    .callout p {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: var(--text-soft);
+    }
+
+    .callout p:last-child { margin-bottom: 0; }
+
+    .callout.red {
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.12), rgba(244, 63, 94, 0.05));
+      border-color: rgba(244, 63, 94, 0.36);
+    }
+    .callout.red .callout-title { color: #fda4af; }
+
+    .callout.amber {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0.04));
+      border-color: rgba(245, 158, 11, 0.36);
+    }
+    .callout.amber .callout-title { color: #fcd34d; }
+
+    .callout.green {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.13), rgba(16, 185, 129, 0.04));
+      border-color: rgba(16, 185, 129, 0.36);
+    }
+    .callout.green .callout-title { color: #6ee7b7; }
+
+    .callout.cyan {
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.12), rgba(34, 211, 238, 0.04));
+      border-color: rgba(34, 211, 238, 0.34);
+    }
+    .callout.cyan .callout-title { color: #67e8f9; }
+
+    /* Basics cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-card h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 750;
+    }
+
+    .glass-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Timeline steps */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 18px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .step:hover {
+      border-color: rgba(34, 211, 238, 0.28);
+    }
+
+    .step-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(99, 102, 241, 0.35));
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.16);
+    }
+
+    .step-body h3 {
+      margin: 2px 0 10px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .step-body p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--text-soft);
+    }
+
+    .clean-list {
+      margin: 10px 0 14px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14.5px;
+      color: var(--text-soft);
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+    }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2px 8px;
+      border-radius: 7px;
+      color: #a5f3fc;
+    }
+
+    /* Copy promo box */
+    .promo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    .promo-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
       letter-spacing: 0.04em;
     }
 
+    .copy-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(34, 211, 238, 0.18);
+      border-color: rgba(34, 211, 238, 0.5);
+    }
+
+    .copy-btn.copied {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.6);
+      color: #6ee7b7;
+    }
+
+    /* Payment method cards */
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .pay-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pay-card.recommended {
+      border-color: rgba(16, 185, 129, 0.48);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), rgba(22, 29, 46, 0.85));
+    }
+
+    .pay-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pay-name {
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .pay-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+
+    .pay-badge.neutral {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-soft);
+    }
+
+    .pay-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* KV summary */
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .kv {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .kv-label { font-size: 11.5px; color: var(--muted); margin-bottom: 2px; }
+    .kv-val { font-size: 13.5px; font-weight: 700; color: #fff; }
+
+    /* Phone mockup screenshots */
+    .shot-single {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0 8px;
+    }
+
+    .shot-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 20px 0 8px;
+    }
+
+    .phone-frame {
+      position: relative;
+      background: linear-gradient(180deg, #1b2234, #0d121d);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      cursor: zoom-in;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      max-width: 310px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .phone-frame:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(34, 211, 238, 0.55);
+    }
+
+    .phone-notch {
+      width: 68px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      margin: 2px auto 8px;
+    }
+
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 19px;
+      background: #0b0e14;
+    }
+
+    .shot-caption {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 9px;
+      line-height: 1.4;
+    }
+
+    .shot-caption span {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Countries grid */
     .countries {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin: 14px 0 6px;
+      margin: 16px 0 6px;
     }
 
     .country {
@@ -310,240 +729,426 @@
       gap: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 14px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .country:hover {
+      border-color: rgba(34, 211, 238, 0.38);
+      transform: translateX(2px);
     }
 
     .country-main {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 14.5px;
     }
 
     .cc {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 22px;
-      border-radius: 5px;
+      width: 30px;
+      height: 23px;
+      border-radius: 6px;
       font-size: 11px;
       font-weight: 800;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: #67e8f9;
     }
 
     .qr-tag {
       font-size: 11px;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.05);
-      padding: 2px 8px;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
       white-space: nowrap;
     }
 
     .qr-tag.beta {
+      background: rgba(245, 158, 11, 0.15);
       color: #fcd34d;
-      background: rgba(251, 191, 36, 0.12);
     }
 
-    .feature-box {
-      background: linear-gradient(180deg, rgba(18, 23, 34, 0.96), rgba(14, 19, 29, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 20px;
-      padding: 24px;
-      margin-top: 16px;
+    /* Feature cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
 
-    .feature-item {
-      margin-bottom: 14px;
-      font-size: 15px;
-      color: #d6dde8;
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
     }
-    .feature-item:last-child { margin-bottom: 0; }
 
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Donate card */
     .donate-card {
-      margin-top: 38px;
+      margin-top: 52px;
       text-align: center;
-      padding: 30px 22px;
-      border-radius: 20px;
-      background: radial-gradient(500px 220px at 50% 0%, rgba(245, 158, 11, 0.16), transparent 70%), var(--surface);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 40px 26px;
+      border-radius: 26px;
+      background:
+        radial-gradient(500px 220px at 50% 0%, rgba(245, 158, 11, 0.22), transparent 72%),
+        var(--surface);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: var(--shadow);
     }
 
     .donate-card h3 {
-      margin: 0 0 6px;
-      font-size: 22px;
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .donate-card p {
-      margin: 0 0 18px;
+      margin: 0 0 22px;
       color: var(--muted);
+      font-size: 15.5px;
     }
 
     footer {
-      margin-top: 34px;
+      margin-top: 38px;
       text-align: center;
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    @media (max-width: 700px) {
-      .grid-3, .kv-grid, .countries { grid-template-columns: 1fr; }
-      .step { grid-template-columns: 1fr; }
-      .step-num { width: 36px; height: 36px; }
+    /* Lightbox modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(3, 5, 10, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 20, 32, 0.85);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .stats, .kv-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .pay-grid, .features-grid, .countries, .shot-pair { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 1fr; padding: 20px; gap: 14px; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="badge">SURVIVAL GUIDE 2026 • ОБНОВЛЕНО</div>
-    <h1>Как расплачиваться по QR за границей из рублей — без P2P и риска 161-ФЗ</h1>
-    <p class="lead">
-      Пошаговый гайд для новичков и экспатов: как пополнить некастодиальный криптокошелёк с российской карты через регулируемый обменник и оплачивать покупки по QR за границей без банковских карт и P2P-треугольников.
-    </p>
-    <p class="updated-note">Актуально на декабрь 2026 года • Все ключевые нюансы по санкциям, комиссиям и KYC обновлены.</p>
+  <div class="bg-aurora"></div>
+  <div class="bg-grid"></div>
 
-    <div class="callout red">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span>Survival Guide 2026</a>
+      <nav class="nav-links">
+        <a href="#basics">База</a>
+        <a href="#prep">Подготовка</a>
+        <a href="#exchange">Обмен</a>
+        <a href="#countries">Страны</a>
+        <a href="#features">Плюсы</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="pill"><span class="pill-pulse"></span>Survival Guide 2026 · Обновлено в декабре</div>
+      <h1>Оплата по QR за границей из рублей — без P2P и риска 161-ФЗ</h1>
+      <p class="hero-sub">
+        Рабочий пошаговый гайд для новичков и экспатов: как пополнить некастодиальный криптокошелёк с российской карты и платить в кафе и магазинах за границей через QR-коды.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#prep">Начать настройку →</a>
+        <a class="btn btn-secondary" href="https://t.me/WhiteBirdBot/?startapp=P3SmMhf8udW53q" target="_blank" rel="noopener">Открыть WhiteBird</a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-val">~24 ч</div>
+          <div class="stat-lbl">Аппрув KYC заранее</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">0%</div>
+          <div class="stat-lbl">Перевод Multitransfer</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">10 стран</div>
+          <div class="stat-lbl">Оплата QR в Bitget</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">~3 мин</div>
+          <div class="stat-lbl">Повторный обмен</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REALITY CALLOUT -->
+    <div class="callout red reveal">
       <div class="callout-title">☠️ Суровая реальность 2026 года</div>
       <p>
-        Классический P2P сейчас — это русская рулетка с двумя патронами. Первый — блокировки от банков по <strong>115-ФЗ</strong> и попадание в базу дропперов ЦБ по <strong>161-ФЗ</strong> из-за «треугольников» и чужих денег. Второй — жёсткий AML-контроль на централизованных биржах (CEX), которые маркируют монеты из РФ/РБ-контура как санкционные.
+        Классический P2P сейчас — это русская рулетка с двумя патронами. Первый — блокировки от банков по <strong>115-ФЗ</strong> и попадание в базу дропперов ЦБ по <strong>161-ФЗ</strong> из-за «треугольников». Второй — жёсткий AML-контроль на централизованных биржах (CEX), которые маркируют крипту из РФ/РБ-контура как санкционную.
       </p>
       <p>
-        <strong>Важное обновление про WhiteBird:</strong> 23 июля 2026 года ЕС включил платформу WhiteBird в <strong>21-й пакет санкций</strong>. Для пользователей из РФ/РБ обменник продолжает работать, но международные AML-сканеры помечают связанные с ним адреса как высокий риск. Поэтому выводим монеты <strong>только на свой некастодиальный кошелёк</strong> и не отправляем их напрямую на строгие CEX (Binance, Bybit и др.).
+        <strong>Важное обновление про WhiteBird:</strong> 23 июля 2026 года ЕС включил платформу в <strong>21-й пакет санкций</strong>. Для пользователей из РФ/РБ обменник продолжает работать, но международные AML-сканеры помечают связанные с ним адреса как высокий риск. Поэтому выводим монеты <strong>только на свой некастодиальный кошелёк</strong> и не отправляем их напрямую на строгие CEX (Binance, Bybit и др.).
       </p>
     </div>
 
-    <h2>💡 Заметки для новичков (база)</h2>
-    <p class="section-sub">Если вы до этого видели крипту только на картинках — прочитайте эти 3 пункта, чтобы не потерять деньги:</p>
-    <div class="grid-3">
-      <div class="card">
-        <h3>🔄 Что такое P2P</h3>
-        <p>Покупка крипты напрямую у другого человека. Вы переводите ему рубли на карту, он вам — монеты. Минус: вы не знаете происхождение ни его рублей, ни его крипты — отсюда блокировки по 161-ФЗ и AML.</p>
+    <!-- BASICS -->
+    <div class="section-head reveal" id="basics">
+      <div class="eyebrow">Перед стартом</div>
+      <h2>💡 Заметки для новичков (база)</h2>
+      <p class="section-sub">Три коротких правила, чтобы ваши деньги не улетели в пустоту:</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="glass-card">
+        <div class="icon-box">🔄</div>
+        <h3>Что такое P2P</h3>
+        <p>Покупка крипты напрямую у человека. Вы кидаете рубли на чужую карту, он вам — монеты. Минус: неизвестно происхождение ни его рублей, ни его крипты — отсюда баны по 161-ФЗ и AML.</p>
       </div>
-      <div class="card">
-        <h3>🛤️ Сеть токена (USDT)</h3>
+      <div class="glass-card">
+        <div class="icon-box">🛤️</div>
+        <h3>Сеть токена (USDT)</h3>
         <p>USDT — цифровой доллар, которому нужны «рельсы» (блокчейн-сети: TRC-20, ERC-20, BEP-20). Монета одна, а сети разные — отличаются скоростью и комиссиями.</p>
       </div>
-      <div class="card">
-        <h3>☠️ Совпадение сетей</h3>
-        <p>Адрес кошелька выбирается строго под конкретную сеть. Отправите через BEP-20 на адрес TRC-20 — деньги можно потерять. Кнопки «отменить» в блокчейне нет.</p>
+      <div class="glass-card">
+        <div class="icon-box">☠️</div>
+        <h3>Совпадение сетей</h3>
+        <p>Адрес создаётся строго под конкретную сеть. Отправите BEP-20 на адрес TRC-20 — монеты можно потерять навсегда. Кнопки «отменить» в блокчейне нет.</p>
       </div>
     </div>
 
-    <div class="eyebrow">Делаем заранее (занимает около суток)</div>
-    <h2>⚙️ Этап подготовки</h2>
+    <!-- PREP -->
+    <div class="section-head reveal" id="prep">
+      <div class="eyebrow">Делаем заранее · около суток</div>
+      <h2>⚙️ Этап подготовки</h2>
+      <p class="section-sub">Настраивается один раз — дальше обмен занимает пару минут.</p>
+    </div>
 
     <div class="timeline">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div>
+      <!-- STEP 1 -->
+      <article class="step reveal">
+        <div class="step-badge">1</div>
+        <div class="step-body">
           <h3>Регистрация и KYC в WhiteBird</h3>
           <p>
             Переходим в <a href="https://t.me/WhiteBirdBot/?startapp=P3SmMhf8udW53q" target="_blank" rel="noopener">Telegram-бот WhiteBird</a>, создаём аккаунт и проходим верификацию (KYC). Обычно аппрувят в течение суток — без этого обмены недоступны.
           </p>
-          <ul>
-            <li><strong>Регистрируйтесь по российскому паспорту</strong> — даже если давно не живёте в РФ. Так проще всего подтвердить резидентство пропиской в РФ и избежать лишних вопросов на проверке.</li>
+          <ul class="clean-list">
+            <li><strong>Регистрируйтесь по российскому паспорту</strong> — даже если давно не живёте в РФ. Так проще всего подтвердить «резидентство» пропиской в РФ и быстрее пройти проверку.</li>
             <li><strong>Совпадение данных:</strong> паспорт должен совпадать с аккаунтом вашего банка. Номер телефона желательно указать тот же, что и в СБП.</li>
             <li><strong>Только личная карта:</strong> использовать можно только свою банковскую карту.</li>
           </ul>
           <div class="callout green">
-            <div class="callout-title">🎁 Бонус на первый обмен</div>
-            <p>При регистрации по ссылке и вводе промокода <code>baronantonov</code> на первый обмен даётся <strong>−50% на комиссию сервиса</strong>.</p>
+            <div class="callout-title">🎁 Скидка −50% на комиссию первого обмена</div>
+            <p>Регистрируйтесь по ссылке выше и введите промокод на первый обмен:</p>
+            <div class="promo-bar">
+              <span class="promo-code">baronantonov</span>
+              <button class="copy-btn" type="button" data-copy="baronantonov">Копировать код</button>
+            </div>
           </div>
           <div class="callout amber">
-            <div class="callout-title">⚠️ Про «анонимность» и налоги/115-ФЗ</div>
-            <p>Эта схема — <strong>не анонимная</strong>, потому что обменник проходит полный KYC по паспорту и личной карте. Её задача — уйти от P2P и риска 161-ФЗ. При регулярных крупных переводах банки (включая МТС Банк) всё равно могут запросить пояснения по 115-ФЗ.</p>
+            <div class="callout-title">⚠️ Честно про «анонимность» и 115-ФЗ</div>
+            <p>Схема <strong>не анонимная</strong>: WhiteBird требует полный KYC по паспорту и личной карте. Её плюс — уход от P2P и риска 161-ФЗ. При регулярных крупных переводах банк всё равно может запросить пояснения по 115-ФЗ.</p>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="step">
-        <div class="step-num">2</div>
-        <div>
+      <!-- STEP 2 -->
+      <article class="step reveal">
+        <div class="step-badge">2</div>
+        <div class="step-body">
           <h3>Создание кошелька Bitget Wallet</h3>
           <p>
-            Создаём некастодиальный кошелёк и надёжно сохраняем сид-фразу в офлайне (на бумаге, не в облаке и не в скриншотах). Создавайте кошелёк по кнопке ниже — это привяжет реферальные бонусы:
+            Создаём некастодиальный кошелёк и обязательно сохраняем сид-фразу в офлайне (на бумаге — не в заметках и не в облаке). Создавайте кошелёк по кнопке ниже, чтобы привязать реферальные бонусы:
           </p>
-          <a class="btn btn-primary" href="https://web3.bitget.com/share/1W45GU" target="_blank" rel="noopener">Создать кошелёк Bitget Wallet →</a>
-          <p style="margin-top:10px;">
-            Путь для ввода кода: <code>Профиль → Настройки → Рефералы</code><br />
-            Ваш код: <code>baronantonov</code>
+          <p>
+            <a class="btn btn-primary" href="https://web3.bitget.com/share/1W45GU" target="_blank" rel="noopener">Создать кошелёк Bitget Wallet →</a>
           </p>
+          <p>Путь для ввода кода: <code>Профиль → Настройки → Рефералы</code></p>
           <div class="callout cyan">
             <div class="callout-title">💳 Бонусы и виртуальная карта Visa</div>
-            <p>Реферальный код даёт бонусы в обе стороны — до <strong>20 USDT</strong> при оформлении виртуальной карты Visa от Bitget. Карту можно открыть на иностранный ID / ВНЖ / водительские права поддерживаемой страны (например, тайские или балийские права). <strong>Паспорт РФ для карты не подходит!</strong></p>
+            <p>Реферальный код даёт бонусы в обе стороны — до <strong>20 USDT</strong> при оформлении бесплатной виртуальной карты Visa от Bitget. Карту можно открыть на иностранный ID / ВНЖ / водительские права (например, тайские или балийские права). <strong>Паспорт РФ для карты не подходит!</strong></p>
+            <div class="promo-bar">
+              <span class="promo-code">baronantonov</span>
+              <button class="copy-btn" type="button" data-copy="baronantonov">Копировать код</button>
+            </div>
           </div>
         </div>
-      </div>
+      </article>
     </div>
 
-    <div class="eyebrow">Когда KYC пройден, а кошелёк создан</div>
-    <h2>🚀 Пошаговый обмен</h2>
+    <!-- EXCHANGE -->
+    <div class="section-head reveal" id="exchange">
+      <div class="eyebrow">Когда KYC пройден, а кошелёк создан</div>
+      <h2>🚀 Пошаговый обмен</h2>
+      <p class="section-sub">Нажмите на любой скриншот, чтобы открыть его крупнее.</p>
+    </div>
 
     <div class="timeline">
-      <div class="step">
-        <div class="step-num">3</div>
-        <div>
-          <h3>Покупка USDT (выбираем способ оплаты)</h3>
-          <p>В обменнике WhiteBird (через Telegram Mini App) выбираем покупку USDT за рубли:</p>
+      <!-- STEP 3 -->
+      <article class="step reveal">
+        <div class="step-badge">3</div>
+        <div class="step-body">
+          <h3>Покупка USDT</h3>
+          <p>В обменнике WhiteBird (через Telegram Mini App) настраиваем покупку USDT за рубли:</p>
           <div class="kv-grid">
-            <div class="kv">
-              <div class="kv-label">Отдаёте</div>
-              <div class="kv-val">RUB</div>
+            <div class="kv"><div class="kv-label">Отдаёте</div><div class="kv-val">RUB</div></div>
+            <div class="kv"><div class="kv-label">Получаете</div><div class="kv-val">USDT (Tether)</div></div>
+            <div class="kv"><div class="kv-label">Сеть</div><div class="kv-val">BEP-20 (BNB Chain)</div></div>
+            <div class="kv"><div class="kv-label">Куда</div><div class="kv-val">Внешний адрес</div></div>
+          </div>
+
+          <div class="pay-grid">
+            <div class="pay-card recommended">
+              <div class="pay-top">
+                <span class="pay-name">Multitransfer</span>
+                <span class="pay-badge">0% перевод</span>
+              </div>
+              <div class="pay-desc">Новый способ с 0% за перевод. Нужен отдельный паспорт/KYC, так как это другая компания.</div>
             </div>
-            <div class="kv">
-              <div class="kv-label">Получаете</div>
-              <div class="kv-val">USDT (Tether)</div>
+            <div class="pay-card">
+              <div class="pay-top">
+                <span class="pay-name">МТС Банк</span>
+                <span class="pay-badge neutral">~0% банк</span>
+              </div>
+              <div class="pay-desc">Выгодный тариф, но периодически встречаются технические задержки зачисления.</div>
             </div>
-            <div class="kv">
-              <div class="kv-label">Сеть</div>
-              <div class="kv-val">BNB Smart Chain (BEP-20)</div>
-            </div>
-            <div class="kv">
-              <div class="kv-label">Способ оплаты</div>
-              <div class="kv-val">Multitransfer / МТС Банк / СБП</div>
+            <div class="pay-card">
+              <div class="pay-top">
+                <span class="pay-name">СБП (TMA)</span>
+                <span class="pay-badge neutral">~1,5–2%</span>
+              </div>
+              <div class="pay-desc">Стабильнее по скорости. Работает <strong>только в Telegram Mini App</strong> (на сайте нет).</div>
             </div>
           </div>
-          <ul>
-            <li><strong>Multitransfer (0%):</strong> новый способ оплаты с комиссией 0% на стороне перевода, но понадобится отдельная верификация по паспорту — это другая компания.</li>
-            <li><strong>МТС Банк:</strong> часто минимальная/0% комиссия банка, но периодически бывают технические задержки платежей.</li>
-            <li><strong>СБП:</strong> стабильнее по скорости, но обычно с комиссией ~1,5–2%. Оплата по СБП доступна <strong>только в Telegram Mini App</strong> WhiteBird (на сайте этого способа нет).</li>
-            <li><strong>Комиссия сервиса и сети:</strong> учитывайте, что сам WhiteBird берёт комиссию за обмен (например, на сумме 50 000 RUB сервис может удержать ~2,5% + минимальную комиссию сети). Перед подтверждением всегда проверяйте итоговую сумму к получению.</li>
-          </ul>
-          <p style="font-size:13px;color:var(--muted);">
-            * Подсказка по монете: на WhiteBird для простого экспатского использования оптимален <strong>USDT</strong> (выше ликвидность и мягче реакция на розничные суммы, чем у USDC). Помните: у обоих стейблов технически есть функция freeze/blacklist, поэтому храните на горячем кошельке суммы под текущие расходы, а не весь капитал.
+
+          <div class="shot-single">
+            <div class="phone-frame" data-lightbox="assets/whitebird-step3.jpg" data-caption="Интерфейс WhiteBird Mini App — пример экрана обмена">
+              <div class="phone-notch"></div>
+              <img src="assets/whitebird-step3.jpg" alt="Интерфейс WhiteBird Mini App" loading="lazy" />
+            </div>
+            <div class="shot-caption"><span>WhiteBird Mini App:</span> выбирайте «Внешний адрес» и проверяйте комиссию сервиса перед обменом. Курс на скриншоте — для примера.</div>
+          </div>
+
+          <p style="font-size:13.5px;color:var(--muted);margin-top:14px;">
+            * <strong>Про стейблкоин:</strong> для обычного экспатского использования из списка WhiteBird оптимален <strong>USDT</strong> (выше ликвидность и мягче комплаенс для розничных сумм, чем у USDC). Помните: у обоих стейблов есть техническая функция freeze/blacklist, поэтому держите на горячем кошельке суммы под текущие расходы, а не весь капитал.
           </p>
         </div>
-      </div>
+      </article>
 
-      <div class="step">
-        <div class="step-num">4</div>
-        <div>
+      <!-- STEP 4 -->
+      <article class="step reveal">
+        <div class="step-badge">4</div>
+        <div class="step-body">
           <h3>Получаем адрес для пополнения</h3>
-          <p>Чтобы обменник знал, куда отправить монеты, берём адрес именно в сети <strong>BNB Chain (BEP-20)</strong>:</p>
-          <ul>
-            <li>В Bitget Wallet жмём <strong>«Получить» → «USDT» → сеть «BNB Chain (BEP-20)» → копируем адрес</strong>.</li>
-            <li>Возвращаемся в WhiteBird, выбираем <strong>«Внешний адрес»</strong>, вставляем скопированный адрес и подтверждаем обмен.</li>
+          <p>Берём адрес именно в сети <strong>BNB Chain (BEP-20)</strong> и вставляем его в WhiteBird:</p>
+          <ul class="clean-list">
+            <li>В Bitget Wallet: <strong>«Получить» → «USDT» → сеть «BNB Chain (BEP-20)» → копируем адрес</strong>.</li>
+            <li>В WhiteBird: выбираем <strong>«Внешний адрес»</strong>, вставляем скопированный адрес и подтверждаем обмен.</li>
           </ul>
-          <div class="callout red">
-            <div class="callout-title">☠️ Трижды проверьте сеть и адрес</div>
-            <p>В WhiteBird и в Bitget Wallet должна быть выбрана одна и та же сеть — <strong>BNB Smart Chain (BEP-20)</strong>. Также учтите: сама QR-оплата в Bitget Wallet поддерживает gas-free режим, но для <em>обычных переводов</em> USDT (BEP-20) с кошелька на другой адрес понадобится немного <strong>BNB</strong> на газ.</p>
+
+          <div class="shot-pair">
+            <div>
+              <div class="phone-frame" data-lightbox="assets/bitget-receive.jpg" data-caption="Bitget Wallet — экран получения USDT в сети BNB Chain">
+                <div class="phone-notch"></div>
+                <img src="assets/bitget-receive.jpg" alt="Bitget Wallet Получение USDT" loading="lazy" />
+              </div>
+              <div class="shot-caption"><span>1. Bitget Wallet:</span> копируем адрес сети BNB Chain</div>
+            </div>
+            <div>
+              <div class="phone-frame" data-lightbox="assets/whitebird-step4.jpg" data-caption="WhiteBird — выбор сети BNB Smart Chain (BEP-20)">
+                <div class="phone-notch"></div>
+                <img src="assets/whitebird-step4.jpg" alt="WhiteBird выбор сети BEP-20" loading="lazy" />
+              </div>
+              <div class="shot-caption"><span>2. WhiteBird:</span> проверяем сеть BEP-20 (курс для примера)</div>
+            </div>
+          </div>
+
+          <div class="callout red" style="margin-top:18px;">
+            <div class="callout-title">☠️ Трижды проверьте сеть и газ</div>
+            <p>В обоих приложениях должна быть выбрана сеть <strong>BNB Smart Chain (BEP-20)</strong>. Учтите: сама QR-оплата в Bitget Wallet поддерживает gas-free режим, но для <em>обычных переводов</em> USDT (BEP-20) с кошелька на другой адрес понадобится немного <strong>BNB</strong> на газ.</p>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="step">
-        <div class="step-num">5</div>
-        <div>
+      <!-- STEP 5 -->
+      <article class="step reveal" id="countries">
+        <div class="step-badge">5</div>
+        <div class="step-body">
           <h3>Деплой в реальность 🌴</h3>
           <p>
-            Подходите к кассе, открываете Bitget Wallet, жмёте <strong>«Сканировать QR»</strong> — стейблкоины (USDT или USDC) конвертируются в местную валюту на лету.
+            Подходите к кассе, открываете Bitget Wallet, жмёте <strong>«Сканировать QR»</strong> — стейблкоины (USDT или USDC) автоматически конвертируются в местную валюту по выгодному курсу.
           </p>
-          <p style="margin-bottom:6px;"><strong>Актуальный список поддерживаемых стран и QR-систем:</strong></p>
           <div class="countries">
             <div class="country"><span class="country-main"><span class="cc">ID</span>Индонезия</span><span class="qr-tag">QRIS</span></div>
             <div class="country"><span class="country-main"><span class="cc">VN</span>Вьетнам</span><span class="qr-tag">VietQR</span></div>
@@ -551,33 +1156,130 @@
             <div class="country"><span class="country-main"><span class="cc">BR</span>Бразилия</span><span class="qr-tag">Pix</span></div>
             <div class="country"><span class="country-main"><span class="cc">AR</span>Аргентина</span><span class="qr-tag">QR 3.0</span></div>
             <div class="country"><span class="country-main"><span class="cc">BO</span>Боливия</span><span class="qr-tag">QR BCB</span></div>
-            <div class="country"><span class="country-main"><span class="cc">KH</span>Камбоджа</span><span class="qr-tag beta">KHQR / Beta</span></div>
+            <div class="country"><span class="country-main"><span class="cc">KH</span>Камбоджа</span><span class="qr-tag beta">KHQR · Beta</span></div>
             <div class="country"><span class="country-main"><span class="cc">TH</span>Таиланд</span><span class="qr-tag beta">Beta</span></div>
             <div class="country"><span class="country-main"><span class="cc">LA</span>Лаос</span><span class="qr-tag beta">Beta</span></div>
             <div class="country"><span class="country-main"><span class="cc">MN</span>Монголия</span><span class="qr-tag beta">Beta</span></div>
           </div>
         </div>
+      </article>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="section-head reveal" id="features">
+      <div class="eyebrow">Итог</div>
+      <h2>🔥 В чём главная киллер-фича?</h2>
+      <p class="section-sub">Настроил один раз — пользуешься в поездках без головной боли.</p>
+    </div>
+
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <h3>🛡️ Свои ключи, не баланс биржи</h3>
+        <p>Деньги лежат на вашем некастодиальном кошельке. Главное правило — не переводить монеты с WhiteBird напрямую на строгие CEX и не держать весь капитал на одном адресе.</p>
+      </div>
+      <div class="feature-card">
+        <h3>⚡️ Без P2P и дропов</h3>
+        <p>Никаких «сумм кратных 5» и переписок с мерчантами — вы уходите от риска попасть в базу ЦБ по <strong>161-ФЗ</strong> из-за чужих переводов и «треугольников».</p>
+      </div>
+      <div class="feature-card">
+        <h3>🚫 Никакого кэша</h3>
+        <p>Забудьте про беготню по обменникам и пачки налички в рюкзаке — платите телефоном на любой поддерживаемой кассе по QR.</p>
+      </div>
+      <div class="feature-card">
+        <h3>💸 Гибкий выбор оплаты</h3>
+        <p>Сравнивайте <strong>Multitransfer (0%)</strong>, МТС Банк и СБП перед каждым обменом и выбирайте лучший итоговый курс в моменте.</p>
       </div>
     </div>
 
-    <h2>🔥 В чём главная киллер-фича?</h2>
-    <div class="feature-box">
-      <div class="feature-item">🛡️ <strong>Некастодиальное хранение вместо CEX:</strong> ваши ключи и монеты находятся на вашем личном кошельке, а не на балансе биржи. Главное — не выводить монеты с WhiteBird напрямую на строгие CEX и не держать весь капитал в одном стейблкоине.</div>
-      <div class="feature-item">⚡️ <strong>Без P2P и дропов:</strong> не нужно искать адекватного мерчанта и ловить «треугольники» с риском попасть в базу ЦБ по <strong>161-ФЗ</strong>. Настроил один раз — меняешь за пару минут под текущие траты.</div>
-      <div class="feature-item">🚫 <strong>Никакого кэша:</strong> не нужно искать наличные обменники и таскать с собой пачки купюр.</div>
-      <div class="feature-item">💸 <strong>Прозрачный курс и выбор оплаты:</strong> можно сравнить <strong>Multitransfer (0%)</strong>, МТС Банк и СБП и выбрать самый выгодный вариант в моменте.</div>
-    </div>
-
-    <div class="donate-card">
+    <!-- DONATE -->
+    <section class="donate-card reveal">
       <h3>☕️ Поддержи автора чашкой кофе</h3>
-      <p>Больше энергии — больше актуальных гайдов.</p>
+      <p>Больше энергии — больше свежих и честных гайдов.</p>
       <a class="btn btn-donate" href="https://t.me/tribute/app?startapp=dOq2" target="_blank" rel="noopener">ПОДДЕРЖАТЬ</a>
-    </div>
+    </section>
 
     <footer>
       © 2026 Автор: <a href="https://t.me/baronantonov" target="_blank" rel="noopener">@baronantonov</a> ·
       Канал: <a href="https://t.me/baronantonov_cv" target="_blank" rel="noopener">Business Boost</a>
     </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Закрыть">×</button>
+    <img id="lightboxImg" src="" alt="" />
   </div>
+
+  <script>
+    // Scroll progress bar
+    const progressFill = document.getElementById("progressFill");
+    const updateProgress = () => {
+      const h = document.documentElement;
+      const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+      progressFill.style.width = Math.min(100, Math.max(0, scrolled * 100)) + "%";
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            observer.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Copy promo code
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy");
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        const orig = btn.textContent;
+        btn.textContent = "Скопировано ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1800);
+      });
+    });
+
+    // Lightbox zoom for screenshots
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightboxImg");
+    const lbClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll("[data-lightbox]").forEach((frame) => {
+      frame.addEventListener("click", () => {
+        lbImg.src = frame.getAttribute("data-lightbox");
+        lbImg.alt = frame.getAttribute("data-caption") || "";
+        lb.classList.add("open");
+        lb.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    const closeLb = () => {
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+    };
+    lb.addEventListener("click", closeLb);
+    lbClose.addEventListener("click", (e) => { e.stopPropagation(); closeLb(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+  </script>
 </body>
 </html>
