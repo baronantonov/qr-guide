@@ -1255,37 +1255,74 @@
     }
 
     @media (max-width: 780px) {
-      body { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+      body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); font-size: 14.5px; }
       .nav-desktop { display: none; }
       .bottom-nav { display: flex; }
-      .toast { bottom: calc(86px + env(safe-area-inset-bottom)); font-size: 13px; padding: 10px 16px; }
+      .toast { bottom: calc(84px + env(safe-area-inset-bottom)); font-size: 13px; padding: 10px 16px; }
 
-      .hero-cta .btn { width: 100%; }
+      /* More breathing room horizontally on 360-412px phones */
+      .container { padding: 14px 12px 24px; }
+      .topbar-inner { padding: 9px 12px; }
+      .hero { padding: 16px 0 8px; }
+      .pill { padding: 5px 12px; font-size: 11px; margin-bottom: 12px; }
+      h1 { font-size: clamp(25px, 7vw, 32px); line-height: 1.12; margin-bottom: 10px; }
+      .hero-sub { font-size: 14px; line-height: 1.48; margin-bottom: 16px; }
+      .hero-cta { gap: 8px; margin-bottom: 16px; }
+      .hero-cta .btn { width: 100%; min-height: 46px; padding: 11px 18px; font-size: 14.5px; }
+
+      .flow-card { padding: 12px 10px; margin-bottom: 12px; }
+      .flow-label { font-size: 11px; margin-bottom: 9px; }
       .flow-row {
         grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
+        gap: 7px;
       }
+      .flow-node { padding: 9px 7px; border-radius: 12px; }
+      .flow-node .title { font-size: 12.5px; }
+      .flow-node .sub { font-size: 11px; }
       .flow-arrow { display: none; }
 
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .check-grid, .terms-mini, .pay-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+      .stat { padding: 9px 8px; border-radius: 12px; }
+      .stat-val { font-size: 15.5px; }
+      .stat-lbl { font-size: 11px; }
+
+      .section-head { margin: 30px 0 11px; }
+      .eyebrow { font-size: 11px; margin-bottom: 3px; }
+      h2 { font-size: 21px; margin-bottom: 4px; }
+      .section-sub { font-size: 13px; line-height: 1.45; }
+
+      .panel { padding: 14px 12px; border-radius: 18px; }
+      .check-grid, .terms-mini, .pay-grid { grid-template-columns: 1fr; gap: 10px; }
+      .checklist { gap: 8px; }
+      .checklist li { font-size: 13px; gap: 8px; }
+
+      /* Quieter, tighter optional spoilers on mobile */
+      .accordion { gap: 8px; margin-top: 10px; }
+      details.acc { border-radius: 14px; }
+      details.acc summary {
+        padding: 11px 13px;
+        min-height: 44px;
+        font-size: 13.5px;
+      }
+      .acc-body { padding: 0 13px 13px; font-size: 13px; line-height: 1.5; }
 
       /* Compact uniform 2-column country chips on mobile (iPhone 375/390 & Poco X6 Pro 412) */
       .country-chips {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
+        gap: 6px;
+        margin: 10px 0 4px;
       }
       .chip {
         display: grid;
         grid-template-columns: 20px 1fr;
         grid-template-rows: auto auto;
         align-items: center;
-        column-gap: 8px;
+        column-gap: 7px;
         row-gap: 1px;
-        padding: 9px 10px;
+        padding: 8px 9px;
         font-size: 12.5px;
-        line-height: 1.2;
+        line-height: 1.18;
       }
       .chip .qr-logo,
       .chip .flag-ico {
@@ -1294,8 +1331,13 @@
       .chip .std {
         grid-column: 2;
         font-size: 11px;
-        line-height: 1.2;
+        line-height: 1.18;
       }
+
+      /* Compact QR pills inside Step 5 */
+      .qr-strip { gap: 6px; margin: 8px 0 10px; }
+      .qr-pill { padding: 5px 8px; font-size: 11.5px; gap: 5px; }
+      .qr-pill .qr-logo { width: 17px; height: 17px; }
 
       /* Fit comparison table cleanly inside mobile width (zero mid-word breaks) */
       .cmp-table {
@@ -1305,7 +1347,7 @@
         font-size: 12px;
       }
       .cmp-table th, .cmp-table td {
-        padding: 9px 6px;
+        padding: 8px 5px;
         vertical-align: top;
         word-break: normal;
         overflow-wrap: break-word;
@@ -1315,6 +1357,9 @@
       .cmp-table th:nth-child(3), .cmp-table td:nth-child(3) { width: 35%; }
 
       /* Clean mobile donate button (no overflow on 375/390/412) */
+      .donate-card { margin-top: 28px; padding: 24px 14px; }
+      .donate-card h3 { font-size: 20px; }
+      .donate-card p { font-size: 13px; margin-bottom: 14px; }
       .btn.btn-donate.copy-btn {
         font-size: 14.5px;
         padding: 13px 16px;
@@ -1322,45 +1367,34 @@
         text-align: center;
       }
 
-      /* Step headings with logo align cleanly on multi-line wrap */
+      /* Tighter steps while preserving visual hierarchy */
+      .timeline { gap: 12px; }
+      .step {
+        grid-template-columns: 1fr;
+        padding: 15px 13px;
+        gap: 8px;
+        border-radius: 18px;
+      }
+      .step-num { width: 34px; height: 34px; font-size: 15px; border-radius: 11px; }
       .step-body h3 {
         display: flex;
         align-items: flex-start;
-        gap: 9px;
-        line-height: 1.25;
+        gap: 8px;
+        font-size: 17.5px;
+        line-height: 1.24;
+        margin: 0 0 8px;
       }
       .step-body h3 .wb-mark {
         margin-right: 0;
-        margin-top: 2px;
+        margin-top: 1px;
       }
-
-      .step {
-        grid-template-columns: 1fr;
-        padding: 18px 16px;
-        gap: 10px;
-      }
-      .step-num { width: 38px; height: 38px; font-size: 16px; }
-
-      /* Smooth swipeable screenshots on mobile (clean scrollbar hidden) */
-      .swipe-hint { display: block; font-size: 12px; }
-      .shot-pair {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        gap: 12px;
-        padding: 4px 4px 8px;
-        margin-left: -4px;
-        margin-right: -4px;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-      }
-      .shot-pair::-webkit-scrollbar { display: none; }
-      .shot-pair > div {
-        flex: 0 0 82%;
-        scroll-snap-align: center;
-      }
-      .phone-frame { max-width: 260px; }
+      .step-body p { font-size: 13.5px; margin-bottom: 8px; }
+      .step-list li { font-size: 13px; }
+      .promo-box { padding: 11px 12px; margin-top: 10px; }
+      .promo-head { font-size: 12.5px; }
+      .alert { padding: 11px 12px; font-size: 12.5px; }
+      .shot-cap { font-size: 11.5px; margin-top: 8px; }
+      .phone-frame { max-width: 248px; }
     }
   </style>
 </head>
