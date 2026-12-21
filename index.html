@@ -170,9 +170,9 @@
     .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
 
     .btn-primary {
-      background: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+      background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
       color: #fff;
-      box-shadow: 0 12px 30px rgba(6, 182, 212, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.065);
@@ -180,12 +180,12 @@
       color: #fff;
     }
     .btn-donate {
-      background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+      background: linear-gradient(135deg, #d97706 0%, #dc2626 100%);
       color: #fff;
       min-height: 52px;
       padding: 14px 36px;
       letter-spacing: 0.05em;
-      box-shadow: 0 0 38px rgba(245, 158, 11, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 38px rgba(217, 119, 6, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     /* 1. HERO */
@@ -227,6 +227,7 @@
       font-weight: 900;
       margin: 0 auto 14px;
       max-width: 780px;
+      text-wrap: balance;
       background: linear-gradient(125deg, #ffffff 8%, #a5f3fc 48%, #c4b5fd 88%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -237,6 +238,7 @@
       color: var(--muted);
       max-width: 620px;
       margin: 0 auto 22px;
+      text-wrap: balance;
     }
     .hero-cta {
       display: flex;
@@ -258,10 +260,10 @@
       box-shadow: var(--shadow);
     }
     .flow-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: var(--muted);
       margin-bottom: 12px;
       text-align: center;
@@ -280,8 +282,8 @@
       text-align: center;
     }
     .flow-node .emoji { font-size: 18px; display: block; margin-bottom: 3px; }
-    .flow-node .title { font-size: 12.5px; font-weight: 800; color: #fff; line-height: 1.25; }
-    .flow-node .sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .flow-node .title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.25; }
+    .flow-node .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .flow-arrow { color: var(--cyan); font-weight: 900; font-size: 16px; }
 
     /* Stats strip */
@@ -362,7 +364,7 @@
       color: #fff;
     }
     .chip .cc {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 5px;
@@ -370,7 +372,7 @@
       color: #67e8f9;
     }
     .chip .std {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: #6ee7b7;
     }
@@ -615,14 +617,14 @@
       color: #fff;
     }
     .copy-btn {
-      min-height: 36px;
-      padding: 6px 13px;
-      border-radius: 9px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.1);
       color: #fff;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -682,6 +684,17 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
       margin: 14px 0 6px;
+      align-items: stretch;
+    }
+    .shot-pair > div {
+      display: flex;
+      flex-direction: column;
+    }
+    .shot-pair .phone-frame {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .phone-frame {
       background: linear-gradient(180deg, #1b2234, #0c101b);
@@ -829,7 +842,7 @@
     .lightbox-close {
       position: fixed;
       top: 14px; right: 16px;
-      width: 42px; height: 42px;
+      width: 44px; height: 44px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(15, 20, 32, 0.9);
@@ -842,23 +855,26 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(84px + env(safe-area-inset-bottom));
+      bottom: 24px;
       transform: translateX(-50%) translateY(20px);
       z-index: 180;
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.95);
+      background: rgba(16, 185, 129, 0.96);
       color: #03150e;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Reveal */
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    .reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.25s ease, transform 0.25s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* Responsive mobile tuning */
@@ -866,6 +882,7 @@
       body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
       .nav-desktop { display: none; }
       .bottom-nav { display: flex; }
+      .toast { bottom: calc(86px + env(safe-area-inset-bottom)); font-size: 13px; padding: 10px 16px; }
 
       .hero-cta .btn { width: 100%; }
       .flow-row {
@@ -877,6 +894,30 @@
       .stats { grid-template-columns: repeat(2, 1fr); }
       .check-grid, .terms-mini, .pay-grid { grid-template-columns: 1fr; }
 
+      /* Compact 2-column country chips on mobile */
+      .country-chips {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+      }
+      .chip {
+        padding: 8px 9px;
+        font-size: 12.5px;
+        gap: 5px;
+        flex-wrap: wrap;
+        line-height: 1.25;
+      }
+
+      /* Fit comparison table cleanly inside mobile width */
+      .cmp-table {
+        min-width: 0;
+        font-size: 12px;
+      }
+      .cmp-table th, .cmp-table td {
+        padding: 10px 7px;
+        vertical-align: top;
+      }
+
       .step {
         grid-template-columns: 1fr;
         padding: 18px 16px;
@@ -884,20 +925,23 @@
       }
       .step-num { width: 38px; height: 38px; font-size: 16px; }
 
-      /* Smooth swipeable screenshots on mobile */
-      .swipe-hint { display: block; }
+      /* Smooth swipeable screenshots on mobile (clean scrollbar hidden) */
+      .swipe-hint { display: block; font-size: 12px; }
       .shot-pair {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         gap: 12px;
-        padding: 4px 4px 10px;
+        padding: 4px 4px 8px;
         margin-left: -4px;
         margin-right: -4px;
         -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
       }
+      .shot-pair::-webkit-scrollbar { display: none; }
       .shot-pair > div {
-        flex: 0 0 80%;
+        flex: 0 0 82%;
         scroll-snap-align: center;
       }
       .phone-frame { max-width: 260px; }
@@ -1366,20 +1410,24 @@
     );
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-    // Active section highlight in mobile bottom nav
+    // Reliable scroll-spy for mobile bottom nav
     const navLinks = Array.from(document.querySelectorAll(".bottom-nav a"));
-    const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px" }
-    );
-    sections.forEach((s) => navObserver.observe(s));
+    const navTargets = navLinks.map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) })).filter((t) => t.el);
+    const updateActiveNav = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
+      let active = navTargets[0];
+      if (atBottom) {
+        active = navTargets[navTargets.length - 1];
+      } else {
+        const marker = window.scrollY + window.innerHeight * 0.3;
+        for (const t of navTargets) {
+          if (t.el.offsetTop <= marker) active = t;
+        }
+      }
+      navLinks.forEach((a) => a.classList.toggle("active", active && a === active.link));
+    };
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    updateActiveNav();
 
     // Copy promo with toast
     const toast = document.getElementById("toast");
