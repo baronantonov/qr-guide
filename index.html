@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Survival Guide 2026 — Оплата по QR за границей из рублей</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #171e2c;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #eef2f7;
+      --muted: #9aa6b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.1);
+      --green-border: rgba(34, 197, 94, 0.35);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.1);
+      --red-border: rgba(248, 113, 113, 0.35);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.1);
+      --amber-border: rgba(251, 191, 36, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(800px 500px at 85% 0%, rgba(167, 139, 250, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4.8vw, 44px);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      font-weight: 800;
+      background: linear-gradient(120deg, #ffffff 10%, #7dd3fc 55%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .updated-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin: 46px 0 8px;
+      line-height: 1.25;
+      font-weight: 750;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 46px;
+      margin-bottom: 4px;
+    }
+
+    .eyebrow + h2 { margin-top: 0; }
+
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 15px;
+    }
+
+    .callout {
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 22px 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .callout-title {
+      font-weight: 750;
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .callout p { margin: 0 0 8px; }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .callout.red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+    .callout.red .callout-title { color: #fca5a5; }
+
+    .callout.amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+    .callout.amber .callout-title { color: #fcd34d; }
+
+    .callout.green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+    .callout.green .callout-title { color: #86efac; }
+
+    .callout.cyan {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .callout.cyan .callout-title { color: #7dd3fc; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(167, 139, 250, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #fff;
+    }
+
+    .step h3 {
+      margin: 2px 0 10px;
+      font-size: 20px;
+      font-weight: 750;
+    }
+
+    .step p {
+      margin: 0 0 10px;
+      color: #d6dde8;
+      font-size: 15px;
+    }
+
+    .step ul {
+      margin: 8px 0 12px;
+      padding-left: 18px;
+      color: #d6dde8;
+      font-size: 15px;
+    }
+
+    .step li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #e0f2fe;
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .kv {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kv-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .kv-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none !important;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      margin: 6px 0;
+    }
+
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
+    }
+
+    .btn-donate {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.35);
+      padding: 14px 30px;
+      letter-spacing: 0.04em;
+    }
+
+    .countries {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0 6px;
+    }
+
+    .country {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+
+    .country-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .cc {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 22px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+
+    .qr-tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .qr-tag.beta {
+      color: #fcd34d;
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .feature-box {
+      background: linear-gradient(180deg, rgba(18, 23, 34, 0.96), rgba(14, 19, 29, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+
+    .feature-item {
+      margin-bottom: 14px;
+      font-size: 15px;
+      color: #d6dde8;
+    }
+    .feature-item:last-child { margin-bottom: 0; }
+
+    .donate-card {
+      margin-top: 38px;
+      text-align: center;
+      padding: 30px 22px;
+      border-radius: 20px;
+      background: radial-gradient(500px 220px at 50% 0%, rgba(245, 158, 11, 0.16), transparent 70%), var(--surface);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .donate-card h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+
+    .donate-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      .grid-3, .kv-grid, .countries { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 1fr; }
+      .step-num { width: 36px; height: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">SURVIVAL GUIDE 2026 • ОБНОВЛЕНО</div>
+    <h1>Как расплачиваться по QR за границей из рублей — без P2P и риска 161-ФЗ</h1>
+    <p class="lead">
+      Пошаговый гайд для новичков и экспатов: как пополнить некастодиальный криптокошелёк с российской карты через регулируемый обменник и оплачивать покупки по QR за границей без банковских карт и P2P-треугольников.
+    </p>
+    <p class="updated-note">Актуально на декабрь 2026 года • Все ключевые нюансы по санкциям, комиссиям и KYC обновлены.</p>
+
+    <div class="callout red">
+      <div class="callout-title">☠️ Суровая реальность 2026 года</div>
+      <p>
+        Классический P2P сейчас — это русская рулетка с двумя патронами. Первый — блокировки от банков по <strong>115-ФЗ</strong> и попадание в базу дропперов ЦБ по <strong>161-ФЗ</strong> из-за «треугольников» и чужих денег. Второй — жёсткий AML-контроль на централизованных биржах (CEX), которые маркируют монеты из РФ/РБ-контура как санкционные.
+      </p>
+      <p>
+        <strong>Важное обновление про WhiteBird:</strong> 23 июля 2026 года ЕС включил платформу WhiteBird в <strong>21-й пакет санкций</strong>. Для пользователей из РФ/РБ обменник продолжает работать, но международные AML-сканеры помечают связанные с ним адреса как высокий риск. Поэтому выводим монеты <strong>только на свой некастодиальный кошелёк</strong> и не отправляем их напрямую на строгие CEX (Binance, Bybit и др.).
+      </p>
+    </div>
+
+    <h2>💡 Заметки для новичков (база)</h2>
+    <p class="section-sub">Если вы до этого видели крипту только на картинках — прочитайте эти 3 пункта, чтобы не потерять деньги:</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>🔄 Что такое P2P</h3>
+        <p>Покупка крипты напрямую у другого человека. Вы переводите ему рубли на карту, он вам — монеты. Минус: вы не знаете происхождение ни его рублей, ни его крипты — отсюда блокировки по 161-ФЗ и AML.</p>
+      </div>
+      <div class="card">
+        <h3>🛤️ Сеть токена (USDT)</h3>
+        <p>USDT — цифровой доллар, которому нужны «рельсы» (блокчейн-сети: TRC-20, ERC-20, BEP-20). Монета одна, а сети разные — отличаются скоростью и комиссиями.</p>
+      </div>
+      <div class="card">
+        <h3>☠️ Совпадение сетей</h3>
+        <p>Адрес кошелька выбирается строго под конкретную сеть. Отправите через BEP-20 на адрес TRC-20 — деньги можно потерять. Кнопки «отменить» в блокчейне нет.</p>
+      </div>
+    </div>
+
+    <div class="eyebrow">Делаем заранее (занимает около суток)</div>
+    <h2>⚙️ Этап подготовки</h2>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Регистрация и KYC в WhiteBird</h3>
+          <p>
+            Переходим в <a href="https://t.me/WhiteBirdBot/?startapp=P3SmMhf8udW53q" target="_blank" rel="noopener">Telegram-бот WhiteBird</a>, создаём аккаунт и проходим верификацию (KYC). Обычно аппрувят в течение суток — без этого обмены недоступны.
+          </p>
+          <ul>
+            <li><strong>Регистрируйтесь по российскому паспорту</strong> — даже если давно не живёте в РФ. Так проще всего подтвердить резидентство пропиской в РФ и избежать лишних вопросов на проверке.</li>
+            <li><strong>Совпадение данных:</strong> паспорт должен совпадать с аккаунтом вашего банка. Номер телефона желательно указать тот же, что и в СБП.</li>
+            <li><strong>Только личная карта:</strong> использовать можно только свою банковскую карту.</li>
+          </ul>
+          <div class="callout green">
+            <div class="callout-title">🎁 Бонус на первый обмен</div>
+            <p>При регистрации по ссылке и вводе промокода <code>baronantonov</code> на первый обмен даётся <strong>−50% на комиссию сервиса</strong>.</p>
+          </div>
+          <div class="callout amber">
+            <div class="callout-title">⚠️ Про «анонимность» и налоги/115-ФЗ</div>
+            <p>Эта схема — <strong>не анонимная</strong>, потому что обменник проходит полный KYC по паспорту и личной карте. Её задача — уйти от P2P и риска 161-ФЗ. При регулярных крупных переводах банки (включая МТС Банк) всё равно могут запросить пояснения по 115-ФЗ.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Создание кошелька Bitget Wallet</h3>
+          <p>
+            Создаём некастодиальный кошелёк и надёжно сохраняем сид-фразу в офлайне (на бумаге, не в облаке и не в скриншотах). Создавайте кошелёк по кнопке ниже — это привяжет реферальные бонусы:
+          </p>
+          <a class="btn btn-primary" href="https://web3.bitget.com/share/1W45GU" target="_blank" rel="noopener">Создать кошелёк Bitget Wallet →</a>
+          <p style="margin-top:10px;">
+            Путь для ввода кода: <code>Профиль → Настройки → Рефералы</code><br />
+            Ваш код: <code>baronantonov</code>
+          </p>
+          <div class="callout cyan">
+            <div class="callout-title">💳 Бонусы и виртуальная карта Visa</div>
+            <p>Реферальный код даёт бонусы в обе стороны — до <strong>20 USDT</strong> при оформлении виртуальной карты Visa от Bitget. Карту можно открыть на иностранный ID / ВНЖ / водительские права поддерживаемой страны (например, тайские или балийские права). <strong>Паспорт РФ для карты не подходит!</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eyebrow">Когда KYC пройден, а кошелёк создан</div>
+    <h2>🚀 Пошаговый обмен</h2>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Покупка USDT (выбираем способ оплаты)</h3>
+          <p>В обменнике WhiteBird (через Telegram Mini App) выбираем покупку USDT за рубли:</p>
+          <div class="kv-grid">
+            <div class="kv">
+              <div class="kv-label">Отдаёте</div>
+              <div class="kv-val">RUB</div>
+            </div>
+            <div class="kv">
+              <div class="kv-label">Получаете</div>
+              <div class="kv-val">USDT (Tether)</div>
+            </div>
+            <div class="kv">
+              <div class="kv-label">Сеть</div>
+              <div class="kv-val">BNB Smart Chain (BEP-20)</div>
+            </div>
+            <div class="kv">
+              <div class="kv-label">Способ оплаты</div>
+              <div class="kv-val">Multitransfer / МТС Банк / СБП</div>
+            </div>
+          </div>
+          <ul>
+            <li><strong>Multitransfer (0%):</strong> новый способ оплаты с комиссией 0% на стороне перевода, но понадобится отдельная верификация по паспорту — это другая компания.</li>
+            <li><strong>МТС Банк:</strong> часто минимальная/0% комиссия банка, но периодически бывают технические задержки платежей.</li>
+            <li><strong>СБП:</strong> стабильнее по скорости, но обычно с комиссией ~1,5–2%. Оплата по СБП доступна <strong>только в Telegram Mini App</strong> WhiteBird (на сайте этого способа нет).</li>
+            <li><strong>Комиссия сервиса и сети:</strong> учитывайте, что сам WhiteBird берёт комиссию за обмен (например, на сумме 50 000 RUB сервис может удержать ~2,5% + минимальную комиссию сети). Перед подтверждением всегда проверяйте итоговую сумму к получению.</li>
+          </ul>
+          <p style="font-size:13px;color:var(--muted);">
+            * Подсказка по монете: на WhiteBird для простого экспатского использования оптимален <strong>USDT</strong> (выше ликвидность и мягче реакция на розничные суммы, чем у USDC). Помните: у обоих стейблов технически есть функция freeze/blacklist, поэтому храните на горячем кошельке суммы под текущие расходы, а не весь капитал.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h3>Получаем адрес для пополнения</h3>
+          <p>Чтобы обменник знал, куда отправить монеты, берём адрес именно в сети <strong>BNB Chain (BEP-20)</strong>:</p>
+          <ul>
+            <li>В Bitget Wallet жмём <strong>«Получить» → «USDT» → сеть «BNB Chain (BEP-20)» → копируем адрес</strong>.</li>
+            <li>Возвращаемся в WhiteBird, выбираем <strong>«Внешний адрес»</strong>, вставляем скопированный адрес и подтверждаем обмен.</li>
+          </ul>
+          <div class="callout red">
+            <div class="callout-title">☠️ Трижды проверьте сеть и адрес</div>
+            <p>В WhiteBird и в Bitget Wallet должна быть выбрана одна и та же сеть — <strong>BNB Smart Chain (BEP-20)</strong>. Также учтите: сама QR-оплата в Bitget Wallet поддерживает gas-free режим, но для <em>обычных переводов</em> USDT (BEP-20) с кошелька на другой адрес понадобится немного <strong>BNB</strong> на газ.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <h3>Деплой в реальность 🌴</h3>
+          <p>
+            Подходите к кассе, открываете Bitget Wallet, жмёте <strong>«Сканировать QR»</strong> — стейблкоины (USDT или USDC) конвертируются в местную валюту на лету.
+          </p>
+          <p style="margin-bottom:6px;"><strong>Актуальный список поддерживаемых стран и QR-систем:</strong></p>
+          <div class="countries">
+            <div class="country"><span class="country-main"><span class="cc">ID</span>Индонезия</span><span class="qr-tag">QRIS</span></div>
+            <div class="country"><span class="country-main"><span class="cc">VN</span>Вьетнам</span><span class="qr-tag">VietQR</span></div>
+            <div class="country"><span class="country-main"><span class="cc">PH</span>Филиппины</span><span class="qr-tag">QR Ph / GCash / Maya</span></div>
+            <div class="country"><span class="country-main"><span class="cc">BR</span>Бразилия</span><span class="qr-tag">Pix</span></div>
+            <div class="country"><span class="country-main"><span class="cc">AR</span>Аргентина</span><span class="qr-tag">QR 3.0</span></div>
+            <div class="country"><span class="country-main"><span class="cc">BO</span>Боливия</span><span class="qr-tag">QR BCB</span></div>
+            <div class="country"><span class="country-main"><span class="cc">KH</span>Камбоджа</span><span class="qr-tag beta">KHQR / Beta</span></div>
+            <div class="country"><span class="country-main"><span class="cc">TH</span>Таиланд</span><span class="qr-tag beta">Beta</span></div>
+            <div class="country"><span class="country-main"><span class="cc">LA</span>Лаос</span><span class="qr-tag beta">Beta</span></div>
+            <div class="country"><span class="country-main"><span class="cc">MN</span>Монголия</span><span class="qr-tag beta">Beta</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>🔥 В чём главная киллер-фича?</h2>
+    <div class="feature-box">
+      <div class="feature-item">🛡️ <strong>Некастодиальное хранение вместо CEX:</strong> ваши ключи и монеты находятся на вашем личном кошельке, а не на балансе биржи. Главное — не выводить монеты с WhiteBird напрямую на строгие CEX и не держать весь капитал в одном стейблкоине.</div>
+      <div class="feature-item">⚡️ <strong>Без P2P и дропов:</strong> не нужно искать адекватного мерчанта и ловить «треугольники» с риском попасть в базу ЦБ по <strong>161-ФЗ</strong>. Настроил один раз — меняешь за пару минут под текущие траты.</div>
+      <div class="feature-item">🚫 <strong>Никакого кэша:</strong> не нужно искать наличные обменники и таскать с собой пачки купюр.</div>
+      <div class="feature-item">💸 <strong>Прозрачный курс и выбор оплаты:</strong> можно сравнить <strong>Multitransfer (0%)</strong>, МТС Банк и СБП и выбрать самый выгодный вариант в моменте.</div>
+    </div>
+
+    <div class="donate-card">
+      <h3>☕️ Поддержи автора чашкой кофе</h3>
+      <p>Больше энергии — больше актуальных гайдов.</p>
+      <a class="btn btn-donate" href="https://t.me/tribute/app?startapp=dOq2" target="_blank" rel="noopener">ПОДДЕРЖАТЬ</a>
+    </div>
+
+    <footer>
+      © 2026 Автор: <a href="https://t.me/baronantonov" target="_blank" rel="noopener">@baronantonov</a> ·
+      Канал: <a href="https://t.me/baronantonov_cv" target="_blank" rel="noopener">Business Boost</a>
+    </footer>
+  </div>
+</body>
+</html>
