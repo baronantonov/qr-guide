@@ -672,12 +672,12 @@
     .pay-tag.muted { background: rgba(255, 255, 255, 0.08); color: var(--text-soft); }
     .pay-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 
-    /* Phone mockups + mobile snap carousel */
+    /* Realistic flagship smartphone mockup */
     .shot-single {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 14px 0 4px;
+      margin: 18px 0 6px;
     }
     .shot-pair {
       display: grid;
@@ -690,45 +690,150 @@
       display: flex;
       flex-direction: column;
     }
-    .shot-pair .phone-frame {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
     .phone-frame {
-      background: linear-gradient(180deg, #1b2234, #0c101b);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 26px;
-      padding: 8px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
-      cursor: zoom-in;
+      position: relative;
       width: 100%;
-      max-width: 280px;
+      max-width: 288px;
       margin: 0 auto;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      padding: 10px;
+      border-radius: 44px;
+      background:
+        linear-gradient(145deg, #4b5568 0%, #1d2433 18%, #141925 50%, #262f42 82%, #4a556a 100%);
+      box-shadow:
+        0 30px 65px -16px rgba(0, 0, 0, 0.78),
+        0 12px 30px -10px rgba(34, 211, 238, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.34),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.65);
+      cursor: zoom-in;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+    }
+    /* Side hardware buttons */
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 96px;
+      width: 3px;
+      height: 26px;
+      border-radius: 2px 0 0 2px;
+      background: linear-gradient(180deg, #566178, #283041);
+      box-shadow:
+        0 40px 0 #374157,
+        0 40px 0 0 #283041,
+        0 88px 0 #374157;
+    }
+    .phone-frame::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 132px;
+      width: 3px;
+      height: 62px;
+      border-radius: 0 2px 2px 0;
+      background: linear-gradient(180deg, #566178, #283041);
     }
     .phone-frame:hover {
-      transform: translateY(-3px);
-      border-color: rgba(34, 211, 238, 0.55);
+      transform: translateY(-5px) scale(1.015);
+      box-shadow:
+        0 38px 75px -16px rgba(0, 0, 0, 0.84),
+        0 16px 38px -10px rgba(34, 211, 238, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.44),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.65);
     }
-    .phone-notch {
-      width: 58px; height: 4px;
+    .phone-bezel {
+      position: relative;
+      border-radius: 34px;
+      background: #04060a;
+      padding: 6px;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .phone-screen {
+      position: relative;
+      border-radius: 29px;
+      overflow: hidden;
+      background: #090c12;
+    }
+    /* Dynamic Island */
+    .phone-island {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 74px;
+      height: 20px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.15);
-      margin: 2px auto 7px;
+      background: #030407;
+      z-index: 3;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 7px;
+      pointer-events: none;
+    }
+    .phone-island::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2b3f66 0%, #0b1120 65%, #020308 100%);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    /* Subtle glass reflection */
+    .phone-glare {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 26%, transparent 45%);
+    }
+    /* Bottom zoom badge */
+    .phone-zoom {
+      position: absolute;
+      right: 12px;
+      bottom: 14px;
+      z-index: 4;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(5, 8, 15, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+      opacity: 0.9;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .phone-frame:hover .phone-zoom {
+      opacity: 1;
+      transform: scale(1.05);
     }
     .phone-frame img {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 18px;
+    }
+    .phone-home {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      z-index: 3;
+      pointer-events: none;
     }
     .shot-cap {
       text-align: center;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin-top: 7px;
+      margin-top: 12px;
     }
     .shot-cap b { color: var(--cyan); font-weight: 600; }
     .swipe-hint {
@@ -1214,8 +1319,15 @@
           </ul>
           <div class="shot-single">
             <div class="phone-frame" data-lightbox="assets/bitget-receive.jpg" data-caption="Bitget Wallet — получение USDT (BNB Chain)">
-              <div class="phone-notch"></div>
-              <img src="assets/bitget-receive.jpg" alt="Bitget Wallet Получение USDT" loading="lazy" />
+              <div class="phone-bezel">
+                <div class="phone-screen">
+                  <div class="phone-island"></div>
+                  <div class="phone-glare"></div>
+                  <img src="assets/bitget-receive.jpg" alt="Bitget Wallet Получение USDT" loading="lazy" />
+                  <div class="phone-zoom">🔍 Увеличить</div>
+                  <div class="phone-home"></div>
+                </div>
+              </div>
             </div>
             <div class="shot-cap"><b>Bitget Wallet:</b> копируем адрес сети BNB Chain (BEP-20)</div>
           </div>
@@ -1268,8 +1380,15 @@
 
           <div class="shot-single">
             <div class="phone-frame" data-lightbox="assets/whitebird-web.jpg" data-caption="whitebird.io — обмен RUB в USDT (BEP-20) через Multitransfer с промокодом baronantonov">
-              <div class="phone-notch"></div>
-              <img src="assets/whitebird-web.jpg" alt="WhiteBird сайт обмен через Multitransfer с промокодом baronantonov" loading="lazy" />
+              <div class="phone-bezel">
+                <div class="phone-screen">
+                  <div class="phone-island"></div>
+                  <div class="phone-glare"></div>
+                  <img src="assets/whitebird-web.jpg" alt="WhiteBird сайт обмен через Multitransfer с промокодом baronantonov" loading="lazy" />
+                  <div class="phone-zoom">🔍 Увеличить</div>
+                  <div class="phone-home"></div>
+                </div>
+              </div>
             </div>
             <div class="shot-cap"><b>whitebird.io:</b> Multitransfer · сеть BEP-20 · внешний адрес · применён промокод <code>baronantonov</code> (курс для примера).</div>
           </div>
