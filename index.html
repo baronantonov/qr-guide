@@ -564,6 +564,31 @@
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.22;
+    }
+    .step-body h3 .wb-mark,
+    .step-body h3 .ico-h3 {
+      width: 24px;
+      height: 24px;
+      margin: 0 !important;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    h2, .donate-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .donate-card h3 { justify-content: center; }
+    h2 .wb-mark, h2 .ico-h2, .donate-card h3 .ico-h2 {
+      width: 26px;
+      height: 26px;
+      margin: 0 !important;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
     .step-body p {
       margin: 0 0 10px;
@@ -1378,15 +1403,23 @@
       .step-num { width: 34px; height: 34px; font-size: 15px; border-radius: 11px; }
       .step-body h3 {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         gap: 8px;
         font-size: 17px;
-        line-height: 1.26;
+        line-height: 1.22;
         margin: 0 0 8px;
       }
-      .step-body h3 .wb-mark {
-        margin-right: 0;
-        margin-top: 1px;
+      .step-body h3 .wb-mark,
+      .step-body h3 .ico-h3 {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        margin: 0 !important;
+      }
+      h2 .wb-mark, h2 .ico-h2, .donate-card h3 .ico-h2 {
+        width: 23px;
+        height: 23px;
+        border-radius: 7px;
       }
       .step-body p { font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
       .step-list li { font-size: 13px; line-height: 1.46; }
@@ -1652,7 +1685,7 @@
       <article class="step reveal">
         <div class="step-num">1</div>
         <div class="step-body">
-          <h3><span class="wb-mark" style="width:24px;height:24px;border-radius:7px;vertical-align:-0.25em;"><img src="assets/whitebird-favicon.png" alt="WhiteBird" /></span>Регистрация в WhiteBird</h3>
+          <h3><span class="wb-mark"><img src="assets/whitebird-favicon.png" alt="WhiteBird" /></span>Регистрация в WhiteBird</h3>
           <p>
             Открой <a href="https://whitebird.io/signup?refid=P3SmMhf8udW53q" target="_blank" rel="noopener">сайт WhiteBird (регистрация)</a> и пройди KYC (проверку паспорта). В будни с чёткими фото аппрувят за <strong>10–30 минут — пару часов</strong> (в выходные/при нагрузке — <strong>до 24–72 часов</strong>).
           </p>
@@ -1673,7 +1706,7 @@
       <article class="step reveal">
         <div class="step-num">2</div>
         <div class="step-body">
-          <h3><span class="wb-mark" style="width:24px;height:24px;border-radius:7px;vertical-align:-0.25em;box-shadow:0 6px 16px rgba(0,240,255,0.22);"><img src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" /></span>Кошелёк Bitget Wallet</h3>
+          <h3><span class="wb-mark" style="box-shadow:0 6px 16px rgba(0,240,255,0.22);"><img src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" /></span>Кошелёк Bitget Wallet</h3>
           <p>
             Создай некастодиальный кошелёк (ключи только у тебя, без посредников) и сохрани сид-фразу (12 секретных слов) <strong>на бумаге в офлайне</strong> — не в облаке и не в скриншотах.
           </p>
@@ -1704,7 +1737,7 @@
       <article class="step reveal">
         <div class="step-num">3</div>
         <div class="step-body">
-          <h3><span class="wb-mark" style="width:24px;height:24px;border-radius:7px;vertical-align:-0.25em;box-shadow:0 6px 16px rgba(0,240,255,0.22);"><img src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" /></span>Копируем адрес BEP-20</h3>
+          <h3><span class="wb-mark" style="box-shadow:0 6px 16px rgba(0,240,255,0.22);"><img src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" /></span>Копируем адрес BEP-20</h3>
           <ul class="step-list">
             <li>В Bitget Wallet: <strong>«Получить» → «USDT» → «BNB Chain (BEP-20)» → копируем адрес</strong>.</li>
             <li>Держим адрес в буфере — сейчас вставим его на сайте WhiteBird.</li>
@@ -1732,7 +1765,7 @@
       <article class="step reveal">
         <div class="step-num">4</div>
         <div class="step-body">
-          <h3><span class="wb-mark" style="width:24px;height:24px;border-radius:7px;vertical-align:-0.25em;"><img src="assets/whitebird-favicon.png" alt="WhiteBird" /></span>Покупаем USDT</h3>
+          <h3><span class="wb-mark"><img src="assets/whitebird-favicon.png" alt="WhiteBird" /></span>Покупаем USDT</h3>
           <p style="line-height:1.65;">Выбирай: <strong style="color:#a5f3fc;">RUB</strong> → <strong style="color:#a5f3fc;">USDT (Tether)</strong> → сеть <strong style="color:#a5f3fc;">BNB Smart Chain (BEP-20)</strong> → <strong style="color:#a5f3fc;">Внешний адрес</strong> и вставляй скопированный адрес.</p>
 
           <p style="font-size:13.5px;color:var(--text-soft);margin:0 0 10px;">
@@ -1809,7 +1842,7 @@
       <article class="step reveal">
         <div class="step-num">5</div>
         <div class="step-body">
-          <h3>Платим по QR на кассе <svg class="ico ico-h3"><use href="#i-qr"/></svg></h3>
+          <h3><svg class="ico ico-h3"><use href="#i-qr"/></svg>Платим по QR на кассе</h3>
           <p>
             Открывай Bitget Wallet → <strong>«Сканировать QR»</strong> → подтверждай платёж в USDT (или USDC). Конвертация в местную валюту происходит на лету.
           </p>
