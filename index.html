@@ -961,6 +961,111 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* Responsive mobile tuning */
+    /* Minimalist Lucide-style SVG icons */
+    .ico {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: -0.15em;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ico-cyan { color: var(--cyan); }
+    .ico-green { color: #34d399; }
+    .ico-amber { color: #fbbf24; }
+    .ico-red { color: #fb7185; }
+    .ico-violet { color: var(--violet); }
+    .ico-node {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      padding: 4px;
+      margin: 0 auto 6px;
+      width: 34px;
+      height: 34px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: var(--cyan);
+    }
+    .ico-node svg { width: 18px; height: 18px; }
+    .ico-h2 {
+      width: 24px;
+      height: 24px;
+      vertical-align: -0.18em;
+      margin-right: 6px;
+      color: var(--cyan);
+    }
+    .ico-h3 {
+      width: 20px;
+      height: 20px;
+      vertical-align: -0.18em;
+      margin-left: 4px;
+      color: var(--cyan);
+    }
+    .ico-inline {
+      width: 16px;
+      height: 16px;
+      vertical-align: -0.2em;
+      margin-right: 5px;
+    }
+    .ico-card {
+      width: 16px;
+      height: 16px;
+      margin-right: 6px;
+      vertical-align: -0.2em;
+    }
+    .ni-ico {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 3px;
+      width: 18px;
+      height: 18px;
+    }
+    .ni-ico svg { width: 17px; height: 17px; }
+    .pay-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .term-box strong {
+      display: flex !important;
+      align-items: center;
+      gap: 6px;
+    }
+    .alert strong.head {
+      display: flex !important;
+      align-items: center;
+      gap: 7px;
+    }
+    .promo-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .phone-zoom {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .th-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .th-note .ico {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+    }
+
     @media (max-width: 780px) {
       body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
       .nav-desktop { display: none; }
@@ -1032,6 +1137,27 @@
   </style>
 </head>
 <body>
+  <!-- Inline vector icon sprite (Lucide style) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  </svg>
   <div class="bg-aurora"></div>
   <div class="bg-grid"></div>
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -1066,25 +1192,25 @@
         <div class="flow-label">Как это работает за 10 секунд</div>
         <div class="flow-row">
           <div class="flow-node">
-            <span class="emoji">🇷🇺</span>
+            <span class="ico-node"><svg class="ico"><use href="#i-card"/></svg></span>
             <div class="title">Карта РФ</div>
             <div class="sub">0% / СБП</div>
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-node">
-            <span class="emoji">🦅</span>
+            <span class="ico-node"><svg class="ico"><use href="#i-repeat"/></svg></span>
             <div class="title">WhiteBird</div>
             <div class="sub">Обмен в USDT</div>
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-node">
-            <span class="emoji">👛</span>
+            <span class="ico-node"><svg class="ico"><use href="#i-wallet"/></svg></span>
             <div class="title">Bitget Wallet</div>
             <div class="sub">BEP-20</div>
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-node">
-            <span class="emoji">🌴</span>
+            <span class="ico-node"><svg class="ico"><use href="#i-qr"/></svg></span>
             <div class="title">QR на кассе</div>
             <div class="sub">7 стран</div>
           </div>
@@ -1114,7 +1240,7 @@
     <!-- 2. CHECK BEFORE START -->
     <div class="section-head reveal" id="check">
       <div class="eyebrow">Шаг 0 · фильтр до старта</div>
-      <h2>✅ Проверь, подходит ли тебе</h2>
+      <h2><svg class="ico ico-h2 ico-green"><use href="#i-check-circle"/></svg>Проверь, подходит ли тебе</h2>
       <p class="section-sub">Сразу убедись, что твоя страна работает и документы под рукой.</p>
     </div>
 
@@ -1131,7 +1257,8 @@
           <span class="chip"><span class="cc">KH</span>Камбоджа <span class="std">KHQR</span></span>
         </div>
         <div class="th-note">
-          ⚠️ <strong>Таиланд убрали:</strong> после претензий SEC Таиланда против Bitget (ноябрь–декабрь 2026) QR-оплата там недоступна. Перед поездкой всегда проверяй список стран внутри приложения.
+          <svg class="ico ico-amber"><use href="#i-alert"/></svg>
+          <span><strong>Таиланд убрали:</strong> после претензий SEC Таиланда против Bitget (ноябрь–декабрь 2026) QR-оплата там недоступна. Перед поездкой всегда проверяй список стран внутри приложения.</span>
         </div>
       </div>
 
@@ -1149,7 +1276,7 @@
     <!-- 3. WHY NOT P2P -->
     <div class="section-head reveal" id="compare">
       <div class="eyebrow">Коротко о главном</div>
-      <h2>⚡️ Почему WhiteBird, а не P2P</h2>
+      <h2><svg class="ico ico-h2"><use href="#i-zap"/></svg>Почему WhiteBird, а не P2P</h2>
       <p class="section-sub"><strong>WhiteBird</strong> — один из крупнейших регулируемых криптообменников в СНГ (резидент ПВТ Беларуси). Это не серый бот-однодневка, а крупная лицензированная площадка с официальными платёжными шлюзами и прозрачными условиями.</p>
     </div>
 
@@ -1189,38 +1316,38 @@
 
     <div class="pay-grid reveal" style="margin-top:12px;">
       <div class="pay-card best">
-        <div class="pay-top"><span class="pay-name">💸 0% за пополнение</span></div>
+        <div class="pay-top"><span class="pay-name"><svg class="ico ico-card ico-green"><use href="#i-percent"/></svg>0% за пополнение</span></div>
         <div class="pay-desc">Через Multitransfer и МТС Банк — 0% за ввод (без комиссии шлюза), а СБП и SberPay по фиксированным 1,5%. Комиссия обмена сервиса — отдельно.</div>
       </div>
       <div class="pay-card">
-        <div class="pay-top"><span class="pay-name">📊 Без P2P-спредов</span></div>
+        <div class="pay-top"><span class="pay-name"><svg class="ico ico-card ico-cyan"><use href="#i-chart"/></svg>Без P2P-спредов</span></div>
         <div class="pay-desc">Прозрачный курс сразу — не переплачиваешь дроповодам и не ловишь условия «кратных сумм».</div>
       </div>
       <div class="pay-card">
-        <div class="pay-top"><span class="pay-name">🛡️ Ниже риск 115-ФЗ и 161-ФЗ</span></div>
+        <div class="pay-top"><span class="pay-name"><svg class="ico ico-card ico-violet"><use href="#i-shield"/></svg>Ниже риск 115-ФЗ и 161-ФЗ</span></div>
         <div class="pay-desc">Деньги идут через официальные платёжные шлюзы, а не на случайную карту физлица — намного меньше шансов словить блок или «треугольник».</div>
       </div>
       <div class="pay-card">
-        <div class="pay-top"><span class="pay-name">⚡ Быстро и с бонусом</span></div>
+        <div class="pay-top"><span class="pay-name"><svg class="ico ico-card ico-amber"><use href="#i-zap"/></svg>Быстро и с бонусом</span></div>
         <div class="pay-desc">Настроил KYC один раз — меняешь за ~3 минуты, а код <code>baronantonov</code> режет комиссию первого обмена на <strong>−50%</strong>.</div>
       </div>
     </div>
 
     <div class="accordion reveal">
       <details class="acc">
-        <summary>💡 Новичок в крипте? Открой базу в 3 терминах</summary>
+        <summary><span><svg class="ico ico-inline ico-amber"><use href="#i-bulb"/></svg>Новичок в крипте? Открой базу в 3 терминах</span></summary>
         <div class="acc-body">
           <div class="terms-mini">
             <div class="term-box">
-              <strong>🔄 Что такое P2P</strong>
+              <strong><svg class="ico ico-inline ico-cyan"><use href="#i-repeat"/></svg>Что такое P2P</strong>
               Покупка крипты напрямую у человека. Неизвестно происхождение ни его рублей, ни монет — отсюда блокировки по 161-ФЗ и AML.
             </div>
             <div class="term-box">
-              <strong>🛤️ Сеть токена</strong>
+              <strong><svg class="ico ico-inline ico-violet"><use href="#i-layers"/></svg>Сеть токена</strong>
               USDT — цифровой доллар, ему нужны «рельсы» (TRC-20, ERC-20, BEP-20). Сети отличаются скоростью и комиссиями.
             </div>
             <div class="term-box">
-              <strong>☠️ Совпадение сетей</strong>
+              <strong><svg class="ico ico-inline ico-red"><use href="#i-alert"/></svg>Совпадение сетей</strong>
               Отправишь BEP-20 на адрес TRC-20 — деньги можно потерять навсегда. Кнопки «отменить» в блокчейне нет.
             </div>
           </div>
@@ -1231,7 +1358,7 @@
     <!-- 4. PREP -->
     <div class="section-head reveal" id="prep">
       <div class="eyebrow">Этап 1 · один раз</div>
-      <h2>⚙️ Подготовка</h2>
+      <h2><svg class="ico ico-h2"><use href="#i-settings"/></svg>Подготовка</h2>
       <p class="section-sub">Настройка занимает 5 минут + ожидание KYC (от 15 мин до 1–3 дней).</p>
     </div>
 
@@ -1248,7 +1375,7 @@
             <li><strong>Личная карта:</strong> ФИО в паспорте должно совпадать с твоим банком (телефон лучше указать как в СБП).</li>
           </ul>
           <div class="promo-box">
-            <div class="promo-head">🎁 −50% на комиссию первого обмена</div>
+            <div class="promo-head"><svg class="ico ico-inline ico-green"><use href="#i-gift"/></svg>−50% на комиссию первого обмена</div>
             <div class="promo-row">
               <span class="promo-code">baronantonov</span>
               <button class="copy-btn" type="button" data-copy="baronantonov">Копировать</button>
@@ -1269,7 +1396,7 @@
           </p>
           <p style="font-size:13.5px;color:var(--muted);">Переходи по кнопке и скачивай приложение; почту на сайте можно не оставлять — если код не подтянулся сам, введи <code>baronantonov</code> в <code>Профиль → Настройки → Рефералы</code> (успеть нужно в течение 7 дней после создания кошелька).</p>
           <div class="promo-box cyan">
-            <div class="promo-head">💳 До 20 USDT за виртуальную Visa (РФ-паспорт не подходит — нужен иностранный ID / права)</div>
+            <div class="promo-head"><svg class="ico ico-inline ico-cyan"><use href="#i-card"/></svg>До 20 USDT за виртуальную Visa (РФ-паспорт не подходит — нужен иностранный ID / права)</div>
             <div class="promo-row">
               <span class="promo-code">baronantonov</span>
               <button class="copy-btn" type="button" data-copy="baronantonov">Копировать</button>
@@ -1282,7 +1409,7 @@
     <!-- 5. EXCHANGE -->
     <div class="section-head reveal" id="exchange">
       <div class="eyebrow">Этап 2 · когда всё готово</div>
-      <h2>🚀 Пополнение и оплата</h2>
+      <h2><svg class="ico ico-h2"><use href="#i-rocket"/></svg>Пополнение и оплата</h2>
       <p class="section-sub">Жми на любой скриншот, чтобы приблизить детали.</p>
     </div>
 
@@ -1302,7 +1429,7 @@
                   <div class="phone-island"></div>
                   <div class="phone-glare"></div>
                   <img src="assets/bitget-receive.jpg?v=2" alt="Bitget Wallet Получение USDT" loading="lazy" />
-                  <div class="phone-zoom">🔍 Увеличить</div>
+                  <div class="phone-zoom"><svg class="ico" style="width:12px;height:12px;"><use href="#i-search"/></svg>Увеличить</div>
                   <div class="phone-home"></div>
                 </div>
               </div>
@@ -1310,7 +1437,7 @@
             <div class="shot-cap"><b>Bitget Wallet:</b> копируем адрес сети BNB Chain (BEP-20)</div>
           </div>
           <div class="alert">
-            <strong class="head">☠️ Только сеть BNB Smart Chain (BEP-20)</strong>
+            <strong class="head"><svg class="ico ico-inline ico-red"><use href="#i-alert"/></svg>Только сеть BNB Smart Chain (BEP-20)</strong>
             Трижды сверь сеть в обоих приложениях — ошибка необратима.
           </div>
         </div>
@@ -1363,7 +1490,7 @@
                   <div class="phone-island"></div>
                   <div class="phone-glare"></div>
                   <img src="assets/whitebird-web.jpg" alt="WhiteBird сайт обмен через Multitransfer с промокодом baronantonov" loading="lazy" />
-                  <div class="phone-zoom">🔍 Увеличить</div>
+                  <div class="phone-zoom"><svg class="ico" style="width:12px;height:12px;"><use href="#i-search"/></svg>Увеличить</div>
                   <div class="phone-home"></div>
                 </div>
               </div>
@@ -1376,7 +1503,7 @@
       <article class="step reveal">
         <div class="step-num">5</div>
         <div class="step-body">
-          <h3>Платим по QR на кассе 🌴</h3>
+          <h3>Платим по QR на кассе <svg class="ico ico-h3"><use href="#i-qr"/></svg></h3>
           <p>
             Открывай Bitget Wallet → <strong>«Сканировать QR»</strong> → подтверждай платёж в USDT (или USDC). Конвертация в местную валюту происходит на лету.
           </p>
@@ -1390,7 +1517,7 @@
     <!-- 6. SAFETY, SANCTIONS & FAQ -->
     <div class="section-head reveal" id="faq">
       <div class="eyebrow">Нюансы и безопасность</div>
-      <h2>🛡️ Санкции, риски и FAQ</h2>
+      <h2><svg class="ico ico-h2"><use href="#i-shield"/></svg>Санкции, риски и FAQ</h2>
     </div>
 
     <div class="alert reveal" style="margin-top:0;margin-bottom:14px;">
@@ -1445,7 +1572,7 @@
 
     <!-- 7. FINAL -->
     <section class="donate-card reveal">
-      <h3>☕️ Поддержи автора чашкой кофе</h3>
+      <h3><svg class="ico ico-h2 ico-amber"><use href="#i-coffee"/></svg>Поддержи автора чашкой кофе</h3>
       <p>Больше энергии — больше свежих и честных гайдов.</p>
       <a class="btn btn-donate" href="https://t.me/tribute/app?startapp=dOq2" target="_blank" rel="noopener">ПОДДЕРЖАТЬ</a>
     </section>
@@ -1458,10 +1585,10 @@
 
   <!-- Mobile bottom thumb navigation -->
   <nav class="bottom-nav" aria-label="Навигация">
-    <a href="#check"><span class="ni">🌍</span>Страны</a>
-    <a href="#prep"><span class="ni">⚙️</span>Старт</a>
-    <a href="#exchange"><span class="ni">🚀</span>Обмен</a>
-    <a href="#faq"><span class="ni">🛡️</span>FAQ</a>
+    <a href="#check"><span class="ni-ico"><svg class="ico"><use href="#i-globe"/></svg></span>Страны</a>
+    <a href="#prep"><span class="ni-ico"><svg class="ico"><use href="#i-settings"/></svg></span>Старт</a>
+    <a href="#exchange"><span class="ni-ico"><svg class="ico"><use href="#i-rocket"/></svg></span>Обмен</a>
+    <a href="#faq"><span class="ni-ico"><svg class="ico"><use href="#i-shield"/></svg></span>FAQ</a>
   </nav>
 
   <!-- Lightbox -->
