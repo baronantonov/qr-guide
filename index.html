@@ -1575,6 +1575,21 @@
       <h3><svg class="ico ico-h2 ico-amber"><use href="#i-coffee"/></svg>Поддержи автора чашкой кофе</h3>
       <p>Больше энергии — больше свежих и честных гайдов.</p>
       <a class="btn btn-donate" href="https://t.me/tribute/app?startapp=dOq2" target="_blank" rel="noopener">ПОДДЕРЖАТЬ</a>
+
+      <div style="margin:24px auto 0;max-width:460px;text-align:left;padding:16px;border-radius:16px;background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.12);">
+        <div style="font-size:13.5px;font-weight:700;color:#fff;margin-bottom:6px;">Или заодно проверь, как работает перевод между кошельками</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;line-height:1.45;">
+          Отправить → Криптовалюту → <strong>USDT</strong> → сеть <strong>BNB Chain (BEP-20)</strong> → вставь адрес:
+        </div>
+        <div class="promo-row" style="gap:8px;">
+          <span class="promo-code" style="font-size:12px;word-break:break-all;line-height:1.35;">0x04Ae1D284AED43a0A9a50F9AF32b433996d47542</span>
+          <button class="copy-btn" type="button" data-copy="0x04Ae1D284AED43a0A9a50F9AF32b433996d47542">Копировать</button>
+        </div>
+      </div>
+
+      <p style="font-size:12.5px;color:var(--muted);margin:14px auto 0;max-width:460px;">
+        Бесплатно поддержать тоже просто — регистрируйся по ссылкам в гайде с кодом <code>baronantonov</code> или перешли этот гайд другу перед поездкой.
+      </p>
     </section>
 
     <footer>
@@ -1669,7 +1684,8 @@
         const prev = btn.textContent;
         btn.textContent = "Скопировано ✓";
         btn.classList.add("copied");
-        showToast("Код " + val + " скопирован ✓");
+        const label = val.length > 20 ? "Адрес скопирован ✓" : "Код " + val + " скопирован ✓";
+        showToast(label);
         setTimeout(() => {
           btn.textContent = prev;
           btn.classList.remove("copied");
