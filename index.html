@@ -1191,6 +1191,69 @@
       font-weight: 600;
     }
 
+    /* Compact auto-cycling cashback phone mockup */
+    .cashback-layout {
+      display: grid;
+      grid-template-columns: 1fr 185px;
+      gap: 16px;
+      align-items: center;
+    }
+    .cb-phone {
+      max-width: 185px !important;
+      margin: 0 auto;
+    }
+    .cb-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 20;
+      overflow: hidden;
+      background: #04070e;
+    }
+    .cb-slider img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .cb-slider img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .cb-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .cb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .cb-dot.active {
+      width: 20px;
+      border-radius: 999px;
+      background: #34d399;
+    }
+    @media (max-width: 640px) {
+      .cashback-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .cb-phone {
+        max-width: 170px !important;
+      }
+    }
+
     @media (max-width: 780px) {
       body { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
       .nav-desktop { display: none; }
@@ -1726,11 +1789,36 @@
             <span class="qr-pill"><svg class="qr-logo"><use href="#q-stablecoin"/></svg>Stablecoin Pay <small>Япония</small></span>
             <span class="qr-pill"><svg class="qr-logo"><use href="#q-solanapay"/></svg>Solana Pay</span>
           </div>
-          <div class="promo-box" style="margin-top:0;padding:12px 14px;">
-            <div class="promo-head" style="margin-bottom:5px;align-items:center;"><svg class="ico ico-inline ico-green"><use href="#i-gift"/></svg>Кэшбэк за оплаты по QR</div>
-            <p style="margin:0;font-size:13.5px;color:var(--text-soft);line-height:1.48;">
-              Bitget Wallet периодически раздаёт награды за оплаты по QR — например, берёшь кофе за <strong>$1,2</strong>, а сверху прилетает <strong>$2</strong>. У друзей на практике стабильно капает от <strong>$0,01 до $5</strong> за покупку (акции могут меняться).
-            </p>
+          <div class="promo-box" style="margin-top:0;padding:14px 16px;">
+            <div class="cashback-layout">
+              <div>
+                <div class="promo-head" style="margin-bottom:6px;align-items:center;"><svg class="ico ico-inline ico-green"><use href="#i-gift"/></svg>Кэшбэк за оплаты по QR</div>
+                <p style="margin:0;font-size:13.5px;color:var(--text-soft);line-height:1.5;">
+                  Bitget Wallet периодически раздаёт награды за оплаты по QR — например, берёшь кофе за <strong>$1,2</strong>, а сверху прилетает <strong>$2</strong>. У друзей на практике стабильно капает от <strong>$0,01 до $5</strong> за покупку (акции могут меняться).
+                </p>
+              </div>
+              <div>
+                <div class="phone-frame cb-phone" id="cbFrame" data-lightbox="assets/cashback-5.jpg" data-caption="Кэшбэк за оплату по QR в Bitget Wallet">
+                  <div class="phone-bezel">
+                    <div class="phone-screen">
+                      <div class="phone-island"></div>
+                      <div class="phone-glare"></div>
+                      <div class="cb-slider" id="cbSlider">
+                        <img class="active" src="assets/cashback-5.jpg" alt="Кэшбэк 5 USDC за оплату по QR" loading="lazy" />
+                        <img src="assets/cashback-2.jpg" alt="Кэшбэк 2 USDC за оплату по QR" loading="lazy" />
+                        <img src="assets/cashback-1.jpg" alt="Кэшбэк 1 USDC за оплату по QR" loading="lazy" />
+                      </div>
+                      <div class="phone-home"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="cb-dots" id="cbDots" aria-label="Скриншоты кэшбэка">
+                  <button type="button" class="cb-dot active" data-slide="0" aria-label="5 USDC"></button>
+                  <button type="button" class="cb-dot" data-slide="1" aria-label="2 USDC"></button>
+                  <button type="button" class="cb-dot" data-slide="2" aria-label="1 USDC"></button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </article>
@@ -1999,6 +2087,29 @@
     lb.addEventListener("click", closeLb);
     lbClose.addEventListener("click", (e) => { e.stopPropagation(); closeLb(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+
+    // Auto-cycling cashback screenshots inside one Poco X6 Pro display
+    const cbSlides = Array.from(document.querySelectorAll("#cbSlider img"));
+    const cbDots = Array.from(document.querySelectorAll("#cbDots .cb-dot"));
+    const cbFrame = document.getElementById("cbFrame");
+    if (cbSlides.length > 1) {
+      let cbIdx = 0;
+      const setSlide = (idx) => {
+        cbIdx = (idx + cbSlides.length) % cbSlides.length;
+        cbSlides.forEach((img, i) => img.classList.toggle("active", i === cbIdx));
+        cbDots.forEach((dot, i) => dot.classList.toggle("active", i === cbIdx));
+        if (cbFrame) cbFrame.setAttribute("data-lightbox", cbSlides[cbIdx].getAttribute("src"));
+      };
+      let cbTimer = setInterval(() => setSlide(cbIdx + 1), 2800);
+      cbDots.forEach((dot) => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setSlide(Number(dot.getAttribute("data-slide")));
+          clearInterval(cbTimer);
+          cbTimer = setInterval(() => setSlide(cbIdx + 1), 2800);
+        });
+      });
+    }
   </script>
 </body>
 </html>
