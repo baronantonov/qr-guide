@@ -1207,21 +1207,34 @@
       .stats { grid-template-columns: repeat(2, 1fr); }
       .check-grid, .terms-mini, .pay-grid { grid-template-columns: 1fr; }
 
-      /* Compact 2-column country chips on mobile */
+      /* Compact uniform 2-column country chips on mobile (iPhone 375/390 & Poco X6 Pro 412) */
       .country-chips {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 7px;
+        gap: 8px;
       }
       .chip {
-        padding: 8px 9px;
+        display: grid;
+        grid-template-columns: 20px 1fr;
+        grid-template-rows: auto auto;
+        align-items: center;
+        column-gap: 8px;
+        row-gap: 1px;
+        padding: 9px 10px;
         font-size: 12.5px;
-        gap: 5px;
-        flex-wrap: wrap;
-        line-height: 1.25;
+        line-height: 1.2;
+      }
+      .chip .qr-logo,
+      .chip .flag-ico {
+        grid-row: 1 / 3;
+      }
+      .chip .std {
+        grid-column: 2;
+        font-size: 11px;
+        line-height: 1.2;
       }
 
-      /* Fit comparison table cleanly inside mobile width (zero micro-scroll) */
+      /* Fit comparison table cleanly inside mobile width (zero mid-word breaks) */
       .cmp-table {
         min-width: 0;
         width: 100%;
@@ -1229,9 +1242,33 @@
         font-size: 12px;
       }
       .cmp-table th, .cmp-table td {
-        padding: 9px 5px;
+        padding: 9px 6px;
         vertical-align: top;
-        word-wrap: break-word;
+        word-break: normal;
+        overflow-wrap: break-word;
+      }
+      .cmp-table th:first-child, .cmp-table td:first-child { width: 32%; }
+      .cmp-table th:nth-child(2), .cmp-table td:nth-child(2) { width: 33%; }
+      .cmp-table th:nth-child(3), .cmp-table td:nth-child(3) { width: 35%; }
+
+      /* Clean mobile donate button (no overflow on 375/390/412) */
+      .btn.btn-donate.copy-btn {
+        font-size: 14.5px;
+        padding: 13px 16px;
+        white-space: normal;
+        text-align: center;
+      }
+
+      /* Step headings with logo align cleanly on multi-line wrap */
+      .step-body h3 {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        line-height: 1.25;
+      }
+      .step-body h3 .wb-mark {
+        margin-right: 0;
+        margin-top: 2px;
       }
 
       .step {
@@ -1432,15 +1469,15 @@
         <thead>
           <tr>
             <th>Параметр</th>
-            <th>Классический P2P</th>
+            <th>Обычный P2P</th>
             <th class="good">WhiteBird → Bitget</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Риск 115-ФЗ и 161-ФЗ</strong></td>
-            <td class="bad">Высокий (карты дропов, «треугольники»)</td>
-            <td class="good">Ниже: нет P2P-переводов физлицам</td>
+            <td><strong>115-ФЗ и 161-ФЗ</strong></td>
+            <td class="bad">Высокий (дропы, схемы)</td>
+            <td class="good">Ниже: нет переводов физлицам</td>
           </tr>
           <tr>
             <td><strong>Хранение монет</strong></td>
@@ -1545,7 +1582,7 @@
           <p>
             <a class="btn btn-primary" href="https://web3.bitget.com/share/1W45GU" target="_blank" rel="noopener" style="width:100%;max-width:340px;">Создать Bitget Wallet →</a>
           </p>
-          <p style="font-size:13.5px;color:var(--muted);">Переходи по кнопке и скачивай приложение; почту на сайте можно не оставлять — если код не подтянулся сам, введи <code>baronantonov</code> в <code>Профиль → Настройки → Рефералы</code> (успеть нужно в течение 7 дней после создания кошелька).</p>
+          <p style="font-size:13.5px;color:var(--muted);">Переходи по кнопке и скачивай приложение; почту на сайте можно не оставлять — если код не подтянулся сам, введи <code>baronantonov</code> в течение 7 дней:<br /><code style="display:inline-block;margin-top:5px;">Профиль → Настройки → Рефералы</code></p>
           <div class="promo-box cyan">
             <div class="promo-head"><svg class="ico ico-inline ico-cyan"><use href="#i-card"/></svg>До 20 USDT за виртуальную Visa (РФ-паспорт не подходит — нужен иностранный ID / права)</div>
             <div class="promo-row">
@@ -1832,7 +1869,7 @@
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <div class="promo-code" style="font-size:12.5px;background:rgba(0,0,0,0.38);border:1px dashed rgba(245,158,11,0.45);border-radius:12px;padding:12px;word-break:break-all;line-height:1.4;text-align:center;">0x04Ae1D284AED43a0A9a50F9AF32b433996d47542</div>
-          <button class="btn btn-donate copy-btn" type="button" data-copy="0x04Ae1D284AED43a0A9a50F9AF32b433996d47542" style="width:100%;">Копировать адрес USDT (BEP-20)</button>
+          <button class="btn btn-donate copy-btn" type="button" data-copy="0x04Ae1D284AED43a0A9a50F9AF32b433996d47542" style="width:100%;">Копировать адрес USDT</button>
         </div>
       </div>
 
