@@ -636,7 +636,7 @@
     /* Payment method cards */
     .pay-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin: 12px 0 14px;
     }
@@ -1152,21 +1152,28 @@
                 <span class="pay-name">Multitransfer</span>
                 <span class="pay-tag">0% перевод</span>
               </div>
-              <div class="pay-desc"><strong>От 6 000 ₽.</strong> Нужен отдельный паспорт/KYC. Штатно: <strong>15–30 мин</strong>, ручная проверка: <strong>1–3 рабочих дня</strong>. Поддержка: <code>@assist_multitransfer_bot</code></div>
+              <div class="pay-desc"><strong>Лимиты:</strong> от 6 000 ₽ (макс. по лимиту шлюза и KYC, проверяется в заявке). Нужен отдельный паспорт/KYC. Штатно: <strong>15–30 мин</strong>, ручная проверка: <strong>1–3 рабочих дня</strong>. Поддержка: <code>@assist_multitransfer_bot</code></div>
             </div>
             <div class="pay-card">
               <div class="pay-top">
                 <span class="pay-name">МТС Банк</span>
-                <span class="pay-tag muted">~0% банк</span>
+                <span class="pay-tag">0% ввод</span>
               </div>
-              <div class="pay-desc"><strong>От 1 000 ₽.</strong> Выгодный тариф, но периодически бывают технические задержки зачисления.</div>
+              <div class="pay-desc"><strong>Лимиты:</strong> от 1 000 ₽ (макс. зависит от лимитов МТС Банка и аккаунта). Выгодный тариф, но периодически бывают технические задержки зачисления.</div>
+            </div>
+            <div class="pay-card">
+              <div class="pay-top">
+                <span class="pay-name">SberPay</span>
+                <span class="pay-tag muted">1,5%</span>
+              </div>
+              <div class="pay-desc"><strong>Лимиты:</strong> от 1 000 ₽ · до <strong>600 000 ₽</strong> за операцию/день · до <strong>5 000 000 ₽</strong> в месяц. Мгновенное зачисление через приложение Сбера.</div>
             </div>
             <div class="pay-card">
               <div class="pay-top">
                 <span class="pay-name">СБП (TMA)</span>
-                <span class="pay-tag muted">~1,5–2%</span>
+                <span class="pay-tag muted">1,5%</span>
               </div>
-              <div class="pay-desc"><strong>От 1 000 ₽.</strong> Стабильная скорость. Доступно <strong>только в Telegram Mini App</strong> (на сайте нет).</div>
+              <div class="pay-desc"><strong>Лимиты:</strong> от 1 000 ₽ · до <strong>500 000 ₽</strong> за операцию/день · до <strong>15 000 000 ₽</strong> в месяц. 24/7, <strong>только в Telegram Mini App</strong> (на сайте нет).</div>
             </div>
           </div>
 
@@ -1277,7 +1284,7 @@
       <details class="acc">
         <summary>Какие реальные комиссии при обмене?</summary>
         <div class="acc-body">
-          При оплате через <strong>Multitransfer</strong> перевод стоит 0%, через СБП обычно ~1,5–2%. Плюс сам WhiteBird удерживает комиссию сервиса за обмен (на скриншоте примера — 1 250 ₽ с 50 000 ₽, то есть ~2,5%) и микроскопическую комиссию сети блокчейн. Промокод <code>baronantonov</code> режет комиссию сервиса на <strong>−50%</strong> на первый обмен.
+          При оплате через <strong>Multitransfer</strong> (от 6 000 ₽) и <strong>МТС Банк</strong> (от 1 000 ₽) комиссия за ввод — 0%, через <strong>СБП</strong> и <strong>SberPay</strong> — <strong>1,5%</strong> (оба от 1 000 ₽). Плюс сам WhiteBird удерживает комиссию сервиса за обмен (на скриншоте примера — 1 250 ₽ с 50 000 ₽, то есть ~2,5%) и микроскопическую комиссию сети блокчейн. Промокод <code>baronantonov</code> режет комиссию сервиса на <strong>−50%</strong> на первый обмен.
         </div>
       </details>
     </div>
