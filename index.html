@@ -2076,7 +2076,36 @@
         font-size: 14px;
         white-space: nowrap;
       }
-      .checklist li { font-size: 15px; }
+      .panel:has(.checklist) {
+        display: flex;
+        flex-direction: column;
+      }
+      .checklist {
+        flex: 1;
+        display: grid;
+        grid-template-rows: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        margin: 14px 0 0;
+      }
+      .checklist li {
+        align-items: center;
+        gap: 12px;
+        font-size: 14.5px;
+        padding: 4px 2px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .checklist li:last-child {
+        border-bottom: none;
+      }
+      .checklist .tick {
+        flex: 0 0 22px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.34);
+        font-size: 12px;
+      }
 
       .section-head h2 { font-size: 28px; }
 
