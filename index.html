@@ -313,10 +313,9 @@
       gap: 8px;
     }
     .flow-node {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 11px 8px;
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
       text-align: center;
     }
     .flow-node .emoji { font-size: 18px; display: block; margin-bottom: 3px; }
@@ -394,10 +393,10 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 13px;
       font-weight: 700;
       color: #fff;
@@ -580,16 +579,21 @@
       margin-top: 2px;
     }
     .faq-inner details.acc {
-      background: rgba(255, 255, 255, 0.025);
-      border-radius: 12px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0;
+    }
+    .faq-inner details.acc:last-child {
+      border-bottom: none;
     }
     .faq-inner details.acc summary {
-      padding: 12px 14px;
+      padding: 12px 4px;
       font-size: 13.5px;
       min-height: 44px;
     }
     .faq-inner .acc-body {
-      padding: 0 14px 13px;
+      padding: 0 4px 13px;
       font-size: 13.5px;
     }
 
@@ -721,10 +725,11 @@
       margin-top: 4px;
     }
     .term-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      background: transparent;
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0;
+      padding: 11px 2px 2px;
       font-size: 13px;
     }
     .term-box strong { display: block; color: #fff; margin-bottom: 4px; }
@@ -739,12 +744,9 @@
       position: relative;
       overflow: hidden;
       background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 20px;
-      box-shadow: var(--shadow);
     }
     .step > * {
       position: relative;
@@ -951,14 +953,17 @@
       margin: 12px 0 14px;
     }
     .pay-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
+      background: transparent;
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0;
+      padding: 12px 2px 4px;
     }
     .pay-card.best {
-      border-color: rgba(16, 185, 129, 0.52);
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(21, 28, 45, 0.92));
+      border-top: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.05);
+      border-radius: 12px;
+      padding: 12px;
     }
     .pay-top {
       display: flex;
@@ -2205,28 +2210,28 @@
         <summary><span class="acc-head-left"><svg class="ico ico-inline ico-red"><use href="#i-shield"/></svg>Правила безопасности</span><span class="info-tag red">4 правила · важно</span></summary>
         <div class="acc-body">
           <div class="pay-grid" style="margin:4px 0 0;">
-            <div class="pay-card" style="border-color:rgba(239,68,68,0.28);background:rgba(239,68,68,0.05);">
+            <div class="pay-card">
               <div class="pay-top">
                 <span class="pay-name"><svg class="ico ico-card ico-red"><use href="#i-alert"/></svg>Только личный кошелёк</span>
                 <span class="pay-tag muted">не биржа</span>
               </div>
               <div class="pay-desc">Выводи монеты с WhiteBird <strong>только на свой Bitget Wallet</strong>. Не отправляй напрямую на централизованные биржи вроде Binance и Bybit — из-за санкций и AML-проверок они могут заморозить перевод.</div>
             </div>
-            <div class="pay-card" style="border-color:rgba(245,158,11,0.28);background:rgba(245,158,11,0.05);">
+            <div class="pay-card">
               <div class="pay-top">
                 <span class="pay-name"><svg class="ico ico-card ico-amber"><use href="#i-layers"/></svg>Одна сеть: BEP-20</span>
                 <span class="pay-tag muted">BNB Chain</span>
               </div>
               <div class="pay-desc">Всегда проверяй, что в обоих приложениях выбрана <strong>BNB Smart Chain · BEP-20</strong>, и перепроверяй первые/последние символы адреса. В крипте нет кнопки «Отменить» и службы возврата.</div>
             </div>
-            <div class="pay-card" style="border-color:rgba(34,211,238,0.25);background:rgba(34,211,238,0.04);">
+            <div class="pay-card">
               <div class="pay-top">
                 <span class="pay-name"><svg class="ico ico-card ico-cyan"><use href="#i-shield"/></svg>Сид-фраза — только бумага</span>
                 <span class="pay-tag muted">офлайн</span>
               </div>
               <div class="pay-desc">12 слов — это и есть твои деньги. Не фотографируй их, не храни в облаке, заметках или переписках. Если держишь заметные суммы — обязательно сделай резервную копию на бумаге.</div>
             </div>
-            <div class="pay-card" style="border-color:rgba(16,185,129,0.25);background:rgba(16,185,129,0.04);">
+            <div class="pay-card">
               <div class="pay-top">
                 <span class="pay-name"><svg class="ico ico-card ico-green"><use href="#i-wallet"/></svg>Личная карта и лимиты</span>
                 <span class="pay-tag muted">115-ФЗ</span>
@@ -2536,11 +2541,9 @@
       <h3><svg class="ico ico-h2 ico-amber"><use href="#i-coffee"/></svg>Кофе для автора</h3>
       <p>Понравился гайд? Угости кофе — и заодно проверь перевод в сети <strong>BEP-20</strong>.</p>
 
-      <div style="margin:0 auto;max-width:560px;text-align:left;padding:16px;border-radius:16px;background:rgba(0,0,0,0.3);border:1px solid rgba(245,158,11,0.3);">
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="promo-code" style="font-size:clamp(9.2px, 2.55vw, 13px);letter-spacing:-0.02em;background:rgba(0,0,0,0.35);border:1px dashed rgba(245,158,11,0.4);border-radius:10px;padding:11px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;">0x04Ae1D284AED43a0A9a50F9AF32b433996d47542</div>
-          <button class="btn btn-donate copy-btn" type="button" data-copy="0x04Ae1D284AED43a0A9a50F9AF32b433996d47542" style="width:100%;">Копировать адрес USDT (BEP-20)</button>
-        </div>
+      <div style="margin:0 auto;max-width:520px;display:flex;flex-direction:column;gap:10px;">
+        <div class="promo-code" style="font-size:clamp(9.2px, 2.55vw, 13px);letter-spacing:-0.02em;background:rgba(0,0,0,0.25);border:1px dashed rgba(245,158,11,0.4);border-radius:10px;padding:11px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;">0x04Ae1D284AED43a0A9a50F9AF32b433996d47542</div>
+        <button class="btn btn-donate copy-btn" type="button" data-copy="0x04Ae1D284AED43a0A9a50F9AF32b433996d47542" style="width:100%;">Копировать адрес USDT (BEP-20)</button>
       </div>
     </section>
 
