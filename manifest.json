@@ -1,0 +1,26 @@
+{
+  "name": "QR Survival Guide 2026",
+  "short_name": "QR Guide",
+  "description": "Пошаговая памятка: оплата по QR за границей из рублей через WhiteBird и Bitget Wallet.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060913",
+  "theme_color": "#060913",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

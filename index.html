@@ -8,7 +8,14 @@
   <meta property="og:title" content="Survival Guide 2026 — Оплата по QR за границей из рублей" />
   <meta property="og:description" content="7 стран, схема за 10 секунд, сроки KYC, промокод baronantonov и честный разбор санкций и комиссий. Декабрь 2026." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#05070c" />
+  <meta name="theme-color" content="#060913" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="QR Guide" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -1542,6 +1549,137 @@
       }
     }
 
+    /* PWA save button & install modal */
+    .save-cta {
+      display: flex;
+      justify-content: center;
+      margin: 22px 0 6px;
+    }
+    .btn-save {
+      width: 100%;
+      max-width: 340px;
+      min-height: 52px;
+      border-radius: 16px;
+      font-size: 15.5px;
+    }
+    .pwa-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(3, 5, 10, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .pwa-modal.open { display: flex; }
+    .pwa-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 24px;
+      padding: 20px 18px 18px;
+      background: #0f1629;
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.72);
+    }
+    .pwa-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .pwa-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-right: 36px;
+    }
+    .pwa-app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(34, 211, 238, 0.22);
+    }
+    .pwa-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .pwa-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .pwa-installed {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .pwa-installed[hidden],
+    #pwaInstallBtn[hidden],
+    .pwa-hint[hidden] { display: none !important; }
+    .pwa-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-top: 10px;
+    }
+    .pwa-card-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #67e8f9;
+      margin-bottom: 8px;
+    }
+    .pwa-hint {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-soft);
+    }
+    .pwa-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--text-soft);
+    }
+    @media (max-width: 780px) {
+      .pwa-modal {
+        align-items: flex-end;
+        padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+      }
+      .pwa-sheet {
+        max-width: none;
+        border-radius: 22px;
+      }
+    }
+
     </style>
 </head>
 <body>
@@ -1569,6 +1707,8 @@
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
     <symbol id="i-sim" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><rect x="8" y="13" width="8" height="6" rx="1"/></symbol>
     <symbol id="i-trending" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></symbol>
     <!-- Crisp vector country flags -->
     <symbol id="f-id" viewBox="0 0 24 16"><rect width="24" height="8" fill="#e11d48"/><rect y="8" width="24" height="8" fill="#f8fafc"/></symbol>
     <symbol id="f-vn" viewBox="0 0 24 16"><rect width="24" height="16" fill="#da251d"/><polygon points="12,3.4 13.1,6.9 16.8,6.9 13.8,9 14.9,12.5 12,10.3 9.1,12.5 10.2,9 7.2,6.9 10.9,6.9" fill="#ffde00"/></symbol>
@@ -2142,6 +2282,12 @@
       </p>
     </section>
 
+    <div class="save-cta reveal">
+      <button class="btn btn-primary btn-save" type="button" id="pwaOpenBtn">
+        <svg class="ico" style="width:18px;height:18px;"><use href="#i-download"/></svg>Сохрани памятку
+      </button>
+    </div>
+
     <footer>
       © 2026 Автор: <a href="https://t.me/baronantonov" target="_blank" rel="noopener">@baronantonov</a> ·
       Канал: <a href="https://t.me/baronantonov_cv" target="_blank" rel="noopener">Business Boost</a>
@@ -2152,6 +2298,43 @@
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Закрыть">×</button>
     <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- PWA install modal -->
+  <div class="pwa-modal" id="pwaModal" role="dialog" aria-modal="true" aria-labelledby="pwaTitle" aria-hidden="true">
+    <div class="pwa-sheet">
+      <button class="pwa-close" type="button" id="pwaCloseBtn" aria-label="Закрыть">×</button>
+      <div class="pwa-head">
+        <img src="assets/icon-192.png" alt="QR Guide" class="pwa-app-icon" />
+        <div>
+          <div class="pwa-title" id="pwaTitle">Сохрани памятку</div>
+          <div class="pwa-sub">Откроется как приложение — и даже без интернета</div>
+        </div>
+      </div>
+
+      <div class="pwa-installed" id="pwaInstalledNote" hidden>
+        <svg class="ico ico-inline ico-green"><use href="#i-check-circle"/></svg>Памятка уже установлена на этом устройстве.
+      </div>
+
+      <div class="pwa-card">
+        <div class="pwa-card-title">Android</div>
+        <button class="btn btn-primary" type="button" id="pwaInstallBtn" style="width:100%;" hidden>
+          <svg class="ico" style="width:18px;height:18px;"><use href="#i-download"/></svg>Установить как приложение
+        </button>
+        <p class="pwa-hint" id="pwaAndroidHint">
+          Открой меню браузера <strong>⋮</strong> → выбери <strong>«Установить приложение»</strong> или <strong>«Добавить на главный экран»</strong>.
+        </p>
+      </div>
+
+      <div class="pwa-card">
+        <div class="pwa-card-title">iPhone ( Safari )</div>
+        <ol class="pwa-steps">
+          <li>Нажми <strong>«Поделиться»</strong> <svg class="ico ico-cyan" style="width:15px;height:15px;vertical-align:-0.18em;"><use href="#i-share"/></svg> внизу экрана Safari.</li>
+          <li>Выбери пункт <strong>«На экран „Домой“»</strong>.</li>
+          <li>Нажми <strong>«Добавить»</strong> в правом верхнем углу.</li>
+        </ol>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast">Скопировано ✓</div>
@@ -2259,6 +2442,84 @@
         });
       });
     }
+
+    // PWA: register service worker & handle "Сохрани памятку" modal
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    const pwaModal = document.getElementById("pwaModal");
+    const pwaOpenBtn = document.getElementById("pwaOpenBtn");
+    const pwaCloseBtn = document.getElementById("pwaCloseBtn");
+    const pwaInstallBtn = document.getElementById("pwaInstallBtn");
+    const pwaAndroidHint = document.getElementById("pwaAndroidHint");
+    const pwaInstalledNote = document.getElementById("pwaInstalledNote");
+
+    let deferredPrompt = null;
+    const isStandalone = () =>
+      window.matchMedia("(display-mode: standalone)").matches || Boolean(window.navigator.standalone);
+
+    const syncPwaState = () => {
+      const installed = isStandalone();
+      if (pwaInstalledNote) pwaInstalledNote.hidden = !installed;
+      if (pwaInstallBtn) {
+        pwaInstallBtn.hidden = installed || !deferredPrompt;
+      }
+      if (pwaAndroidHint) {
+        pwaAndroidHint.hidden = installed || Boolean(deferredPrompt);
+      }
+    };
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      syncPwaState();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      if (pwaInstalledNote) pwaInstalledNote.hidden = false;
+      if (pwaInstallBtn) pwaInstallBtn.hidden = true;
+      if (pwaAndroidHint) pwaAndroidHint.hidden = true;
+      showToast("Памятка установлена ✓");
+    });
+
+    const openPwaModal = () => {
+      syncPwaState();
+      pwaModal.classList.add("open");
+      pwaModal.setAttribute("aria-hidden", "false");
+    };
+    const closePwaModal = () => {
+      pwaModal.classList.remove("open");
+      pwaModal.setAttribute("aria-hidden", "true");
+    };
+
+    if (pwaOpenBtn) pwaOpenBtn.addEventListener("click", openPwaModal);
+    if (pwaCloseBtn) pwaCloseBtn.addEventListener("click", closePwaModal);
+    if (pwaModal) {
+      pwaModal.addEventListener("click", (e) => {
+        if (e.target === pwaModal) closePwaModal();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && pwaModal?.classList.contains("open")) closePwaModal();
+    });
+
+    if (pwaInstallBtn) {
+      pwaInstallBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === "accepted") {
+          deferredPrompt = null;
+          closePwaModal();
+        }
+        syncPwaState();
+      });
+    }
+    syncPwaState();
   </script>
 </body>
 </html>
