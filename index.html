@@ -2073,12 +2073,12 @@
 
       .section-head h2 { font-size: 28px; }
 
-      .timeline { gap: 22px; }
+      .timeline { gap: 24px; }
       .step {
         padding: 28px 34px;
       }
       .step-head {
-        margin-bottom: 14px;
+        margin-bottom: 18px;
       }
       .step-head h3 {
         font-size: 22px;
@@ -2087,44 +2087,48 @@
         font-size: 15.5px;
         line-height: 1.62;
       }
+      /* Consistent two-column balance: full-width left stack aligned cleanly with right device */
       .step-body:has(> .shot-single) {
         display: grid;
-        grid-template-columns: minmax(0, 1.15fr) 308px;
+        grid-template-columns: minmax(0, 1fr) 292px;
         grid-auto-flow: dense;
         grid-auto-rows: min-content;
-        align-content: start;
-        column-gap: 44px;
+        align-content: center;
+        column-gap: 48px;
         row-gap: 14px;
-        align-items: start;
       }
       .step-body:has(> .shot-single .s3-wrap) {
-        grid-template-columns: minmax(0, 1.05fr) 388px;
+        grid-template-columns: minmax(0, 1fr) 372px;
       }
       .step-body:has(> .shot-single) > *:not(.shot-single) {
         grid-column: 1;
         margin-top: 0;
         margin-bottom: 0;
+        width: 100%;
+      }
+      .step-body:has(> .shot-single) > p > .btn-primary {
+        margin: 4px 0 6px;
       }
       .step-body:has(> .shot-single) > .shot-single {
         grid-column: 2;
         grid-row: 1 / span 12;
-        margin: -36px 0 0;
-        align-self: center;
+        margin: -42px 0 0;
+        align-self: start;
       }
       .step-body:has(> .shot-single) .shot-single .phone-frame {
-        max-width: 284px;
+        max-width: 264px;
       }
       .step-body:has(> .shot-single) #s3Frame {
-        max-width: 280px;
+        max-width: 264px;
       }
       .step-body:has(> .shot-single) .s3-nav {
-        flex: 0 0 40px;
-        width: 40px;
-        height: 40px;
-        font-size: 22px;
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        font-size: 21px;
       }
       .step-body:has(> .shot-single) .shot-cap {
-        max-width: 296px;
+        max-width: 280px;
         text-align: center;
         font-size: 12.5px;
         line-height: 1.4;
@@ -2133,38 +2137,60 @@
         display: none;
       }
       .step-body:has(> .shot-single) .btn-primary {
-        max-width: 360px !important;
+        max-width: 340px !important;
         min-height: 52px;
         font-size: 15.5px;
       }
-      .step-body:has(> .shot-single) .promo-box {
-        max-width: 520px;
+      /* Full-width aligned left boxes (single visual edge) */
+      .step-body:has(> .shot-single) .promo-box,
+      .step-body:has(> .shot-single) .alert,
+      .step-body:has(> .shot-single) details.acc {
+        max-width: none;
+        width: 100%;
+      }
+      /* Step 5 cashback box: balanced two-column proportion without green dead space */
+      .step-body .promo-box:has(.cashback-layout) {
+        padding: 18px 26px !important;
+        background: rgba(16, 185, 129, 0.06);
+        border-color: rgba(16, 185, 129, 0.24);
       }
       .cashback-layout {
-        grid-template-columns: 1fr 248px;
-        gap: 32px;
+        grid-template-columns: minmax(0, 1fr) 236px;
+        gap: 44px;
+        align-items: center;
+      }
+      .cashback-layout > div:first-child {
+        max-width: 560px;
+      }
+      .cashback-layout .promo-head {
+        font-size: 16px;
+        margin-bottom: 10px !important;
+      }
+      .cashback-layout .step-list {
+        font-size: 15px !important;
+        line-height: 1.6;
       }
       .cb-phone {
-        max-width: 248px !important;
+        max-width: 216px !important;
       }
     }
     @media (min-width: 1360px) {
       .container,
       .topbar-inner {
-        max-width: 1280px;
+        max-width: 1240px;
       }
       .step-body:has(> .shot-single) {
-        grid-template-columns: minmax(0, 1.2fr) 326px;
-        column-gap: 54px;
+        grid-template-columns: minmax(0, 1fr) 304px;
+        column-gap: 56px;
       }
       .step-body:has(> .shot-single .s3-wrap) {
-        grid-template-columns: minmax(0, 1.1fr) 412px;
+        grid-template-columns: minmax(0, 1fr) 392px;
       }
       .step-body:has(> .shot-single) .shot-single .phone-frame {
-        max-width: 304px;
+        max-width: 278px;
       }
       .step-body:has(> .shot-single) #s3Frame {
-        max-width: 300px;
+        max-width: 278px;
       }
     }
 
