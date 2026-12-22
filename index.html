@@ -606,6 +606,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      width: 100%;
       padding: 14px 16px;
       border-radius: 18px;
       background: var(--surface);
@@ -614,6 +615,9 @@
       border: 1px solid var(--border);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
       color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
       text-decoration: none !important;
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
@@ -625,9 +629,10 @@
     .qn-chip:active {
       transform: scale(0.99);
     }
-    .qn-chip--amber:hover {
-      border-color: rgba(245, 158, 11, 0.42);
-      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.1);
+    .qn-chip--amber:hover,
+    .qn-chip--amber.is-open {
+      border-color: rgba(245, 158, 11, 0.48);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.12);
     }
     .qn-chip--cyan:hover {
       border-color: rgba(34, 211, 238, 0.42);
@@ -688,22 +693,25 @@
     }
     @media (max-width: 560px) {
       .quick-nav {
-        grid-template-columns: 1fr;
-        gap: 9px;
-        margin-top: 10px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin: 0 auto 18px;
       }
       .qn-chip {
-        padding: 12px 14px;
-        border-radius: 16px;
+        padding: 10px 10px;
+        gap: 8px;
+        border-radius: 14px;
       }
       .qn-ico {
-        flex-basis: 34px;
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
       }
-      .qn-title { font-size: 14px; }
-      .qn-sub { font-size: 12px; }
+      .qn-ico .ico { width: 16px; height: 16px; }
+      .qn-title { font-size: 13.5px; }
+      .qn-sub { font-size: 11px; }
+      .qn-arrow { display: none; }
     }
 
     .terms-mini {
@@ -1985,14 +1993,14 @@
         Короткий мобильный гайд для экспатов и путешественников: пополняешь свой криптокошелёк с карты РФ и платишь на кассе по QR.
       </p>
       <div class="quick-nav" aria-label="Быстрый выбор маршрута">
-        <a class="qn-chip qn-chip--amber" href="#beginnerBox" id="qnBeginner">
+        <button class="qn-chip qn-chip--amber" type="button" id="qnBeginner" aria-expanded="false" aria-controls="beginnerBox">
           <span class="qn-ico"><svg class="ico ico-amber"><use href="#i-bulb"/></svg></span>
           <span class="qn-text">
             <span class="qn-title">Нипанятна</span>
-            <span class="qn-sub">Гайд для новичков</span>
+            <span class="qn-sub">База для новичков</span>
           </span>
-          <span class="qn-arrow" aria-hidden="true">→</span>
-        </a>
+          <span class="qn-arrow" aria-hidden="true">↓</span>
+        </button>
         <a class="qn-chip qn-chip--cyan" href="#prep">
           <span class="qn-ico"><svg class="ico ico-cyan"><use href="#i-rocket"/></svg></span>
           <span class="qn-text">
@@ -2002,6 +2010,38 @@
           <span class="qn-arrow" aria-hidden="true">→</span>
         </a>
       </div>
+
+      <details class="acc" id="beginnerBox" hidden style="max-width:640px;margin:-10px auto 22px;text-align:left;">
+        <summary><span class="acc-head-left"><svg class="ico ico-inline ico-amber"><use href="#i-bulb"/></svg>База для новичка</span><span class="info-tag amber">6 терминов</span></summary>
+        <div class="acc-body">
+          <div class="terms-mini">
+            <div class="term-box">
+              <strong><svg class="ico ico-inline ico-cyan"><use href="#i-repeat"/></svg>Что такое P2P</strong>
+              Покупка валюты с рук, у случайного человека на карту. Ты не знаешь, откуда у него деньги — банк может решить, что перевод подозрительный, и заблокировать твою карту.
+            </div>
+            <div class="term-box">
+              <strong><svg class="ico ico-inline ico-green"><use href="#i-wallet"/></svg>Личный кошелёк</strong>
+              Как наличные в своём кармане, а не на счёте в банке. На бирже деньгами управляет компания и может их заморозить, а в некастодиальном Bitget Wallet доступ есть только у тебя — по сид-фразе из 12 слов, о ней дальше.
+            </div>
+            <div class="term-box">
+              <strong><svg class="ico ico-inline ico-amber"><use href="#i-shield"/></svg>Сид-фраза из 12 слов</strong>
+              Сид-фраза — это и есть твои деньги, а некастодиальные кошельки — просто «обложки» для доступа. Введёшь эти 12 слов в любой другой кошелёк — увидишь те же самые активы. Правило одно: у кого сид-фраза, того и деньги. Потеряешь — никто не восстановит, сфоткаешь или скинешь в сеть — могут забрать всё. Храни только на бумаге.
+            </div>
+            <div class="term-box">
+              <strong><svg class="ico ico-inline ico-violet"><use href="#i-layers"/></svg>Сеть: BEP-20, TRC-20 и др.</strong>
+              USDT — это просто цифровой доллар, 1 USDT ≈ 1 $. Чтобы его переслать, выбирают «дорогу» — сеть; в нашем гайде это всегда BEP-20. Разные сети — как разные службы доставки: разная скорость и цена.
+            </div>
+            <div class="term-box">
+              <strong><svg class="ico ico-inline ico-red"><use href="#i-alert"/></svg>Почему важна одна сеть</strong>
+              Сеть при отправке и получении должна совпадать — как если слать посылку по верному адресу, но не в ту страну. Кнопки «отменить» и «позвонить в поддержку» в крипте нет: ошибка может стоить всех денег.
+            </div>
+            <div class="term-box">
+              <strong><svg class="ico ico-inline ico-cyan"><use href="#i-zap"/></svg>Комиссия за перевод — газ</strong>
+              За отправку сеть берёт крошечную плату — «газ». При оплате по QR на кассе её нет вообще. А для обычного перевода другу не нужно покупать отдельные монеты BNB — просто пополни баланс GetGas прямо в кошельке.
+            </div>
+          </div>
+        </div>
+      </details>
 
       <div class="flow-card">
         <div class="flow-label">Как это работает за 10 секунд</div>
@@ -2129,37 +2169,6 @@
           <p style="margin:0;color:var(--text-soft);">
             Промокод <code>baronantonov</code> режет комиссию <strong>одного</strong> обмена на <strong>−50%</strong> — выходит <strong>~1%</strong>. Для первого тестового обмена можно взять <code>START</code>: он работает только на первом обмене.
           </p>
-        </div>
-      </details>
-      <details class="acc" id="beginnerBox">
-        <summary><span class="acc-head-left"><svg class="ico ico-inline ico-amber"><use href="#i-bulb"/></svg>База для новичка</span><span class="info-tag amber">6 терминов</span></summary>
-        <div class="acc-body">
-          <div class="terms-mini">
-            <div class="term-box">
-              <strong><svg class="ico ico-inline ico-cyan"><use href="#i-repeat"/></svg>Что такое P2P</strong>
-              Покупка валюты с рук, у случайного человека на карту. Ты не знаешь, откуда у него деньги — банк может решить, что перевод подозрительный, и заблокировать твою карту.
-            </div>
-            <div class="term-box">
-              <strong><svg class="ico ico-inline ico-green"><use href="#i-wallet"/></svg>Личный кошелёк</strong>
-              Как наличные в своём кармане, а не на счёте в банке. На бирже деньгами управляет компания и может их заморозить, а в некастодиальном Bitget Wallet доступ есть только у тебя — по сид-фразе из 12 слов, о ней дальше.
-            </div>
-            <div class="term-box">
-              <strong><svg class="ico ico-inline ico-amber"><use href="#i-shield"/></svg>Сид-фраза из 12 слов</strong>
-              Сид-фраза — это и есть твои деньги, а некастодиальные кошельки — просто «обложки» для доступа. Введёшь эти 12 слов в любой другой кошелёк — увидишь те же самые активы. Правило одно: у кого сид-фраза, того и деньги. Потеряешь — никто не восстановит, сфоткаешь или скинешь в сеть — могут забрать всё. Храни только на бумаге.
-            </div>
-            <div class="term-box">
-              <strong><svg class="ico ico-inline ico-violet"><use href="#i-layers"/></svg>Сеть: BEP-20, TRC-20 и др.</strong>
-              USDT — это просто цифровой доллар, 1 USDT ≈ 1 $. Чтобы его переслать, выбирают «дорогу» — сеть; в нашем гайде это всегда BEP-20. Разные сети — как разные службы доставки: разная скорость и цена.
-            </div>
-            <div class="term-box">
-              <strong><svg class="ico ico-inline ico-red"><use href="#i-alert"/></svg>Почему важна одна сеть</strong>
-              Сеть при отправке и получении должна совпадать — как если слать посылку по верному адресу, но не в ту страну. Кнопки «отменить» и «позвонить в поддержку» в крипте нет: ошибка может стоить всех денег.
-            </div>
-            <div class="term-box">
-              <strong><svg class="ico ico-inline ico-cyan"><use href="#i-zap"/></svg>Комиссия за перевод — газ</strong>
-              За отправку сеть берёт крошечную плату — «газ». При оплате по QR на кассе её нет вообще. А для обычного перевода другу не нужно покупать отдельные монеты BNB — просто пополни баланс GetGas прямо в кошельке.
-            </div>
-          </div>
         </div>
       </details>
     </div>
@@ -2866,12 +2875,21 @@
       updateS3Ui(0);
     }
 
-    // Auto-open target info accordion when jumping via quick-nav
+    // Toggle inline "База для новичка" spoiler right under quick-nav buttons
     const qnBeginner = document.getElementById("qnBeginner");
-    if (qnBeginner) {
+    const beginnerBox = document.getElementById("beginnerBox");
+    if (qnBeginner && beginnerBox) {
+      const syncBeginner = (show) => {
+        beginnerBox.hidden = !show;
+        beginnerBox.open = show;
+        qnBeginner.classList.toggle("is-open", show);
+        qnBeginner.setAttribute("aria-expanded", String(show));
+      };
       qnBeginner.addEventListener("click", () => {
-        const box = document.getElementById("beginnerBox");
-        if (box) box.open = true;
+        syncBeginner(beginnerBox.hidden || !beginnerBox.open);
+      });
+      beginnerBox.addEventListener("toggle", () => {
+        if (!beginnerBox.open) syncBeginner(false);
       });
     }
   </script>
