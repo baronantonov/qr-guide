@@ -1,4 +1,4 @@
-const CACHE_NAME = "qr-guide-v1";
+const CACHE_NAME = "qr-guide-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -8,7 +8,12 @@ const PRECACHE_URLS = [
   "./assets/apple-touch-icon.png",
   "./assets/whitebird-favicon.png",
   "./assets/bitget-wallet-logo.png",
-  "./assets/bitget-receive.jpg?v=2",
+  "./assets/step3-1.jpg",
+  "./assets/step3-2.jpg",
+  "./assets/step3-3.jpg",
+  "./assets/step3-4.jpg",
+  "./assets/step3-5.jpg",
+  "./assets/step3-6.jpg",
   "./assets/whitebird-web.jpg",
   "./assets/cashback-5.jpg",
   "./assets/cashback-2.jpg",

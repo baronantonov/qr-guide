@@ -1680,6 +1680,91 @@
       }
     }
 
+    /* Step 3 swipeable screenshot slider */
+    .s3-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .s3-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      touch-action: pan-x pan-y;
+    }
+    .s3-track::-webkit-scrollbar { display: none; }
+    .s3-track img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: auto;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .s3-nav {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 21, 35, 0.85);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0 2px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .s3-nav:hover:not(:disabled) {
+      border-color: rgba(34, 211, 238, 0.55);
+      background: rgba(34, 211, 238, 0.16);
+    }
+    .s3-nav:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+    .s3-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .s3-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.26);
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .s3-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--cyan);
+    }
+    .s3-swipe-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    @media (max-width: 780px) {
+      .s3-wrap { gap: 6px; }
+      .s3-nav { flex: 0 0 32px; width: 32px; height: 32px; font-size: 20px; }
+      #s3Frame { max-width: 248px; }
+    }
+
     </style>
 </head>
 <body>
@@ -1995,17 +2080,37 @@
             <li>Держим адрес в буфере — сейчас вставим его на сайте WhiteBird.</li>
           </ul>
           <div class="shot-single">
-            <div class="phone-frame" data-lightbox="assets/bitget-receive.jpg?v=2" data-caption="Bitget Wallet — получение USDT (BNB Chain)">
-              <div class="phone-bezel">
-                <div class="phone-screen">
-                  <div class="phone-island"></div>
-                  <div class="phone-glare"></div>
-                  <img src="assets/bitget-receive.jpg?v=2" alt="Bitget Wallet Получение USDT" loading="lazy" />
-                  <div class="phone-home"></div>
+            <div class="s3-wrap">
+              <button type="button" class="s3-nav prev" id="s3Prev" aria-label="Предыдущий скриншот">‹</button>
+              <div class="phone-frame" id="s3Frame" data-lightbox="assets/step3-1.jpg" data-caption="Bitget Wallet — пошаговое получение адреса USDT ( BNB Chain )">
+                <div class="phone-bezel">
+                  <div class="phone-screen">
+                    <div class="phone-island"></div>
+                    <div class="phone-glare"></div>
+                    <div class="s3-track" id="s3Track">
+                      <img src="assets/step3-1.jpg" alt="Шаг 1: Депозит или Пополнить" loading="lazy" />
+                      <img src="assets/step3-2.jpg" alt="Шаг 2: Получить криптовалюту" loading="lazy" />
+                      <img src="assets/step3-3.jpg" alt="Шаг 3: Токен USDT" loading="lazy" />
+                      <img src="assets/step3-4.jpg" alt="Шаг 4: Сеть BNB Chain" loading="lazy" />
+                      <img src="assets/step3-5.jpg" alt="Шаг 5: Резервное копирование сид-фразы" loading="lazy" />
+                      <img src="assets/step3-6.jpg" alt="Шаг 6: Скопировать адрес USDT" loading="lazy" />
+                    </div>
+                    <div class="phone-home"></div>
+                  </div>
                 </div>
               </div>
+              <button type="button" class="s3-nav next" id="s3Next" aria-label="Следующий скриншот">›</button>
             </div>
-            <div class="shot-cap"><b>Bitget Wallet:</b> экран получения USDT</div>
+            <div class="s3-dots" id="s3Dots" aria-label="Скриншоты шага 3">
+              <button type="button" class="s3-dot active" data-slide="0" aria-label="Слайд 1"></button>
+              <button type="button" class="s3-dot" data-slide="1" aria-label="Слайд 2"></button>
+              <button type="button" class="s3-dot" data-slide="2" aria-label="Слайд 3"></button>
+              <button type="button" class="s3-dot" data-slide="3" aria-label="Слайд 4"></button>
+              <button type="button" class="s3-dot" data-slide="4" aria-label="Слайд 5"></button>
+              <button type="button" class="s3-dot" data-slide="5" aria-label="Слайд 6"></button>
+            </div>
+            <div class="shot-cap"><b id="s3Cap">1/6 · Жми «Депозит» или «Пополнить»</b></div>
+            <div class="s3-swipe-hint">Листай пальцем влево/вправо · нажми для увеличения</div>
           </div>
           <div class="alert">
             <strong class="head"><svg class="ico ico-inline ico-red"><use href="#i-alert"/></svg>Только сеть BNB Smart Chain ( BEP-20 )</strong>
@@ -2520,6 +2625,58 @@
       });
     }
     syncPwaState();
+
+    // Swipeable Step 3 screenshot slider (scroll-snap native touch swipe)
+    const s3Track = document.getElementById("s3Track");
+    const s3Frame = document.getElementById("s3Frame");
+    const s3Cap = document.getElementById("s3Cap");
+    const s3Prev = document.getElementById("s3Prev");
+    const s3Next = document.getElementById("s3Next");
+    const s3Dots = Array.from(document.querySelectorAll("#s3Dots .s3-dot"));
+    if (s3Track && s3Dots.length) {
+      const s3Slides = Array.from(s3Track.querySelectorAll("img"));
+      const s3Captions = [
+        "1/6 · Жми «Депозит» или «Пополнить»",
+        "2/6 · Выбирай «Получить криптовалюту»",
+        "3/6 · Выбирай токен USDT",
+        "4/6 · Выбирай сеть BNB Chain ( BEP-20 )",
+        "5/6 · Сохрани сид-фразу на бумаге",
+        "6/6 · Копируй адрес BNB Chain"
+      ];
+      let s3Idx = 0;
+      const updateS3Ui = (idx) => {
+        s3Idx = Math.max(0, Math.min(s3Slides.length - 1, idx));
+        s3Dots.forEach((d, i) => d.classList.toggle("active", i === s3Idx));
+        if (s3Cap) s3Cap.textContent = s3Captions[s3Idx];
+        if (s3Frame) s3Frame.setAttribute("data-lightbox", s3Slides[s3Idx].getAttribute("src"));
+        if (s3Prev) s3Prev.disabled = s3Idx === 0;
+        if (s3Next) s3Next.disabled = s3Idx === s3Slides.length - 1;
+      };
+      const goS3 = (idx) => {
+        const clamped = Math.max(0, Math.min(s3Slides.length - 1, idx));
+        s3Track.scrollTo({ left: clamped * s3Track.clientWidth, behavior: "smooth" });
+        updateS3Ui(clamped);
+      };
+      let s3Raf = null;
+      s3Track.addEventListener("scroll", () => {
+        if (s3Raf) return;
+        s3Raf = requestAnimationFrame(() => {
+          s3Raf = null;
+          if (!s3Track.clientWidth) return;
+          const idx = Math.round(s3Track.scrollLeft / s3Track.clientWidth);
+          if (idx !== s3Idx) updateS3Ui(idx);
+        });
+      }, { passive: true });
+      s3Dots.forEach((dot) => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goS3(Number(dot.getAttribute("data-slide")));
+        });
+      });
+      if (s3Prev) s3Prev.addEventListener("click", (e) => { e.stopPropagation(); goS3(s3Idx - 1); });
+      if (s3Next) s3Next.addEventListener("click", (e) => { e.stopPropagation(); goS3(s3Idx + 1); });
+      updateS3Ui(0);
+    }
   </script>
 </body>
 </html>
