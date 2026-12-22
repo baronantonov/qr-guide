@@ -598,7 +598,9 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin: 14px 0 4px;
+      margin: 0 auto 24px;
+      max-width: 640px;
+      text-align: left;
     }
     .qn-chip {
       display: flex;
@@ -1982,8 +1984,23 @@
       <p class="hero-sub">
         Короткий мобильный гайд для экспатов и путешественников: пополняешь свой криптокошелёк с карты РФ и платишь на кассе по QR.
       </p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#prep">Подать заявки за 5 минут →</a>
+      <div class="quick-nav" aria-label="Быстрый выбор маршрута">
+        <a class="qn-chip qn-chip--amber" href="#beginnerBox" id="qnBeginner">
+          <span class="qn-ico"><svg class="ico ico-amber"><use href="#i-bulb"/></svg></span>
+          <span class="qn-text">
+            <span class="qn-title">Нипанятна</span>
+            <span class="qn-sub">Гайд для новичков</span>
+          </span>
+          <span class="qn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="qn-chip qn-chip--cyan" href="#prep">
+          <span class="qn-ico"><svg class="ico ico-cyan"><use href="#i-rocket"/></svg></span>
+          <span class="qn-text">
+            <span class="qn-title">Я в теме</span>
+            <span class="qn-sub">Сразу шаг 1</span>
+          </span>
+          <span class="qn-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
 
       <div class="flow-card">
@@ -2036,13 +2053,7 @@
     </section>
 
     <!-- 2. CHECK BEFORE START -->
-    <div class="section-head reveal" id="check">
-      <div class="eyebrow">Шаг 0 · фильтр до старта</div>
-      <h2><svg class="ico ico-h2 ico-green"><use href="#i-check-circle"/></svg>Проверь, подходит ли тебе</h2>
-      <p class="section-sub">Проверь до регистрации.</p>
-    </div>
-
-    <div class="check-grid reveal">
+    <div class="check-grid reveal" id="check" style="margin-top:26px;">
       <div class="panel">
         <strong>Где сейчас работает оплата по QR</strong>
         <div class="country-chips">
@@ -2068,25 +2079,6 @@
       </div>
     </div>
 
-    <div class="quick-nav reveal" aria-label="Быстрый выбор маршрута">
-      <a class="qn-chip qn-chip--amber" href="#beginnerBox" id="qnBeginner">
-        <span class="qn-ico"><svg class="ico ico-amber"><use href="#i-bulb"/></svg></span>
-        <span class="qn-text">
-          <span class="qn-title">Я новичок</span>
-          <span class="qn-sub">База в 6 терминах</span>
-        </span>
-        <span class="qn-arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="qn-chip qn-chip--cyan" href="#prep">
-        <span class="qn-ico"><svg class="ico ico-cyan"><use href="#i-rocket"/></svg></span>
-        <span class="qn-text">
-          <span class="qn-title">Уже в теме</span>
-          <span class="qn-sub">Сразу к шагам</span>
-        </span>
-        <span class="qn-arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-
     <!-- 3. WHY NOT P2P -->
     <div class="section-head reveal" id="compare">
       <div class="eyebrow">Коротко о главном</div>
@@ -2094,49 +2086,48 @@
       <p class="section-sub"><strong>WhiteBird</strong> — один из крупнейших регулируемых криптообменников в СНГ, резидент ПВТ Беларуси. Не серый бот-однодневка: официальные платёжные шлюзы и прозрачные условия.</p>
     </div>
 
-    <div class="panel reveal table-wrap">
-      <table class="cmp-table">
-        <thead>
-          <tr>
-            <th>Обычный P2P</th>
-            <th class="good">WhiteBird → Bitget</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="bad">✕ Перевод физлицу — частые блоки по 115 / 161-ФЗ</td>
-            <td class="good">✓ Официальный шлюз — риск банов минимален</td>
-          </tr>
-          <tr>
-            <td class="bad">✕ Деньги лежат на бирже и могут быть заморожены</td>
-            <td class="good">✓ Свой личный кошелёк — ключи только у тебя</td>
-          </tr>
-          <tr>
-            <td class="bad">✕ Поиск менялы, условия по сумме, PDF-чеки и чаты</td>
-            <td class="good">✓ От 1 000 ₽ · 0% ввод и 0% QR · обмен ~1% с промокодом</td>
-          </tr>
-          <tr>
-            <td class="bad">✕ Беготня по обменникам с пачками налички</td>
-            <td class="good">✓ Оплата прямо с телефона по QR на кассе</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
     <div class="accordion reveal">
       <details class="acc">
-        <summary><span class="acc-head-left"><svg class="ico ico-inline ico-cyan"><use href="#i-chart"/></svg>Разбор проблем P2P</span><span class="info-tag cyan">почему не P2P</span></summary>
+        <summary><span class="acc-head-left"><svg class="ico ico-inline ico-cyan"><use href="#i-chart"/></svg>Почему WhiteBird, а не P2P</span><span class="info-tag cyan">сравнение</span></summary>
         <div class="acc-body">
-          <p style="margin:0 0 8px;"><strong>На P2P ты вечно ищешь, кто поменяет, и у каждого куча условий:</strong></p>
-          <ul class="step-list" style="margin:0 0 12px;">
-            <li>только с Т-Банка, «по СБП не работаем»;</li>
-            <li>только фиксированная сумма — ни больше, ни меньше;</li>
-            <li>перевод на карту непонятно кого, комиссию платишь сам;</li>
-            <li>«скинь PDF-чек на почту, только из приложения банка»;</li>
-            <li>первые попавшиеся с «лучшим» курсом — почти всегда скамеры.</li>
-          </ul>
+          <div class="table-wrap" style="margin:-2px -4px 12px;">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th>Обычный P2P</th>
+                  <th class="good">WhiteBird → Bitget</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="bad">✕ Перевод физлицу непонятно кому — риск блоков по 115 / 161-ФЗ</td>
+                  <td class="good">✓ Официальный шлюз Multitransfer / МТС Банк — риск банов минимален</td>
+                </tr>
+                <tr>
+                  <td class="bad">✕ Условия по банку — «только Т-Банк, без СБП»</td>
+                  <td class="good">✓ Пополнение через шлюз с 0% за ввод</td>
+                </tr>
+                <tr>
+                  <td class="bad">✕ Только фиксированная сумма и долгий поиск менялы</td>
+                  <td class="good">✓ Любая сумма от 1 000 ₽ · повторный обмен ~3 минуты</td>
+                </tr>
+                <tr>
+                  <td class="bad">✕ PDF-чеки на почту, чаты, комиссии и скамеры с «лучшим» курсом</td>
+                  <td class="good">✓ Без чатов и чеков — прозрачный курс, ~1% с промокодом</td>
+                </tr>
+                <tr>
+                  <td class="bad">✕ Деньги лежат на бирже и могут быть заморожены</td>
+                  <td class="good">✓ Свой личный кошелёк — ключи только у тебя</td>
+                </tr>
+                <tr>
+                  <td class="bad">✕ Беготня по обменникам с пачками налички</td>
+                  <td class="good">✓ Оплата прямо с телефона по QR на кассе с 0% комиссии</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p style="margin:0;color:var(--text-soft);">
-            <strong>Знакомо?</strong> На WhiteBird этого нет: вбил нужную сумму от 1 000 ₽, оплатил через официальный шлюз Multitransfer или МТС Банк с <strong>0% за ввод</strong>, получил USDT на свой кошелёк и платишь по QR с <strong>0% комиссии</strong>. Повторный обмен занимает около 3 минут. Промокод <code>baronantonov</code> режет комиссию <strong>одного</strong> обмена на <strong>−50%</strong> — выходит <strong>~1%</strong>. Для первого тестового обмена можно взять <code>START</code>: он работает только на первом обмене.
+            Промокод <code>baronantonov</code> режет комиссию <strong>одного</strong> обмена на <strong>−50%</strong> — выходит <strong>~1%</strong>. Для первого тестового обмена можно взять <code>START</code>: он работает только на первом обмене.
           </p>
         </div>
       </details>
