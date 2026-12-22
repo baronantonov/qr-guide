@@ -593,31 +593,115 @@
       font-size: 13.5px;
     }
 
-    /* Compact quick-nav bar for different experience levels */
+    /* Quick-nav route cards for different experience levels */
     .quick-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
       margin: 14px 0 4px;
     }
     .qn-chip {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      color: var(--text-soft);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      color: var(--text);
+      text-decoration: none !important;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
     .qn-chip:hover {
-      border-color: rgba(34, 211, 238, 0.4);
-      background: rgba(34, 211, 238, 0.08);
+      transform: translateY(-1px);
+      border-color: var(--border-hi);
+      background: var(--surface-2);
+    }
+    .qn-chip:active {
+      transform: scale(0.99);
+    }
+    .qn-chip--amber:hover {
+      border-color: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.1);
+    }
+    .qn-chip--cyan:hover {
+      border-color: rgba(34, 211, 238, 0.42);
+      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.1);
+    }
+    .qn-ico {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qn-chip--amber .qn-ico {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+    .qn-chip--cyan .qn-ico {
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+    }
+    .qn-ico .ico {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+    .qn-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      flex: 1;
+    }
+    .qn-title {
+      font-size: 14.5px;
+      font-weight: 700;
       color: #fff;
+      line-height: 1.25;
+    }
+    .qn-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .qn-arrow {
+      margin-left: auto;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+    .qn-chip:hover .qn-arrow {
+      transform: translateX(3px);
+      color: #fff;
+    }
+    @media (max-width: 560px) {
+      .quick-nav {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        margin-top: 10px;
+      }
+      .qn-chip {
+        padding: 12px 14px;
+        border-radius: 16px;
+      }
+      .qn-ico {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+      }
+      .qn-title { font-size: 14px; }
+      .qn-sub { font-size: 12px; }
     }
 
     .terms-mini {
@@ -1985,8 +2069,22 @@
     </div>
 
     <div class="quick-nav reveal" aria-label="Быстрый выбор маршрута">
-      <a class="qn-chip" href="#beginnerBox" id="qnBeginner"><svg class="ico ico-inline ico-amber" style="margin-right:0;"><use href="#i-bulb"/></svg>Я новичок → база в 6 терминах</a>
-      <a class="qn-chip" href="#prep"><svg class="ico ico-inline ico-cyan" style="margin-right:0;"><use href="#i-rocket"/></svg>Уже в теме → сразу к шагам</a>
+      <a class="qn-chip qn-chip--amber" href="#beginnerBox" id="qnBeginner">
+        <span class="qn-ico"><svg class="ico ico-amber"><use href="#i-bulb"/></svg></span>
+        <span class="qn-text">
+          <span class="qn-title">Я новичок</span>
+          <span class="qn-sub">База в 6 терминах</span>
+        </span>
+        <span class="qn-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="qn-chip qn-chip--cyan" href="#prep">
+        <span class="qn-ico"><svg class="ico ico-cyan"><use href="#i-rocket"/></svg></span>
+        <span class="qn-text">
+          <span class="qn-title">Уже в теме</span>
+          <span class="qn-sub">Сразу к шагам</span>
+        </span>
+        <span class="qn-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
 
     <!-- 3. WHY NOT P2P -->
