@@ -2148,19 +2148,14 @@
         max-width: none;
         width: 100%;
       }
-      /* Step 5 cashback box: balanced two-column proportion without green dead space */
-      .step-body .promo-box:has(.cashback-layout) {
-        padding: 18px 26px !important;
-        background: rgba(16, 185, 129, 0.06);
-        border-color: rgba(16, 185, 129, 0.24);
-      }
+      /* Step 5 cashback layout: transparent, matching all other step modules */
       .cashback-layout {
-        grid-template-columns: minmax(0, 1fr) 236px;
-        gap: 44px;
+        grid-template-columns: minmax(0, 1fr) 278px;
+        gap: 48px;
         align-items: center;
       }
       .cashback-layout > div:first-child {
-        max-width: 560px;
+        max-width: 600px;
       }
       .cashback-layout .promo-head {
         font-size: 16px;
@@ -2171,7 +2166,7 @@
         line-height: 1.6;
       }
       .cb-phone {
-        max-width: 216px !important;
+        max-width: 248px !important;
       }
     }
     @media (min-width: 1360px) {
@@ -2679,33 +2674,31 @@
           <p>
             Открывай Bitget Wallet → <strong>«Сканировать QR»</strong> → подтверждай платёж в USDT. Конвертация в местную валюту происходит на лету.
           </p>
-          <div class="promo-box" style="margin-top:0;padding:14px 16px;">
-            <div class="cashback-layout">
-              <div>
-                <div class="promo-head" style="margin-bottom:6px;align-items:center;"><svg class="ico ico-inline ico-green"><use href="#i-gift"/></svg>Кэшбэк-эйрдропы за QR</div>
-                <ul class="step-list" style="margin:0;font-size:13.5px;color:var(--text-soft);">
-                  <li>Случайные эйрдропы за QR-оплату: обычно <strong>$0,01–$5</strong>, потолок по акциям — <strong>до $100</strong>.</li>
-                  <li>Бывает больше чека: кофе за <strong>$1,2</strong> → прилетало <strong>$2</strong>. В месяц выходило ~<strong>$27</strong>.</li>
-                </ul>
-              </div>
-              <div>
-                <div class="phone-frame cb-phone" id="cbFrame" data-lightbox="assets/cashback-5.jpg" data-caption="Кэшбэк за оплату по QR в Bitget Wallet">
-                  <div class="phone-bezel">
-                    <div class="phone-screen">
-                      <div class="phone-glare"></div>
-                      <div class="cb-slider" id="cbSlider">
-                        <img class="active" src="assets/cashback-5.jpg" alt="Кэшбэк 5 USDC за оплату по QR" loading="lazy" />
-                        <img src="assets/cashback-2.jpg" alt="Кэшбэк 2 USDC за оплату по QR" loading="lazy" />
-                        <img src="assets/cashback-1.jpg" alt="Кэшбэк 1 USDC за оплату по QR" loading="lazy" />
-                      </div>
+          <div class="cashback-layout" style="margin-top:8px;">
+            <div>
+              <div class="promo-head" style="margin-bottom:6px;align-items:center;"><svg class="ico ico-inline ico-green"><use href="#i-gift"/></svg>Кэшбэк-эйрдропы за QR</div>
+              <ul class="step-list" style="margin:0;font-size:13.5px;color:var(--text-soft);">
+                <li>Случайные эйрдропы за QR-оплату: обычно <strong>$0,01–$5</strong>, потолок по акциям — <strong>до $100</strong>.</li>
+                <li>Бывает больше чека: кофе за <strong>$1,2</strong> → прилетало <strong>$2</strong>. В месяц выходило ~<strong>$27</strong>.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="phone-frame cb-phone" id="cbFrame" data-lightbox="assets/cashback-5.jpg" data-caption="Кэшбэк за оплату по QR в Bitget Wallet">
+                <div class="phone-bezel">
+                  <div class="phone-screen">
+                    <div class="phone-glare"></div>
+                    <div class="cb-slider" id="cbSlider">
+                      <img class="active" src="assets/cashback-5.jpg" alt="Кэшбэк 5 USDC за оплату по QR" loading="lazy" />
+                      <img src="assets/cashback-2.jpg" alt="Кэшбэк 2 USDC за оплату по QR" loading="lazy" />
+                      <img src="assets/cashback-1.jpg" alt="Кэшбэк 1 USDC за оплату по QR" loading="lazy" />
                     </div>
                   </div>
                 </div>
-                <div class="cb-dots" id="cbDots" aria-label="Скриншоты кэшбэка">
-                  <button type="button" class="cb-dot active" data-slide="0" aria-label="5 USDC"></button>
-                  <button type="button" class="cb-dot" data-slide="1" aria-label="2 USDC"></button>
-                  <button type="button" class="cb-dot" data-slide="2" aria-label="1 USDC"></button>
-                </div>
+              </div>
+              <div class="cb-dots" id="cbDots" aria-label="Скриншоты кэшбэка">
+                <button type="button" class="cb-dot active" data-slide="0" aria-label="5 USDC"></button>
+                <button type="button" class="cb-dot" data-slide="1" aria-label="2 USDC"></button>
+                <button type="button" class="cb-dot" data-slide="2" aria-label="1 USDC"></button>
               </div>
             </div>
           </div>
