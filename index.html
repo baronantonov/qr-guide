@@ -1988,9 +1988,9 @@
     <!-- 1. HERO -->
     <section class="hero">
       <div class="pill"><span class="pill-dot"></span>Обновлено · декабрь 2026</div>
-      <h1>Оплата по QR за границей — без рисков P2P и заморозок на биржах</h1>
+      <h1>Оплата по QR за границей — без P2P и заморозок</h1>
       <p class="hero-sub">
-        Короткий мобильный гайд для экспатов и путешественников: пополняешь свой криптокошелёк с карты РФ и платишь на кассе по QR.
+        Пополняешь свой кошелёк с карты РФ — платишь по QR.
       </p>
       <div class="quick-nav" aria-label="Быстрый выбор маршрута">
         <button class="qn-chip qn-chip--amber" type="button" id="qnBeginner" aria-expanded="false" aria-controls="beginnerBox">
@@ -2071,25 +2071,6 @@
           </div>
         </div>
       </div>
-
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-val">15 мин</div>
-          <div class="stat-lbl">Проверка паспорта</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">0% ввод</div>
-          <div class="stat-lbl">Без комиссии шлюза</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">7 стран</div>
-          <div class="stat-lbl">Оплата по QR</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">~3 мин</div>
-          <div class="stat-lbl">Повторный обмен</div>
-        </div>
-      </div>
     </section>
 
     <!-- 2. CHECK BEFORE START -->
@@ -2120,16 +2101,11 @@
     </div>
 
     <!-- 3. WHY NOT P2P -->
-    <div class="section-head reveal" id="compare">
-      <div class="eyebrow">Коротко о главном</div>
-      <h2><span class="wb-mark"><img src="assets/whitebird-favicon.png" alt="WhiteBird" /></span>Почему WhiteBird, а не P2P</h2>
-      <p class="section-sub"><strong>WhiteBird</strong> — один из крупнейших регулируемых криптообменников в СНГ, резидент ПВТ Беларуси. Не серый бот-однодневка: официальные платёжные шлюзы и прозрачные условия.</p>
-    </div>
-
-    <div class="accordion reveal">
+    <div class="accordion reveal" id="compare" style="margin-top:16px;">
       <details class="acc">
-        <summary><span class="acc-head-left"><svg class="ico ico-inline ico-cyan"><use href="#i-chart"/></svg>Почему WhiteBird, а не P2P</span><span class="info-tag cyan">сравнение</span></summary>
+        <summary><span class="acc-head-left"><span class="wb-mark" style="width:22px;height:22px;border-radius:6px;"><img src="assets/whitebird-favicon.png" alt="WhiteBird" /></span>Почему WhiteBird, а не P2P</span><span class="info-tag cyan">сравнение</span></summary>
         <div class="acc-body">
+          <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-soft);"><strong>WhiteBird</strong> — регулируемый криптообменник в СНГ, резидент ПВТ Беларуси. Официальные платёжные шлюзы вместо переводов физлицам.</p>
           <div class="table-wrap" style="margin:-2px -4px 12px;">
             <table class="cmp-table">
               <thead>
@@ -2175,9 +2151,7 @@
 
     <!-- 4. PREP -->
     <div class="section-head reveal" id="prep">
-      <div class="eyebrow">Этап 1 · один раз</div>
       <h2><svg class="ico ico-h2"><use href="#i-settings"/></svg>Подготовка</h2>
-      <p class="section-sub">Настройка перед первой поездкой.</p>
     </div>
 
     <div class="timeline">
@@ -2188,15 +2162,15 @@
         </div>
         <div class="step-body">
           <p>
-            Пройди проверку паспорта KYC на WhiteBird. В будни с чёткими фото аппрувят за <strong>10–30 минут — пару часов</strong>; в выходные и при нагрузке — <strong>до 24–72 часов</strong>.
+            Пройди KYC на WhiteBird: в будни — <strong>10–30 мин</strong>, в выходные — <strong>до 24–72 ч</strong>.
           </p>
           <p>
             <a class="btn btn-primary" href="https://whitebird.io/signup?refid=P3SmMhf8udW53q" target="_blank" rel="noopener" style="width:100%;max-width:340px;"><img class="btn-logo" src="assets/whitebird-favicon.png" alt="WhiteBird" />Открыть WhiteBird →</a>
           </p>
           <ul class="step-list">
-            <li><strong>Выбирай российский паспорт</strong> — даже если давно не живёшь в РФ, так проще подтвердить резидентство пропиской.</li>
-            <li><strong>Личная карта:</strong> ФИО в паспорте должно совпадать с твоим банком.</li>
-            <li><strong>При создании аккаунта:</strong> вводишь email, пароль и номер телефона, затем подтверждаешь почту и SMS-код. Нужна симка — желательно та же, что в банке РФ, с которого будешь переводить: так регистрация пройдёт прозрачно и быстро, без задержек и лишних вопросов.</li>
+            <li><strong>Паспорт РФ</strong> — проще подтвердить резидентство пропиской.</li>
+            <li><strong>Личная карта</strong> на то же ФИО, что в паспорте.</li>
+            <li><strong>Симка РФ</strong> — желательно та же, что в твоём банке: быстрее и без лишних вопросов.</li>
           </ul>
         </div>
       </article>
@@ -2208,12 +2182,12 @@
         </div>
         <div class="step-body">
           <p>
-            Создай некастодиальный кошелёк — ключи только у тебя, без посредников. Сид-фразу из 12 секретных слов можно записать сразу или позже, если решишь держать суммы покрупнее. Храни её только <strong>на бумаге в офлайне</strong>, не в облаке и не в скриншотах.
+            Создай личный кошелёк — ключи только у тебя. Сид-фразу из 12 слов запишешь сразу или позже, <a href="#safety" style="color:var(--cyan);">только на бумаге</a>.
           </p>
           <p>
             <a class="btn btn-primary" href="https://web3.bitget.com/share/1W45GU" target="_blank" rel="noopener" style="width:100%;max-width:340px;"><img class="btn-logo" src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" />Создать Bitget Wallet →</a>
           </p>
-          <p style="font-size:13.5px;color:var(--muted);">Переходи по кнопке и скачивай приложение; почту на сайте можно не оставлять — если код не подтянулся сам, введи <code>baronantonov</code> в течение 7 дней:<br /><code style="display:inline-block;margin-top:5px;">Профиль → Настройки → Рефералы</code></p>
+          <p style="font-size:13px;color:var(--muted);">Если код не подтянулся сам — введи <code>baronantonov</code> за 7 дней: <code>Профиль → Настройки → Рефералы</code></p>
           <div class="promo-box cyan">
             <div class="promo-head"><svg class="ico ico-inline ico-cyan"><use href="#i-card"/></svg>До 20 USDT за Visa <span style="font-weight:500;color:var(--muted);font-size:11.5px;">· если есть иностранный ID / ВНЖ</span></div>
             <div class="promo-row">
@@ -2266,9 +2240,7 @@
 
     <!-- 5. EXCHANGE -->
     <div class="section-head reveal" id="exchange">
-      <div class="eyebrow">Этап 2 · когда всё готово</div>
       <h2><svg class="ico ico-h2"><use href="#i-rocket"/></svg>Пополнение и оплата</h2>
-      <p class="section-sub">Жми на любой скриншот, чтобы приблизить детали.</p>
     </div>
 
     <div class="timeline">
@@ -2279,9 +2251,8 @@
         </div>
         <div class="step-body">
           <ul class="step-list">
-            <li>В Bitget Wallet: <strong>большая кнопка «Депозит» или стрелка вниз «Пополнить» → «Получить криптовалюту» → токен USDT → сеть BNB Chain / BEP-20 → копируем адрес</strong>.</li>
-            <li>Если появится экран <strong>«Выполнить резервное копирование»</strong> — это как раз запись сид-фразы из 12 слов на бумагу. Шаг <strong>необязательный</strong>: сейчас можно нажать <strong>«Позже»</strong> и сделать это, когда поймёшь, что планируешь держать суммы покрупнее и хочешь обезопасить свои деньги в блокчейне на случай потери телефона или доступа к приложению.</li>
-            <li>Держим адрес в буфере — сейчас вставим его на сайте WhiteBird.</li>
+            <li>Bitget Wallet: <strong>«Депозит» / «Пополнить» → «Получить криптовалюту» → USDT → BNB Chain / BEP-20 → копируем адрес</strong>.</li>
+            <li>Экран резервного копирования сид-фразы можно пропустить (<strong>«Позже»</strong>) — вернёшься, когда заведёшь суммы покрупнее.</li>
           </ul>
           <div class="shot-single">
             <div class="s3-wrap">
@@ -2397,7 +2368,7 @@
               <span class="promo-code">baronantonov</span>
               <button class="copy-btn" type="button" data-copy="baronantonov">Копировать</button>
             </div>
-            <div style="margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.45;">Вводи вручную в поле промокода в заявке или проверь, что код подтянулся сам. Для первого тестового обмена можно использовать <code>START</code> — он даёт скидку только на первом обмене, а <code>baronantonov</code> приберечь на сумму покрупнее. Ввод — 0%, оплата по QR — 0%.</div>
+            <div style="margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.45;">На первый тестовый обмен возьми <code>START</code> — он работает только один раз, а <code>baronantonov</code> прибереги на сумму покрупнее.</div>
           </div>
         </div>
       </article>
@@ -2415,9 +2386,10 @@
             <div class="cashback-layout">
               <div>
                 <div class="promo-head" style="margin-bottom:6px;align-items:center;"><svg class="ico ico-inline ico-green"><use href="#i-gift"/></svg>Кэшбэк-эйрдропы за QR</div>
-                <p style="margin:0;font-size:13.5px;color:var(--text-soft);line-height:1.5;">
-                  Это не обычный % с трат, а <strong>случайные эйрдропы</strong> — может прилететь даже больше, чем потратил. Минимального чека нет, потолок по акциям — <strong>до $100</strong> за платёж, хотя чаще падает <strong>$0,01–$5</strong>. Например, берёшь кофе за <strong>$1,2</strong> — прилетает <strong>$2</strong>. У меня выходило около <strong>$27 за месяц</strong>; условия акций могут меняться.
-                </p>
+                <ul class="step-list" style="margin:0;font-size:13.5px;color:var(--text-soft);">
+                  <li>Случайные эйрдропы за QR-оплату: обычно <strong>$0,01–$5</strong>, потолок по акциям — <strong>до $100</strong>.</li>
+                  <li>Бывает больше чека: кофе за <strong>$1,2</strong> → прилетало <strong>$2</strong>. В месяц выходило ~<strong>$27</strong>.</li>
+                </ul>
               </div>
               <div>
                 <div class="phone-frame cb-phone" id="cbFrame" data-lightbox="assets/cashback-5.jpg" data-caption="Кэшбэк за оплату по QR в Bitget Wallet">
@@ -2446,9 +2418,7 @@
 
     <!-- BONUS: BITGET WALLET FEATURES -->
     <div class="section-head reveal" id="extras">
-      <div class="eyebrow">Бонус · не только QR</div>
       <h2><span class="wb-mark" style="box-shadow:0 6px 16px rgba(0,240,255,0.22);"><img src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" /></span>6 фишек Bitget Wallet</h2>
-      <p class="section-sub">Что ещё можно оплачивать прямо из кошелька.</p>
     </div>
 
     <div class="accordion reveal" style="margin-top:0;">
@@ -2505,7 +2475,6 @@
 
     <!-- 7. SANCTIONS & FAQ -->
     <div class="section-head reveal" id="faq">
-      <div class="eyebrow">Нюансы и детали</div>
       <h2><svg class="ico ico-h2"><use href="#i-bulb"/></svg>Санкции и FAQ</h2>
     </div>
 
@@ -2554,7 +2523,7 @@
             <details class="acc">
               <summary>Какие реальные комиссии при обмене?</summary>
               <div class="acc-body">
-                При оплате через <strong>Multitransfer</strong> от 6 000 ₽ и <strong>МТС Банк</strong> от 1 000 ₽ комиссия за ввод — <strong>0%</strong>. Плюс сам WhiteBird удерживает комиссию сервиса за обмен: на скриншоте выше с промокодом <code>baronantonov</code> это <strong>500 ₽ с 50 000 ₽, то есть 1%</strong>, и ещё микроскопическую комиссию сети блокчейн — <code>0,00526 USDT</code>. Промокод <code>baronantonov</code> режет комиссию сервиса на <strong>−50%</strong> на <strong>один</strong> обмен, поэтому первый тестовый обмен можно сделать с кодом <code>START</code> — он даёт скидку только на первом обмене — а <code>baronantonov</code> приберечь на сумму покрупнее.
+                Ввод через <strong>Multitransfer</strong> (от 6 000 ₽) и <strong>МТС Банк</strong> (от 1 000 ₽) — <strong>0%</strong>. Комиссия обмена на скрине выше с <code>baronantonov</code> — <strong>500 ₽ с 50 000 ₽ (1%)</strong> + газ сети <code>0,00526 USDT</code>. На тест выгоднее <code>START</code> (только первый обмен).
               </div>
             </details>
           </div>
@@ -2565,22 +2534,17 @@
     <!-- 7. FINAL -->
     <section class="donate-card reveal">
       <h3><svg class="ico ico-h2 ico-amber"><use href="#i-coffee"/></svg>Кофе для автора</h3>
-      <p>Понравился гайд? Угости автора кофе — больше энергии, больше свежих и честных гайдов.</p>
+      <p>Понравился гайд? Угости кофе — и заодно проверь перевод в сети <strong>BEP-20</strong>.</p>
 
-      <div style="margin:0 auto;max-width:560px;text-align:left;padding:18px;border-radius:18px;background:rgba(0,0,0,0.32);border:1px solid rgba(245,158,11,0.35);">
-        <div style="font-size:14px;font-weight:750;color:#fff;margin-bottom:6px;">Заодно проверь, как работает перевод между кошельками</div>
-        <div style="font-size:13px;color:var(--text-soft);margin-bottom:12px;line-height:1.45;">
-          Отправить → Криптовалюту → <strong>USDT</strong> → сеть <strong>BNB Chain · BEP-20</strong> → вставь адрес:
-        </div>
+      <div style="margin:0 auto;max-width:560px;text-align:left;padding:16px;border-radius:16px;background:rgba(0,0,0,0.3);border:1px solid rgba(245,158,11,0.3);">
         <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="promo-code" style="font-size:clamp(9.2px, 2.55vw, 13px);letter-spacing:-0.02em;background:rgba(0,0,0,0.38);border:1px dashed rgba(245,158,11,0.45);border-radius:12px;padding:11px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;">0x04Ae1D284AED43a0A9a50F9AF32b433996d47542</div>
-          <button class="btn btn-donate copy-btn" type="button" data-copy="0x04Ae1D284AED43a0A9a50F9AF32b433996d47542" style="width:100%;">Копировать адрес USDT</button>
-          <div style="font-size:12px;color:var(--muted);line-height:1.45;text-align:center;">Для обычного перевода, в отличие от QR, понадобится пара центов на газ — просто пополни <strong>GetGas</strong> прямо в Bitget Wallet.</div>
+          <div class="promo-code" style="font-size:clamp(9.2px, 2.55vw, 13px);letter-spacing:-0.02em;background:rgba(0,0,0,0.35);border:1px dashed rgba(245,158,11,0.4);border-radius:10px;padding:11px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;">0x04Ae1D284AED43a0A9a50F9AF32b433996d47542</div>
+          <button class="btn btn-donate copy-btn" type="button" data-copy="0x04Ae1D284AED43a0A9a50F9AF32b433996d47542" style="width:100%;">Копировать адрес USDT (BEP-20)</button>
         </div>
       </div>
 
-      <p style="font-size:12.5px;color:var(--muted);margin:14px auto 0;max-width:560px;">
-        Бесплатно поддержать тоже просто — регистрируйся по ссылкам в гайде с кодом <code>baronantonov</code> или перешли этот гайд другу перед поездкой.
+      <p style="font-size:12.5px;color:var(--muted);margin:12px auto 0;max-width:560px;">
+        Бесплатно поддержать — регистрация по ссылкам в гайде или репост другу.
       </p>
     </section>
 
