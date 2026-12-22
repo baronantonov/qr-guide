@@ -866,23 +866,6 @@
       overflow: hidden;
       background: #090c12;
     }
-    /* Tiny centered punch-hole camera (Poco X6 Pro) */
-    .phone-island {
-      position: absolute;
-      top: 7px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 38% 38%, #263b60 0%, #070a12 58%, #000 100%);
-      z-index: 3;
-      box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
-      pointer-events: none;
-    }
-    .phone-island::after {
-      display: none;
-    }
     /* Subtle glass reflection */
     .phone-glare {
       position: absolute;
@@ -909,18 +892,6 @@
       display: block;
       width: 100%;
       height: auto;
-    }
-    .phone-home {
-      position: absolute;
-      bottom: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 96px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.28);
-      z-index: 3;
-      pointer-events: none;
     }
     .shot-cap {
       text-align: center;
@@ -2085,7 +2056,6 @@
               <div class="phone-frame" id="s3Frame" data-lightbox="assets/step3-1.jpg" data-caption="Bitget Wallet — пошаговое получение адреса USDT ( BNB Chain )">
                 <div class="phone-bezel">
                   <div class="phone-screen">
-                    <div class="phone-island"></div>
                     <div class="phone-glare"></div>
                     <div class="s3-track" id="s3Track">
                       <img src="assets/step3-1.jpg" alt="Шаг 1: Депозит или Пополнить" loading="lazy" />
@@ -2095,7 +2065,6 @@
                       <img src="assets/step3-5.jpg" alt="Шаг 5: Резервное копирование сид-фразы" loading="lazy" />
                       <img src="assets/step3-6.jpg" alt="Шаг 6: Скопировать адрес USDT" loading="lazy" />
                     </div>
-                    <div class="phone-home"></div>
                   </div>
                 </div>
               </div>
@@ -2182,10 +2151,8 @@
             <div class="phone-frame" data-lightbox="assets/whitebird-web.jpg" data-caption="whitebird.io — обмен RUB в USDT (BEP-20) через Multitransfer с промокодом baronantonov">
               <div class="phone-bezel">
                 <div class="phone-screen">
-                  <div class="phone-island"></div>
                   <div class="phone-glare"></div>
                   <img src="assets/whitebird-web.jpg" alt="WhiteBird сайт обмен через Multitransfer с промокодом baronantonov" loading="lazy" />
-                  <div class="phone-home"></div>
                 </div>
               </div>
             </div>
@@ -2222,14 +2189,12 @@
                 <div class="phone-frame cb-phone" id="cbFrame" data-lightbox="assets/cashback-5.jpg" data-caption="Кэшбэк за оплату по QR в Bitget Wallet">
                   <div class="phone-bezel">
                     <div class="phone-screen">
-                      <div class="phone-island"></div>
                       <div class="phone-glare"></div>
                       <div class="cb-slider" id="cbSlider">
                         <img class="active" src="assets/cashback-5.jpg" alt="Кэшбэк 5 USDC за оплату по QR" loading="lazy" />
                         <img src="assets/cashback-2.jpg" alt="Кэшбэк 2 USDC за оплату по QR" loading="lazy" />
                         <img src="assets/cashback-1.jpg" alt="Кэшбэк 1 USDC за оплату по QR" loading="lazy" />
                       </div>
-                      <div class="phone-home"></div>
                     </div>
                   </div>
                 </div>
