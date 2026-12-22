@@ -321,7 +321,87 @@
     .flow-node .emoji { font-size: 18px; display: block; margin-bottom: 3px; }
     .flow-node .title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.25; }
     .flow-node .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .flow-arrow { color: var(--cyan); font-weight: 900; font-size: 16px; }
+    .flow-arrow { color: var(--cyan); font-weight: 900; font-size: 16px; opacity: 0.35; }
+
+    /* Sequential pulsing loop across the 4-step payment path */
+    @keyframes flowNodePulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+        box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+      }
+      7% {
+        transform: scale(1.1);
+        filter: brightness(1.18);
+        box-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
+      }
+      14% {
+        transform: scale(1.04);
+        filter: brightness(1.08);
+        box-shadow: 0 0 10px rgba(34, 211, 238, 0.28);
+      }
+      22% {
+        transform: scale(1);
+        filter: brightness(1);
+        box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+      }
+    }
+    @keyframes flowNodeHold {
+      0%, 56% {
+        transform: scale(1);
+        filter: brightness(1);
+        box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+      }
+      64% {
+        transform: scale(1.12);
+        filter: brightness(1.22);
+        box-shadow: 0 0 22px rgba(34, 211, 238, 0.65);
+      }
+      72% {
+        transform: scale(1.05);
+        filter: brightness(1.1);
+        box-shadow: 0 0 12px rgba(34, 211, 238, 0.32);
+      }
+      80% {
+        transform: scale(1.11);
+        filter: brightness(1.2);
+        box-shadow: 0 0 20px rgba(34, 211, 238, 0.58);
+      }
+      90%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+        box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+      }
+    }
+    @keyframes flowArrowPulse {
+      0%, 100% { opacity: 0.3; transform: translateX(0); }
+      7% { opacity: 1; transform: translateX(2px); }
+      16% { opacity: 0.3; transform: translateX(0); }
+    }
+    .flow-row > .flow-node .ico-node {
+      will-change: transform, filter;
+      animation: flowNodePulse 5.6s ease-in-out infinite;
+    }
+    .flow-row > .flow-node:nth-child(1) .ico-node { animation-delay: 0s; }
+    .flow-row > .flow-node:nth-child(3) .ico-node { animation-delay: 1.05s; }
+    .flow-row > .flow-node:nth-child(5) .ico-node { animation-delay: 2.1s; }
+    .flow-row > .flow-node:nth-child(7) .ico-node {
+      animation: flowNodeHold 5.6s ease-in-out infinite;
+      animation-delay: 0s;
+    }
+    .flow-row > .flow-arrow {
+      animation: flowArrowPulse 5.6s ease-in-out infinite;
+    }
+    .flow-row > .flow-arrow:nth-child(2) { animation-delay: 0.65s; }
+    .flow-row > .flow-arrow:nth-child(4) { animation-delay: 1.7s; }
+    .flow-row > .flow-arrow:nth-child(6) { animation-delay: 2.75s; }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-row > .flow-node .ico-node,
+      .flow-row > .flow-arrow {
+        animation: none;
+        opacity: 1;
+      }
+    }
 
     /* Stats strip */
     .stats {
