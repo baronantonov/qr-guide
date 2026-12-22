@@ -531,6 +531,95 @@
     .acc-body p { margin: 0 0 8px; }
     .acc-body p:last-child { margin-bottom: 0; }
 
+    /* Unified info-module header elements */
+    .acc-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+    }
+    .info-tag {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .info-tag.amber {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: #fcd34d;
+    }
+    .info-tag.red {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.32);
+      color: #fca5a5;
+    }
+    .info-tag.cyan {
+      background: rgba(34, 211, 238, 0.1);
+      border-color: rgba(34, 211, 238, 0.28);
+      color: #67e8f9;
+    }
+    details.acc.acc-danger {
+      border-color: rgba(239, 68, 68, 0.28);
+      background: rgba(239, 68, 68, 0.03);
+    }
+    details.acc.acc-danger[open] {
+      border-color: rgba(239, 68, 68, 0.44);
+    }
+    .faq-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .faq-inner details.acc {
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 12px;
+    }
+    .faq-inner details.acc summary {
+      padding: 12px 14px;
+      font-size: 13.5px;
+      min-height: 44px;
+    }
+    .faq-inner .acc-body {
+      padding: 0 14px 13px;
+      font-size: 13.5px;
+    }
+
+    /* Compact quick-nav bar for different experience levels */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 4px;
+    }
+    .qn-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .qn-chip:hover {
+      border-color: rgba(34, 211, 238, 0.4);
+      background: rgba(34, 211, 238, 0.08);
+      color: #fff;
+    }
+
     .terms-mini {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1895,6 +1984,11 @@
       </div>
     </div>
 
+    <div class="quick-nav reveal" aria-label="Быстрый выбор маршрута">
+      <a class="qn-chip" href="#beginnerBox" id="qnBeginner"><svg class="ico ico-inline ico-amber" style="margin-right:0;"><use href="#i-bulb"/></svg>Я новичок → база в 6 терминах</a>
+      <a class="qn-chip" href="#prep"><svg class="ico ico-inline ico-cyan" style="margin-right:0;"><use href="#i-rocket"/></svg>Уже в теме → сразу к шагам</a>
+    </div>
+
     <!-- 3. WHY NOT P2P -->
     <div class="section-head reveal" id="compare">
       <div class="eyebrow">Коротко о главном</div>
@@ -1933,7 +2027,7 @@
 
     <div class="accordion reveal">
       <details class="acc">
-        <summary><span><svg class="ico ico-inline ico-cyan"><use href="#i-chart"/></svg>Разбор проблем P2P</span></summary>
+        <summary><span class="acc-head-left"><svg class="ico ico-inline ico-cyan"><use href="#i-chart"/></svg>Разбор проблем P2P</span><span class="info-tag cyan">почему не P2P</span></summary>
         <div class="acc-body">
           <p style="margin:0 0 8px;"><strong>На P2P ты вечно ищешь, кто поменяет, и у каждого куча условий:</strong></p>
           <ul class="step-list" style="margin:0 0 12px;">
@@ -1948,8 +2042,8 @@
           </p>
         </div>
       </details>
-      <details class="acc">
-        <summary><span><svg class="ico ico-inline ico-amber"><use href="#i-bulb"/></svg>Новичок в крипте? База в 6 терминах</span></summary>
+      <details class="acc" id="beginnerBox">
+        <summary><span class="acc-head-left"><svg class="ico ico-inline ico-amber"><use href="#i-bulb"/></svg>База для новичка</span><span class="info-tag amber">6 терминов</span></summary>
         <div class="acc-body">
           <div class="terms-mini">
             <div class="term-box">
@@ -2031,6 +2125,45 @@
           </div>
         </div>
       </article>
+    </div>
+
+    <!-- SAFETY RULES (checkpoint before transfers) -->
+    <div class="accordion reveal" id="safety" style="margin:20px 0 6px;">
+      <details class="acc acc-danger" open>
+        <summary><span class="acc-head-left"><svg class="ico ico-inline ico-red"><use href="#i-shield"/></svg>Правила безопасности</span><span class="info-tag red">4 правила · важно</span></summary>
+        <div class="acc-body">
+          <div class="pay-grid" style="margin:4px 0 0;">
+            <div class="pay-card" style="border-color:rgba(239,68,68,0.28);background:rgba(239,68,68,0.05);">
+              <div class="pay-top">
+                <span class="pay-name"><svg class="ico ico-card ico-red"><use href="#i-alert"/></svg>Только личный кошелёк</span>
+                <span class="pay-tag muted">не биржа</span>
+              </div>
+              <div class="pay-desc">Выводи монеты с WhiteBird <strong>только на свой Bitget Wallet</strong>. Не отправляй напрямую на централизованные биржи ( Binance, Bybit и др. ) — из-за санкций и AML-проверок они могут заморозить перевод.</div>
+            </div>
+            <div class="pay-card" style="border-color:rgba(245,158,11,0.28);background:rgba(245,158,11,0.05);">
+              <div class="pay-top">
+                <span class="pay-name"><svg class="ico ico-card ico-amber"><use href="#i-layers"/></svg>Одна сеть: BEP-20</span>
+                <span class="pay-tag muted">BNB Chain</span>
+              </div>
+              <div class="pay-desc">Всегда проверяй, что в обоих приложениях выбрана <strong>BNB Smart Chain ( BEP-20 )</strong>, и перепроверяй первые/последние символы адреса. В крипте нет кнопки «Отменить» и службы возврата.</div>
+            </div>
+            <div class="pay-card" style="border-color:rgba(34,211,238,0.25);background:rgba(34,211,238,0.04);">
+              <div class="pay-top">
+                <span class="pay-name"><svg class="ico ico-card ico-cyan"><use href="#i-shield"/></svg>Сид-фраза — только бумага</span>
+                <span class="pay-tag muted">офлайн</span>
+              </div>
+              <div class="pay-desc">12 слов — это и есть твои деньги. Не фотографируй их, не храни в облаке, заметках или переписках. Если держишь заметные суммы — обязательно сделай резервную копию на бумаге.</div>
+            </div>
+            <div class="pay-card" style="border-color:rgba(16,185,129,0.25);background:rgba(16,185,129,0.04);">
+              <div class="pay-top">
+                <span class="pay-name"><svg class="ico ico-card ico-green"><use href="#i-wallet"/></svg>Личная карта и лимиты</span>
+                <span class="pay-tag muted">115-ФЗ</span>
+              </div>
+              <div class="pay-desc">Пополняй <strong>только со своей карты РФ</strong> на то же ФИО, что в паспорте. На горячем кошельке держи суммы под текущие поездки и расходы, а не весь капитал.</div>
+            </div>
+          </div>
+        </div>
+      </details>
     </div>
 
     <!-- 5. EXCHANGE -->
@@ -2222,7 +2355,7 @@
 
     <div class="accordion reveal" style="margin-top:0;">
       <details class="acc">
-        <summary><span><svg class="ico ico-inline ico-violet"><use href="#i-layers"/></svg>Открыть список и лимиты</span></summary>
+        <summary><span class="acc-head-left"><svg class="ico ico-inline ico-violet"><use href="#i-layers"/></svg>Открыть список и лимиты</span><span class="info-tag cyan">бонус</span></summary>
         <div class="acc-body">
           <div class="pay-grid" style="margin:4px 0 0;">
             <div class="pay-card">
@@ -2272,97 +2405,61 @@
       </details>
     </div>
 
-    <!-- 6. SAFETY RULES -->
-    <div class="section-head reveal" id="safety">
-      <div class="eyebrow">Обязательно к прочтению</div>
-      <h2><svg class="ico ico-h2 ico-red"><use href="#i-shield"/></svg>Правила безопасности</h2>
-      <p class="section-sub">Четыре правила, которые берегут и деньги, и карту.</p>
-    </div>
-
-    <div class="pay-grid reveal" style="margin:0 0 18px;">
-      <div class="pay-card" style="border-color:rgba(239,68,68,0.28);background:rgba(239,68,68,0.05);">
-        <div class="pay-top">
-          <span class="pay-name"><svg class="ico ico-card ico-red"><use href="#i-alert"/></svg>Только личный кошелёк</span>
-          <span class="pay-tag muted">не биржа</span>
-        </div>
-        <div class="pay-desc">Выводи монеты с WhiteBird <strong>только на свой Bitget Wallet</strong>. Не отправляй напрямую на централизованные биржи ( Binance, Bybit и др. ) — из-за санкций и AML-проверок они могут заморозить перевод.</div>
-      </div>
-      <div class="pay-card" style="border-color:rgba(245,158,11,0.28);background:rgba(245,158,11,0.05);">
-        <div class="pay-top">
-          <span class="pay-name"><svg class="ico ico-card ico-amber"><use href="#i-layers"/></svg>Одна сеть: BEP-20</span>
-          <span class="pay-tag muted">BNB Chain</span>
-        </div>
-        <div class="pay-desc">Всегда проверяй, что в обоих приложениях выбрана <strong>BNB Smart Chain ( BEP-20 )</strong>, и перепроверяй первые/последние символы адреса. В крипте нет кнопки «Отменить» и службы возврата.</div>
-      </div>
-      <div class="pay-card" style="border-color:rgba(34,211,238,0.25);background:rgba(34,211,238,0.04);">
-        <div class="pay-top">
-          <span class="pay-name"><svg class="ico ico-card ico-cyan"><use href="#i-shield"/></svg>Сид-фраза — только бумага</span>
-          <span class="pay-tag muted">офлайн</span>
-        </div>
-        <div class="pay-desc">12 слов — это и есть твои деньги. Не фотографируй их, не храни в облаке, заметках или переписках. Если держишь заметные суммы — обязательно сделай резервную копию на бумаге.</div>
-      </div>
-      <div class="pay-card" style="border-color:rgba(16,185,129,0.25);background:rgba(16,185,129,0.04);">
-        <div class="pay-top">
-          <span class="pay-name"><svg class="ico ico-card ico-green"><use href="#i-wallet"/></svg>Личная карта и лимиты</span>
-          <span class="pay-tag muted">115-ФЗ</span>
-        </div>
-        <div class="pay-desc">Пополняй <strong>только со своей карты РФ</strong> на то же ФИО, что в паспорте. На горячем кошельке держи суммы под текущие поездки и расходы, а не весь капитал.</div>
-      </div>
-    </div>
-
     <!-- 7. SANCTIONS & FAQ -->
     <div class="section-head reveal" id="faq">
       <div class="eyebrow">Нюансы и детали</div>
       <h2><svg class="ico ico-h2"><use href="#i-bulb"/></svg>Санкции и FAQ</h2>
     </div>
 
-    <div class="accordion reveal">
-      <details class="acc">
-        <summary>Почему? О санкциях и AML-проверках</summary>
+    <div class="accordion reveal" style="margin-top:0;">
+      <details class="acc" id="faqMaster">
+        <summary><span class="acc-head-left"><svg class="ico ico-inline ico-cyan"><use href="#i-bulb"/></svg>Частые вопросы</span><span class="info-tag">7 вопросов</span></summary>
         <div class="acc-body">
-          23 июля 2026 года ЕС включил WhiteBird в <strong>21-й пакет санкций</strong>, и международные AML-сканеры ( проверка «чистоты» монет ) начали помечать связанные с ним адреса как высокий риск. Я лично созванивался с <strong>CPO WhiteBird</strong> — он уверял, что обменник нашёл технический способ, при котором выводимая крипта не маркируется как санкционная. Тем не менее, соблюдай базовую гигиену: держи монеты на своём личном кошельке.
-        </div>
-      </details>
-      <details class="acc">
-        <summary>Это анонимно? А как же 115-ФЗ?</summary>
-        <div class="acc-body">
-          <p><strong>На этапе покупки — нет:</strong> WhiteBird проводит KYC по паспорту и личной карте. Но сам сервис работает в юрисдикции Беларуси ( ПВТ ) и <strong>не передаёт информацию об обменах в РФ</strong>.</p>
-          <p><strong>Анонимна именно оплата по QR</strong> в стране пребывания — на кассе ты не светишь ни российскую карту, ни паспорт, ни личные данные. При регулярных крупных переводах с карты РФ банк всё равно может запросить пояснения по 115-ФЗ.</p>
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>Почему лучше регистрироваться по паспорту РФ?</summary>
-        <div class="acc-body">
-          Даже если ты давно живёшь за границей, по российскому паспорту проще и быстрее всего подтвердить резидентство пропиской в РФ и пройти проверку без лишних запросов документов.
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>Могут ли заморозить USDT на кошельке?</summary>
-        <div class="acc-body">
-          Технически у <strong>USDT</strong> есть функция blacklist/freeze, но на практике её применяют в крупных случаях мошенничества и взломов на миллионы ( для обычных бытовых трат риск минимален ). Тем не менее, держи на горячем кошельке суммы под текущие расходы, а не весь капитал.
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>Нужен ли BNB для оплаты газа?</summary>
-        <div class="acc-body">
-          Сама QR-оплата в Bitget Wallet поддерживает gas-free режим ( без оплаты комиссии сети ), а для <strong>обычных переводов</strong> USDT ( BEP-20 ) покупать BNB не обязательно — можно пополнить <strong>GetGas</strong> прямо в кошельке.
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>Почему убрали Таиланд?</summary>
-        <div class="acc-body">
-          В ноябре 2026 года SEC Таиланда подала жалобу против Bitget за работу без лицензии, а пользователям дали срок до 5 декабря 2026 на сворачивание операций. На декабрь 2026 актуальны <strong>7 стран</strong> из блока выше ( Камбоджа, Лаос и Монголия сейчас недоступны ).
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>Какие реальные комиссии при обмене?</summary>
-        <div class="acc-body">
-          При оплате через <strong>Multitransfer</strong> ( от 6 000 ₽ ) и <strong>МТС Банк</strong> ( от 1 000 ₽ ) комиссия за ввод — <strong>0%</strong>. Плюс сам WhiteBird удерживает комиссию сервиса за обмен ( на скриншоте выше с промокодом <code>baronantonov</code> — <strong>500 ₽ с 50 000 ₽, то есть 1%</strong> ) и микроскопическую комиссию сети блокчейн ( <code>0,00526 USDT</code> ). Промокод <code>baronantonov</code> режет комиссию сервиса на <strong>−50%</strong> на <strong>один</strong> обмен — для первого тестового обмена можно использовать <code>START</code> ( он даёт скидку только на первом обмене ), а <code>baronantonov</code> приберечь на сумму покрупнее.
+          <div class="faq-inner">
+            <details class="acc">
+              <summary>Почему? О санкциях и AML-проверках</summary>
+              <div class="acc-body">
+                23 июля 2026 года ЕС включил WhiteBird в <strong>21-й пакет санкций</strong>, и международные AML-сканеры ( проверка «чистоты» монет ) начали помечать связанные с ним адреса как высокий риск. Я лично созванивался с <strong>CPO WhiteBird</strong> — он уверял, что обменник нашёл технический способ, при котором выводимая крипта не маркируется как санкционная. Тем не менее, соблюдай базовую гигиену: держи монеты на своём личном кошельке.
+              </div>
+            </details>
+            <details class="acc">
+              <summary>Это анонимно? А как же 115-ФЗ?</summary>
+              <div class="acc-body">
+                <p><strong>На этапе покупки — нет:</strong> WhiteBird проводит KYC по паспорту и личной карте. Но сам сервис работает в юрисдикции Беларуси ( ПВТ ) и <strong>не передаёт информацию об обменах в РФ</strong>.</p>
+                <p><strong>Анонимна именно оплата по QR</strong> в стране пребывания — на кассе ты не светишь ни российскую карту, ни паспорт, ни личные данные. При регулярных крупных переводах с карты РФ банк всё равно может запросить пояснения по 115-ФЗ.</p>
+              </div>
+            </details>
+            <details class="acc">
+              <summary>Почему лучше регистрироваться по паспорту РФ?</summary>
+              <div class="acc-body">
+                Даже если ты давно живёшь за границей, по российскому паспорту проще и быстрее всего подтвердить резидентство пропиской в РФ и пройти проверку без лишних запросов документов.
+              </div>
+            </details>
+            <details class="acc">
+              <summary>Могут ли заморозить USDT на кошельке?</summary>
+              <div class="acc-body">
+                Технически у <strong>USDT</strong> есть функция blacklist/freeze, но на практике её применяют в крупных случаях мошенничества и взломов на миллионы ( для обычных бытовых трат риск минимален ). Тем не менее, держи на горячем кошельке суммы под текущие расходы, а не весь капитал.
+              </div>
+            </details>
+            <details class="acc">
+              <summary>Нужен ли BNB для оплаты газа?</summary>
+              <div class="acc-body">
+                Сама QR-оплата в Bitget Wallet поддерживает gas-free режим ( без оплаты комиссии сети ), а для <strong>обычных переводов</strong> USDT ( BEP-20 ) покупать BNB не обязательно — можно пополнить <strong>GetGas</strong> прямо в кошельке.
+              </div>
+            </details>
+            <details class="acc">
+              <summary>Почему убрали Таиланд?</summary>
+              <div class="acc-body">
+                В ноябре 2026 года SEC Таиланда подала жалобу против Bitget за работу без лицензии, а пользователям дали срок до 5 декабря 2026 на сворачивание операций. На декабрь 2026 актуальны <strong>7 стран</strong> из блока выше ( Камбоджа, Лаос и Монголия сейчас недоступны ).
+              </div>
+            </details>
+            <details class="acc">
+              <summary>Какие реальные комиссии при обмене?</summary>
+              <div class="acc-body">
+                При оплате через <strong>Multitransfer</strong> ( от 6 000 ₽ ) и <strong>МТС Банк</strong> ( от 1 000 ₽ ) комиссия за ввод — <strong>0%</strong>. Плюс сам WhiteBird удерживает комиссию сервиса за обмен ( на скриншоте выше с промокодом <code>baronantonov</code> — <strong>500 ₽ с 50 000 ₽, то есть 1%</strong> ) и микроскопическую комиссию сети блокчейн ( <code>0,00526 USDT</code> ). Промокод <code>baronantonov</code> режет комиссию сервиса на <strong>−50%</strong> на <strong>один</strong> обмен — для первого тестового обмена можно использовать <code>START</code> ( он даёт скидку только на первом обмене ), а <code>baronantonov</code> приберечь на сумму покрупнее.
+              </div>
+            </details>
+          </div>
         </div>
       </details>
     </div>
@@ -2678,6 +2775,15 @@
       if (s3Prev) s3Prev.addEventListener("click", (e) => { e.stopPropagation(); goS3(s3Idx - 1); });
       if (s3Next) s3Next.addEventListener("click", (e) => { e.stopPropagation(); goS3(s3Idx + 1); });
       updateS3Ui(0);
+    }
+
+    // Auto-open target info accordion when jumping via quick-nav
+    const qnBeginner = document.getElementById("qnBeginner");
+    if (qnBeginner) {
+      qnBeginner.addEventListener("click", () => {
+        const box = document.getElementById("beginnerBox");
+        if (box) box.open = true;
+      });
     }
   </script>
 </body>
