@@ -1,4 +1,4 @@
-const CACHE_NAME = "qr-guide-v2";
+const CACHE_NAME = "qr-guide-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
