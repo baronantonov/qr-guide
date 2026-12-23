@@ -2227,6 +2227,23 @@
       }
     }
 
+    /* Unified step instruction keys & footnote style */
+    .step-key {
+      color: #a5f3fc;
+      font-weight: 700;
+    }
+    .note {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    p.note {
+      display: block;
+      margin: -4px 0 12px;
+    }
+
     </style>
 </head>
 <body>
@@ -2471,12 +2488,12 @@
         <div class="step-body">
           <p>
             Пройди KYC на WhiteBird: в будни — <strong>10–30 мин</strong><br />
-            <span style="display:inline-block;margin-top:4px;font-size:12.5px;color:var(--muted);">*в выходные — до 24–72 ч.</span>
+            <span class="note">*в выходные — до 24–72 ч.</span>
           </p>
           <ul class="step-list">
-            <li><strong>Паспорт РФ</strong> — проще подтвердить резидентство пропиской.<br /><span style="display:inline-block;margin-top:4px;font-size:12.5px;color:var(--muted);">*ещё раз понадобится при первом переводе через Multitransfer.</span></li>
+            <li><strong>Паспорт РФ</strong> — проще подтвердить резидентство пропиской.<br /><span class="note">*ещё раз понадобится при первом переводе через Multitransfer.</span></li>
             <li><strong>Личная карта</strong> на то же ФИО, что в паспорте.</li>
-            <li><strong>Симка РФ</strong> — желательно та же, что в твоём банке.<br /><span style="display:inline-block;margin-top:4px;font-size:12.5px;color:var(--muted);">*быстрее и без лишних вопросов.</span></li>
+            <li><strong>Симка РФ</strong> — желательно та же, что в твоём банке.<br /><span class="note">*быстрее и без лишних вопросов.</span></li>
           </ul>
           <div class="shot-single">
             <div class="phone-frame" data-lightbox="assets/whitebird-signup.jpg" data-caption="WhiteBird — форма регистрации аккаунта">
@@ -2505,11 +2522,11 @@
             Создай личный кошелёк — ключи только у тебя. Сид-фразу из 12 слов запишешь сразу или позже, <a href="#safety" style="color:var(--cyan);">только на бумаге</a>.
           </p>
           <p>
-            Здесь можно сразу нажать <strong>«Continue with Google»</strong> — код <code>baronantonov</code> привяжется автоматически. Если не подтянулся, введи его вручную за 7 дней: <code>Профиль → Настройки → Рефералы</code>
+            Здесь можно сразу нажать <strong class="step-key">Continue with Google</strong> — код <code>baronantonov</code> привяжется автоматически. Если не подтянулся, введи его вручную за 7 дней: <strong class="step-key">Профиль</strong> → <strong class="step-key">Настройки</strong> → <strong class="step-key">Рефералы</strong>.
           </p>
           <p>
             Гайд полностью бесплатный. Код <code>baronantonov</code> — это и поддержка гайда, и твой бонус при выпуске крипто-карты прямо в приложении.<br />
-            <span style="display:inline-block;margin-top:4px;font-size:12.5px;color:var(--muted);">*подходит любой не РФ ID — хоть тайские ВУ.</span>
+            <span class="note">*подходит любой не РФ ID — хоть тайские ВУ.</span>
           </p>
           <div class="shot-single">
             <div class="phone-frame" data-lightbox="assets/bitget-signup.jpg" data-caption="Bitget Wallet — вход через Google с автопривязкой реферального кода">
@@ -2588,8 +2605,8 @@
         </div>
         <div class="step-body">
           <ul class="step-list">
-            <li>Bitget Wallet: <strong>«Депозит» / «Пополнить» → «Получить криптовалюту» → USDT → BNB Chain / BEP-20 → копируем адрес</strong>.</li>
-            <li>Экран резервного копирования сид-фразы можно пропустить ( <strong>«Позже»</strong> ) — вернёшься, когда заведёшь суммы покрупнее.</li>
+            <li>Bitget Wallet: <strong class="step-key">Депозит / Пополнить</strong> → <strong class="step-key">Получить криптовалюту</strong> → <strong class="step-key">USDT</strong> → сеть <strong class="step-key">BNB Smart Chain · BEP-20</strong> → копируй адрес.</li>
+            <li>Экран резервного копирования сид-фразы можно пропустить ( <strong class="step-key">Позже</strong> ) — вернёшься, когда заведёшь суммы покрупнее.</li>
           </ul>
           <div class="shot-single">
             <div class="s3-wrap">
@@ -2635,7 +2652,7 @@
           <h3>Покупаем USDT</h3>
         </div>
         <div class="step-body">
-          <p>Выбирай: <strong style="color:#a5f3fc;">RUB</strong> → <strong style="color:#a5f3fc;">Multitransfer</strong> → <strong style="color:#a5f3fc;">USDT / Tether</strong> → сеть <strong style="color:#a5f3fc;">BNB Smart Chain · BEP-20</strong> → <strong style="color:#a5f3fc;">Внешний адрес</strong> и вставляй скопированный адрес.</p>
+          <p>Выбирай: <strong class="step-key">RUB</strong> → <strong class="step-key">Multitransfer</strong> → <strong class="step-key">USDT / Tether</strong> → сеть <strong class="step-key">BNB Smart Chain · BEP-20</strong> → <strong class="step-key">Внешний адрес</strong> и вставляй скопированный адрес.</p>
 
           <p style="margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(34,211,238,0.28);background:rgba(34,211,238,0.06);font-size:13px;line-height:1.45;color:var(--text-soft);">
             <strong style="color:#a5f3fc;">Важно при первом переводе:</strong> шлюз <strong>Multitransfer</strong> тоже попросит пройти базовый KYC по <strong>паспорту РФ</strong> прямо в процессе оплаты. При повторных переводах с того же устройства заполнять заново не нужно.
@@ -2692,10 +2709,10 @@
             </div>
           </details>
 
-          <p style="margin:0 0 12px;font-size:13.5px;line-height:1.5;color:var(--text-soft);">
-            <strong style="color:#a5f3fc;">Дальше в Multitransfer:</strong> Перевести → Беларусь → RUB → RUB → WhiteBird → заполняешь KYC один раз ( ждать проверки не нужно — это только чтобы обменник узнал твой перевод ) → вписываешь номер заказа → ждёшь минутку → бинго, первый перевод завершён.
+          <p>
+            Дальше в Multitransfer: <strong class="step-key">Перевести</strong> → <strong class="step-key">Беларусь</strong> → <strong class="step-key">RUB</strong> → <strong class="step-key">RUB</strong> → <strong class="step-key">WhiteBird</strong> → заполняешь KYC один раз ( ждать проверки не нужно — это только чтобы обменник узнал твой перевод ) → вписываешь <strong class="step-key">Номер заказа</strong> → ждёшь минутку → бинго, первый перевод завершён.
           </p>
-          <p style="margin:-4px 0 12px;font-size:12.5px;line-height:1.45;color:var(--muted);">
+          <p class="note">
             *В первый раз может позвонить банк, чтобы удостовериться, что это ты: просто объясни, что переводишь сам себе на свой счёт в Беларуси ( так и есть ). Куда потом идут эти рубли — их не касается.
           </p>
 
@@ -2746,7 +2763,7 @@
         </div>
         <div class="step-body">
           <p>
-            Открывай Bitget Wallet → <strong>«Сканировать QR»</strong> → подтверждай платёж в USDT. Конвертация в местную валюту происходит на лету.
+            Открывай <strong class="step-key">Bitget Wallet</strong> → <strong class="step-key">Сканировать QR</strong> → подтверждай платёж в <strong class="step-key">USDT</strong>. Конвертация в местную валюту происходит на лету.
           </p>
           <div class="cashback-layout" style="margin-top:8px;">
             <div>
