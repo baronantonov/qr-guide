@@ -689,7 +689,7 @@
     /* Quick-nav route cards for different experience levels */
     .quick-nav {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 12px;
       margin: 0 auto 24px;
       max-width: 640px;
@@ -722,10 +722,22 @@
     .qn-chip:active {
       transform: scale(0.99);
     }
+    .qn-chip--amber {
+      border-color: rgba(245, 158, 11, 0.42);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.06));
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.1);
+    }
+    .qn-chip--amber .qn-title {
+      color: #fde68a;
+    }
+    .qn-chip--amber .qn-arrow {
+      color: #fbbf24;
+    }
     .qn-chip--amber:hover,
     .qn-chip--amber.is-open {
-      border-color: rgba(245, 158, 11, 0.48);
-      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.65);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(245, 158, 11, 0.09));
+      box-shadow: 0 14px 34px rgba(245, 158, 11, 0.18);
     }
     .qn-chip--cyan:hover {
       border-color: rgba(34, 211, 238, 0.42);
@@ -786,7 +798,7 @@
     }
     @media (max-width: 560px) {
       .quick-nav {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
         gap: 8px;
         margin: 0 auto 18px;
       }
@@ -2044,7 +2056,7 @@
         margin-bottom: 28px;
       }
       .quick-nav {
-        max-width: 740px;
+        max-width: 640px;
         gap: 16px;
         margin-bottom: 28px;
       }
@@ -2278,6 +2290,81 @@
       box-shadow: 0 6px 16px rgba(0, 240, 255, 0.22);
     }
 
+    /* Hero time & steps hook */
+    .hero-hook {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      max-width: 640px;
+      margin: 0 auto 18px;
+    }
+    .hh-card {
+      padding: 13px 14px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align: center;
+    }
+    .hh-setup {
+      border-color: rgba(34, 211, 238, 0.28);
+      background: rgba(34, 211, 238, 0.06);
+    }
+    .hh-repeat {
+      border-color: rgba(16, 185, 129, 0.34);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .hh-kicker {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .hh-big {
+      font-size: clamp(21px, 5.2vw, 29px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .hh-setup .hh-big { color: #a5f3fc; }
+    .hh-repeat .hh-big { color: #6ee7b7; }
+    .hh-meta {
+      font-size: var(--fs-sm);
+      color: var(--text-soft);
+      line-height: 1.3;
+    }
+    .hh-arrow {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1;
+    }
+    @media (max-width: 480px) {
+      .hero-hook {
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .hh-card {
+        padding: 11px 8px;
+      }
+      .hh-kicker {
+        font-size: 10px;
+        letter-spacing: 0.03em;
+      }
+      .hh-meta {
+        font-size: 11.5px;
+      }
+      .hh-arrow {
+        font-size: 16px;
+      }
+    }
+
     </style>
 </head>
 <body>
@@ -2348,26 +2435,32 @@
     <section class="hero">
       <div class="pill"><span class="pill-dot"></span>Обновлено · декабрь 2026</div>
       <h1>Оплата по QR за границей — без P2P и заморозок</h1>
+      <div class="hero-hook" aria-label="Сколько времени и шагов занимает настройка и обмен">
+        <div class="hh-card hh-setup">
+          <div class="hh-kicker">Настройка один раз</div>
+          <div class="hh-big">15–30 мин</div>
+          <div class="hh-meta"><strong>3 шага</strong> · KYC, кошелёк, адрес</div>
+        </div>
+        <div class="hh-arrow" aria-hidden="true">→</div>
+        <div class="hh-card hh-repeat">
+          <div class="hh-kicker">Потом каждый обмен</div>
+          <div class="hh-big">~3 мин</div>
+          <div class="hh-meta"><strong>2 шага</strong> · без ожиданий и чатов</div>
+        </div>
+      </div>
       <p class="hero-sub">
-        Пополняешь свой кошелёк с карты РФ — платишь по QR.
+        Пополняешь свой кошелёк с карты РФ — платишь по QR.<br />
+        <strong style="color:#6ee7b7;">Курс выгоднее, чем P2P на Bybit.</strong>
       </p>
-      <div class="quick-nav" aria-label="Быстрый выбор маршрута">
+      <div class="quick-nav" aria-label="База для новичков">
         <button class="qn-chip qn-chip--amber" type="button" id="qnBeginner" aria-expanded="false" aria-controls="beginnerBox">
           <span class="qn-ico"><svg class="ico ico-amber"><use href="#i-bulb"/></svg></span>
           <span class="qn-text">
-            <span class="qn-title">Нипанятна</span>
-            <span class="qn-sub">База для новичков</span>
+            <span class="qn-title">Крипта — нипанятна</span>
+            <span class="qn-sub">База криптообмена для новичков в 6 понятиях</span>
           </span>
           <span class="qn-arrow" aria-hidden="true">↓</span>
         </button>
-        <a class="qn-chip qn-chip--cyan" href="#prep">
-          <span class="qn-ico"><svg class="ico ico-cyan"><use href="#i-rocket"/></svg></span>
-          <span class="qn-text">
-            <span class="qn-title">Я в теме</span>
-            <span class="qn-sub">Сразу шаг 1</span>
-          </span>
-          <span class="qn-arrow" aria-hidden="true">→</span>
-        </a>
       </div>
 
       <details class="acc" id="beginnerBox" hidden style="max-width:640px;margin:-10px auto 22px;text-align:left;">
