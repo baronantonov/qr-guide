@@ -2004,7 +2004,7 @@
     @media (max-width: 780px) {
       .s3-wrap { gap: 6px; }
       .s3-nav { flex: 0 0 32px; width: 32px; height: 32px; font-size: 20px; }
-      #s3Frame { max-width: 248px; }
+      #s3Frame, #s4Frame { max-width: 248px; }
     }
 
     /* Desktop / laptop horizontal layout (leaves portrait mobile untouched) */
@@ -2154,7 +2154,8 @@
       .step-body:has(> .shot-single) .shot-single .phone-frame {
         max-width: 264px;
       }
-      .step-body:has(> .shot-single) #s3Frame {
+      .step-body:has(> .shot-single) #s3Frame,
+      .step-body:has(> .shot-single) #s4Frame {
         max-width: 264px;
       }
       .step-body:has(> .shot-single) .s3-nav {
@@ -2220,7 +2221,8 @@
       .step-body:has(> .shot-single) .shot-single .phone-frame {
         max-width: 278px;
       }
-      .step-body:has(> .shot-single) #s3Frame {
+      .step-body:has(> .shot-single) #s3Frame,
+      .step-body:has(> .shot-single) #s4Frame {
         max-width: 278px;
       }
     }
@@ -2690,16 +2692,41 @@
             </div>
           </details>
 
+          <p style="margin:0 0 12px;font-size:13.5px;line-height:1.5;color:var(--text-soft);">
+            <strong style="color:#a5f3fc;">Дальше в Multitransfer:</strong> Перевести → Беларусь → RUB → RUB → WhiteBird → заполняешь KYC один раз (ждать проверки не нужно — это только чтобы обменник узнал твой перевод) → вписываешь номер заказа → ждёшь минутку → бинго, первый перевод завершён.
+          </p>
+          <p style="margin:-4px 0 12px;font-size:12.5px;line-height:1.45;color:var(--muted);">
+            *В первый раз может позвонить банк, чтобы удостовериться, что это ты: просто объясни, что переводишь сам себе на свой счёт в Беларуси (так и есть). Куда потом идут эти рубли — их не касается.
+          </p>
+
           <div class="shot-single">
-            <div class="phone-frame" data-lightbox="assets/whitebird-web.jpg" data-caption="whitebird.io — обмен RUB в USDT (BEP-20) через Multitransfer с промокодом baronantonov">
-              <div class="phone-bezel">
-                <div class="phone-screen">
-                  <div class="phone-glare"></div>
-                  <img src="assets/whitebird-web.jpg" alt="WhiteBird сайт обмен через Multitransfer с промокодом baronantonov" loading="lazy" />
+            <div class="s3-wrap">
+              <button type="button" class="s3-nav prev" id="s4Prev" aria-label="Предыдущий скриншот">‹</button>
+              <div class="phone-frame" id="s4Frame" data-lightbox="assets/whitebird-web.jpg" data-caption="whitebird.io и Multitransfer — пошаговый обмен RUB в USDT">
+                <div class="phone-bezel">
+                  <div class="phone-screen">
+                    <div class="phone-glare"></div>
+                    <div class="s3-track" id="s4Track">
+                      <img src="assets/whitebird-web.jpg" alt="1/5: Заявка на whitebird.io с промокодом baronantonov" loading="lazy" />
+                      <img src="assets/step4-mt-1.jpg" alt="2/5: Multitransfer — кнопка Перевести" loading="lazy" />
+                      <img src="assets/step4-mt-2.jpg" alt="3/5: Выбор Беларуси и смена валюты с BYN на RUB" loading="lazy" />
+                      <img src="assets/step4-mt-3.jpg" alt="4/5: RUB → Whitebird (На счёт)" loading="lazy" />
+                      <img src="assets/step4-mt-4.jpg" alt="5/5: Заполнение KYC, номер заказа и оплата" loading="lazy" />
+                    </div>
+                  </div>
                 </div>
               </div>
+              <button type="button" class="s3-nav next" id="s4Next" aria-label="Следующий скриншот">›</button>
             </div>
-            <div class="shot-cap">Пример заполнения заявки с промокодом <code>baronantonov</code></div>
+            <div class="s3-dots" id="s4Dots" aria-label="Скриншоты шага 4">
+              <button type="button" class="s3-dot active" data-slide="0" aria-label="Слайд 1"></button>
+              <button type="button" class="s3-dot" data-slide="1" aria-label="Слайд 2"></button>
+              <button type="button" class="s3-dot" data-slide="2" aria-label="Слайд 3"></button>
+              <button type="button" class="s3-dot" data-slide="3" aria-label="Слайд 4"></button>
+              <button type="button" class="s3-dot" data-slide="4" aria-label="Слайд 5"></button>
+            </div>
+            <div class="shot-cap"><b id="s4Cap">1/5 · Заявка на WhiteBird с промокодом baronantonov</b></div>
+            <div class="s3-swipe-hint">Листай пальцем влево/вправо · нажми для увеличения</div>
           </div>
           <div class="promo-box" style="margin-top:14px;">
             <div class="promo-head"><svg class="ico ico-inline ico-green"><use href="#i-gift"/></svg>−50% на комиссию одного обмена · выходит ~1%</div>
@@ -3168,6 +3195,57 @@
       if (s3Prev) s3Prev.addEventListener("click", (e) => { e.stopPropagation(); goS3(s3Idx - 1); });
       if (s3Next) s3Next.addEventListener("click", (e) => { e.stopPropagation(); goS3(s3Idx + 1); });
       updateS3Ui(0);
+    }
+
+    // Swipeable Step 4 screenshot slider (WhiteBird + Multitransfer)
+    const s4Track = document.getElementById("s4Track");
+    const s4Frame = document.getElementById("s4Frame");
+    const s4Cap = document.getElementById("s4Cap");
+    const s4Prev = document.getElementById("s4Prev");
+    const s4Next = document.getElementById("s4Next");
+    const s4Dots = Array.from(document.querySelectorAll("#s4Dots .s3-dot"));
+    if (s4Track && s4Dots.length) {
+      const s4Slides = Array.from(s4Track.querySelectorAll("img"));
+      const s4Captions = [
+        "1/5 · Заявка на WhiteBird с промокодом baronantonov",
+        "2/5 · Multitransfer → жми «Перевести»",
+        "3/5 · Беларусь → RUB → поменяй BYN на RUB",
+        "4/5 · RUB → выбери «Whitebird · На счёт»",
+        "5/5 · KYC один раз → номер заказа → ждём минутку, готово!"
+      ];
+      let s4Idx = 0;
+      const updateS4Ui = (idx) => {
+        s4Idx = Math.max(0, Math.min(s4Slides.length - 1, idx));
+        s4Dots.forEach((d, i) => d.classList.toggle("active", i === s4Idx));
+        if (s4Cap) s4Cap.textContent = s4Captions[s4Idx];
+        if (s4Frame) s4Frame.setAttribute("data-lightbox", s4Slides[s4Idx].getAttribute("src"));
+        if (s4Prev) s4Prev.disabled = s4Idx === 0;
+        if (s4Next) s4Next.disabled = s4Idx === s4Slides.length - 1;
+      };
+      const goS4 = (idx) => {
+        const clamped = Math.max(0, Math.min(s4Slides.length - 1, idx));
+        s4Track.scrollTo({ left: clamped * s4Track.clientWidth, behavior: "smooth" });
+        updateS4Ui(clamped);
+      };
+      let s4Raf = null;
+      s4Track.addEventListener("scroll", () => {
+        if (s4Raf) return;
+        s4Raf = requestAnimationFrame(() => {
+          s4Raf = null;
+          if (!s4Track.clientWidth) return;
+          const idx = Math.round(s4Track.scrollLeft / s4Track.clientWidth);
+          if (idx !== s4Idx) updateS4Ui(idx);
+        });
+      }, { passive: true });
+      s4Dots.forEach((dot) => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goS4(Number(dot.getAttribute("data-slide")));
+        });
+      });
+      if (s4Prev) s4Prev.addEventListener("click", (e) => { e.stopPropagation(); goS4(s4Idx - 1); });
+      if (s4Next) s4Next.addEventListener("click", (e) => { e.stopPropagation(); goS4(s4Idx + 1); });
+      updateS4Ui(0);
     }
 
     // Toggle inline "База для новичка" spoiler right under quick-nav buttons
