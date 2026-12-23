@@ -39,6 +39,15 @@
       --red: #f43f5e;
       --radius: 20px;
       --radius-lg: 26px;
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --fs-xs: 11.5px;
+      --fs-sm: 12.5px;
+      --fs-md: 13.5px;
+      --fs-base: 15px;
+      --fs-lg: 17px;
+      --fs-xl: 22px;
       --shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
     }
 
@@ -189,7 +198,7 @@
       padding: 12px 22px;
       border-radius: 15px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: var(--fs-base);
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none !important;
@@ -237,7 +246,7 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: var(--fs-xs);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -416,8 +425,8 @@
       padding: 13px 10px;
       text-align: center;
     }
-    .stat-val { font-size: 17px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
-    .stat-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .stat-val { font-size: var(--fs-lg); font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .stat-lbl { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
 
     /* Section headings — standardized 4/8px spacing scale */
     .section-head {
@@ -425,7 +434,7 @@
       scroll-margin-top: 72px;
     }
     .eyebrow {
-      font-size: 11.5px;
+      font-size: var(--fs-xs);
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.09em;
@@ -474,7 +483,7 @@
       align-items: center;
       gap: 7px;
       padding: 7px 10px;
-      border-radius: 10px;
+      border-radius: var(--r-sm);
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 13px;
@@ -482,7 +491,7 @@
       color: #fff;
     }
     .chip .cc {
-      font-size: 11.5px;
+      font-size: var(--fs-xs);
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 5px;
@@ -495,7 +504,7 @@
       color: #6ee7b7;
     }
     .th-note {
-      font-size: 12.5px;
+      font-size: var(--fs-sm);
       color: #fcd34d;
       background: rgba(245, 158, 11, 0.1);
       border: 1px solid rgba(245, 158, 11, 0.28);
@@ -669,12 +678,12 @@
     }
     .faq-inner details.acc summary {
       padding: 12px 4px;
-      font-size: 13.5px;
+      font-size: var(--fs-md);
       min-height: 44px;
     }
     .faq-inner .acc-body {
       padding: 0 4px 13px;
-      font-size: 13.5px;
+      font-size: var(--fs-md);
     }
 
     /* Quick-nav route cards for different experience levels */
@@ -692,7 +701,7 @@
       gap: 12px;
       width: 100%;
       padding: 14px 16px;
-      border-radius: 18px;
+      border-radius: var(--r-lg);
       background: var(--surface);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -758,7 +767,7 @@
       line-height: 1.25;
     }
     .qn-sub {
-      font-size: 12.5px;
+      font-size: var(--fs-sm);
       font-weight: 500;
       color: var(--muted);
       line-height: 1.3;
@@ -784,7 +793,7 @@
       .qn-chip {
         padding: 10px 10px;
         gap: 8px;
-        border-radius: 14px;
+        border-radius: var(--r-md);
       }
       .qn-ico {
         flex-basis: 30px;
@@ -793,7 +802,7 @@
         border-radius: 9px;
       }
       .qn-ico .ico { width: 16px; height: 16px; }
-      .qn-title { font-size: 13.5px; }
+      .qn-title { font-size: var(--fs-md); }
       .qn-sub { font-size: 11px; }
       .qn-arrow { display: none; }
     }
@@ -860,7 +869,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 17px;
+      font-size: var(--fs-lg);
       color: #fff;
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.3), rgba(99, 102, 241, 0.4));
       border: 1px solid rgba(34, 211, 238, 0.55);
@@ -947,7 +956,7 @@
     .promo-box {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 14px;
+      border-radius: var(--r-md);
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(34, 211, 238, 0.08));
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
@@ -968,24 +977,24 @@
       gap: 10px;
       background: rgba(0, 0, 0, 0.3);
       border: 1px dashed rgba(255, 255, 255, 0.22);
-      border-radius: 10px;
+      border-radius: var(--r-sm);
       padding: 5px 6px 5px 11px;
     }
     .promo-row .copy-btn {
       min-height: 34px;
       padding: 5px 12px;
-      font-size: 12.5px;
+      font-size: var(--fs-sm);
     }
     .promo-code {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 15px;
+      font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: var(--fs-base);
       font-weight: 700;
       color: #fff;
     }
     .copy-btn {
       min-height: 44px;
       padding: 8px 16px;
-      border-radius: 10px;
+      border-radius: var(--r-sm);
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.1);
       color: #fff;
@@ -1063,7 +1072,7 @@
       white-space: nowrap;
     }
     .pay-tag.muted { background: rgba(255, 255, 255, 0.08); color: var(--text-soft); }
-    .pay-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .pay-desc { font-size: var(--fs-sm); color: var(--muted); line-height: 1.45; }
 
     /* Realistic flagship smartphone mockup */
     .shot-single {
@@ -1151,7 +1160,7 @@
       align-items: center;
       gap: 4px;
       margin-left: 6px;
-      font-size: 11.5px;
+      font-size: var(--fs-xs);
       font-weight: 600;
       color: var(--cyan);
       cursor: pointer;
@@ -1163,7 +1172,7 @@
     }
     .shot-cap {
       text-align: center;
-      font-size: 12.5px;
+      font-size: var(--fs-sm);
       color: var(--muted);
       margin-top: 12px;
     }
@@ -1171,7 +1180,7 @@
     .swipe-hint {
       display: none;
       text-align: center;
-      font-size: 11.5px;
+      font-size: var(--fs-xs);
       color: var(--muted);
       margin-bottom: 4px;
     }
@@ -1247,7 +1256,7 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(15, 20, 32, 0.9);
       color: #fff;
-      font-size: 22px;
+      font-size: var(--fs-xl);
       cursor: pointer;
     }
 
@@ -1262,7 +1271,7 @@
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.96);
       color: #03150e;
-      font-size: 13.5px;
+      font-size: var(--fs-md);
       font-weight: 800;
       white-space: nowrap;
       max-width: calc(100vw - 32px);
@@ -1302,7 +1311,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
+      border-radius: var(--r-sm);
       padding: 4px;
       margin: 0 auto 6px;
       width: 34px;
@@ -1457,7 +1466,7 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 12.5px;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: #f1f5f9;
       line-height: 1.2;
@@ -1545,7 +1554,7 @@
       .hero { padding: 12px 0 4px; }
       .pill { padding: 5px 12px; font-size: 11px; margin-bottom: 12px; }
       h1 { font-size: clamp(24px, 6.4vw, 31px); line-height: 1.14; margin-bottom: 10px; }
-      .hero-sub { font-size: 13.5px; line-height: 1.48; margin-bottom: 16px; }
+      .hero-sub { font-size: var(--fs-md); line-height: 1.48; margin-bottom: 16px; }
       .hero-cta { gap: 8px; margin-bottom: 16px; }
       .hero-cta .btn { width: 100%; min-height: 46px; padding: 11px 18px; font-size: 14px; }
 
@@ -1570,21 +1579,21 @@
 
       .section-head { margin: 36px 0 16px; }
       .eyebrow { font-size: 11px; margin-bottom: 6px; }
-      h2 { font-size: 20.5px; line-height: 1.22; margin-bottom: 8px; }
-      .section-sub { font-size: 13.5px; line-height: 1.55; }
+      h2 { Ppx; line-height: 1.22; margin-bottom: 8px; }
+      .section-sub { font-size: var(--fs-md); line-height: 1.55; }
 
-      .panel { padding: 14px 12px; border-radius: 18px; }
+      .panel { padding: 14px 12px; border-radius: var(--r-lg); }
       .check-grid, .terms-mini, .pay-grid { grid-template-columns: 1fr; gap: 10px; }
       .checklist { gap: 8px; }
       .checklist li { font-size: 13px; gap: 8px; }
 
       /* Quieter, tighter optional spoilers on mobile */
       .accordion { gap: 8px; margin-top: 10px; }
-      details.acc { border-radius: 14px; }
+      details.acc { border-radius: var(--r-md); }
       details.acc summary {
         padding: 11px 13px;
         min-height: 44px;
-        font-size: 13.5px;
+        font-size: var(--fs-md);
       }
       .acc-body { padding: 0 13px 13px; font-size: 13px; line-height: 1.5; }
 
@@ -1603,7 +1612,7 @@
         column-gap: 7px;
         row-gap: 1px;
         padding: 8px 9px;
-        font-size: 12.5px;
+        font-size: var(--fs-sm);
         line-height: 1.18;
       }
       .chip .qr-logo,
@@ -1618,7 +1627,7 @@
 
       /* Compact QR pills inside Step 5 */
       .qr-strip { gap: 6px; margin: 8px 0 10px; }
-      .qr-pill { padding: 5px 8px; font-size: 11.5px; gap: 5px; }
+      .qr-pill { padding: 5px 8px; font-size: var(--fs-xs); gap: 5px; }
       .qr-pill .qr-logo { width: 17px; height: 17px; }
 
       /* Fit comparison table cleanly inside mobile width (zero mid-word breaks) */
@@ -1626,7 +1635,7 @@
         min-width: 0;
         width: 100%;
         table-layout: fixed;
-        font-size: 12.5px;
+        font-size: var(--fs-sm);
       }
       .cmp-table th {
         font-size: 11px;
@@ -1662,12 +1671,12 @@
       .timeline { gap: 12px; }
       .step {
         padding: 15px 13px;
-        border-radius: 18px;
+        border-radius: var(--r-lg);
       }
       .step-head { gap: 10px; margin-bottom: 12px; }
-      .step-num { flex: 0 0 34px; width: 34px; height: 34px; font-size: 15px; border-radius: 11px; }
+      .step-num { flex: 0 0 34px; width: 34px; height: 34px; font-size: var(--fs-base); border-radius: 11px; }
       .step-head h3 {
-        font-size: 17px;
+        font-size: var(--fs-lg);
         line-height: 1.22;
         margin: 0;
       }
@@ -1681,9 +1690,9 @@
       .step-list li { font-size: 13px; line-height: 1.52; }
       .promo-code { font-size: 14.5px; }
       .promo-box { padding: 11px 12px; margin-top: 10px; }
-      .promo-head { font-size: 12.5px; }
-      .alert { padding: 11px 12px; font-size: 12.5px; }
-      .shot-cap { font-size: 11.5px; margin-top: 8px; }
+      .promo-head { font-size: var(--fs-sm); }
+      .alert { padding: 11px 12px; font-size: var(--fs-sm); }
+      .shot-cap { font-size: var(--fs-xs); margin-top: 8px; }
       .phone-frame { max-width: 248px; }
     }
     /* === UNIFIED TYPOGRAPHIC GRADE SYSTEM === */
@@ -1760,7 +1769,7 @@
         margin-bottom: 10px !important;
       }
       .step-head h3 {
-        font-size: 17px;
+        font-size: var(--fs-lg);
         font-weight: 800;
         line-height: 1.22;
       }
@@ -1862,7 +1871,7 @@
       line-height: 1.2;
     }
     .pwa-sub {
-      font-size: 12.5px;
+      font-size: var(--fs-sm);
       color: var(--muted);
       margin-top: 2px;
     }
@@ -1890,7 +1899,7 @@
       margin-top: 10px;
     }
     .pwa-card-title {
-      font-size: 13.5px;
+      font-size: var(--fs-md);
       font-weight: 800;
       color: #67e8f9;
       margin-bottom: 8px;
@@ -1997,7 +2006,7 @@
     }
     .s3-swipe-hint {
       text-align: center;
-      font-size: 11.5px;
+      font-size: var(--fs-xs);
       color: var(--muted);
       margin-top: 4px;
     }
@@ -2043,7 +2052,7 @@
         padding: 16px 20px;
       }
       .qn-title { font-size: 16px; }
-      .qn-sub { font-size: 13.5px; }
+      .qn-sub { font-size: var(--fs-md); }
 
       .flow-card {
         max-width: 980px;
@@ -2052,7 +2061,7 @@
         padding: 26px 32px;
       }
       .flow-label { font-size: 13px; margin-bottom: 18px; }
-      .flow-node .ico-node { width: 48px; height: 48px; border-radius: 14px; margin-bottom: 8px; }
+      .flow-node .ico-node { width: 48px; height: 48px; border-radius: var(--r-md); margin-bottom: 8px; }
       .flow-node .ico-node .ico { width: 22px; height: 22px; }
       .flow-node .title { font-size: 15.5px; }
       .flow-node .sub { font-size: 13px; }
@@ -2064,7 +2073,7 @@
       .panel {
         padding: 24px 26px;
       }
-      .panel strong { font-size: 16.5px; }
+      .panel strong { font-size: var(--fs-lg); }
       .country-chips {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2117,7 +2126,7 @@
         margin-bottom: 18px;
       }
       .step-head h3 {
-        font-size: 22px;
+        font-size: var(--fs-xl);
       }
       .step-body {
         font-size: 15.5px;
@@ -2167,7 +2176,7 @@
       .step-body:has(> .shot-single) .shot-cap {
         max-width: 280px;
         text-align: center;
-        font-size: 12.5px;
+        font-size: var(--fs-sm);
         line-height: 1.4;
       }
       .step-body:has(> .shot-single) .s3-swipe-hint {
@@ -2199,7 +2208,7 @@
         margin-bottom: 10px !important;
       }
       .cashback-layout .step-list {
-        font-size: 15px !important;
+        font-size: var(--fs-base) !important;
         line-height: 1.6;
       }
       .cb-phone {
@@ -2227,7 +2236,7 @@
       }
     }
 
-    /* Unified step instruction keys & footnote style */
+    /* Unified step instruction keys, callouts & footnotes */
     .step-key {
       color: #a5f3fc;
       font-weight: 700;
@@ -2235,13 +2244,38 @@
     .note {
       display: inline-block;
       margin-top: 4px;
-      font-size: 12.5px;
+      font-size: var(--fs-sm);
       line-height: 1.45;
       color: var(--muted);
     }
     p.note {
       display: block;
       margin: -4px 0 12px;
+    }
+    .info-box {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      background: rgba(34, 211, 238, 0.06);
+      font-size: var(--fs-md);
+      line-height: 1.45;
+      color: var(--text-soft);
+    }
+    .info-box > strong:first-child {
+      color: #a5f3fc;
+    }
+    .promo-sub {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: var(--fs-xs);
+    }
+    .btn-cta-w {
+      width: 100%;
+      max-width: 340px;
+    }
+    .wb-glow {
+      box-shadow: 0 6px 16px rgba(0, 240, 255, 0.22);
     }
 
     </style>
@@ -2384,7 +2418,7 @@
           </div>
           <div class="flow-arrow">→</div>
           <div class="flow-node">
-            <span class="ico-node wb-node" style="box-shadow:0 6px 16px rgba(0,240,255,0.22);"><img src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" /></span>
+            <span class="ico-node wb-node wb-glow"><img src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" /></span>
             <div class="title">Bitget Wallet</div>
             <div class="sub">BEP-20 ~0% газ</div>
           </div>
@@ -2400,9 +2434,9 @@
       <!-- 3. WHY NOT P2P -->
       <div class="accordion reveal" id="compare" style="margin-top:0;text-align:left;">
         <details class="acc">
-          <summary><span class="acc-head-left"><span class="wb-mark" style="width:22px;height:22px;border-radius:6px;"><img src="assets/whitebird-favicon.png" alt="WhiteBird" /></span>Почему WhiteBird + BitgetWallet</span><span class="info-tag cyan">сравнение</span></summary>
+          <summary><span class="acc-head-left"><span class="wb-mark" style="width:22px;height:22px;border-radius:6px;"><img src="assets/whitebird-favicon.png" alt="WhiteBird" /></span>Почему WhiteBird + Bitget Wallet</span><span class="info-tag cyan">сравнение</span></summary>
           <div class="acc-body">
-            <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-soft);"><strong>WhiteBird</strong> — регулируемый криптообменник в СНГ, резидент ПВТ Беларуси. Официальные платёжные шлюзы вместо переводов физлицам.</p>
+            <p style="margin:0 0 10px;"><strong>WhiteBird</strong> — регулируемый криптообменник в СНГ, резидент ПВТ Беларуси. Официальные платёжные шлюзы вместо переводов физлицам.</p>
             <div class="table-wrap" style="margin:-2px -4px 12px;">
               <table class="cmp-table">
                 <thead>
@@ -2507,7 +2541,7 @@
             <div class="shot-cap">Форма регистрации на whitebird.io ( код страны меняется с +375 на +7 )</div>
           </div>
           <p style="margin-top:14px;">
-            <a class="btn btn-primary" href="https://whitebird.io/signup?refid=P3SmMhf8udW53q" target="_blank" rel="noopener" style="width:100%;max-width:340px;"><img class="btn-logo" src="assets/whitebird-favicon.png" alt="WhiteBird" />Открыть WhiteBird →</a>
+            <a class="btn btn-primary btn-cta-w" href="https://whitebird.io/signup?refid=P3SmMhf8udW53q" target="_blank" rel="noopener"><img class="btn-logo" src="assets/whitebird-favicon.png" alt="WhiteBird" />Открыть WhiteBird →</a>
           </p>
         </div>
       </article>
@@ -2540,10 +2574,10 @@
             <div class="shot-cap">Жми «Continue with Google» — код baronantonov привяжется сам</div>
           </div>
           <p style="margin-top:14px;">
-            <a class="btn btn-primary" href="https://web3.bitget.com/share/1W45GU" target="_blank" rel="noopener" style="width:100%;max-width:340px;"><img class="btn-logo" src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" />Создать Bitget Wallet →</a>
+            <a class="btn btn-primary btn-cta-w" href="https://web3.bitget.com/share/1W45GU" target="_blank" rel="noopener"><img class="btn-logo" src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" />Создать Bitget Wallet →</a>
           </p>
           <div class="promo-box cyan">
-            <div class="promo-head"><svg class="ico ico-inline ico-cyan"><use href="#i-card"/></svg>До 20 USDT за Visa <span style="font-weight:500;color:var(--muted);font-size:11.5px;">· если есть иностранный ID / ВНЖ</span></div>
+            <div class="promo-head"><svg class="ico ico-inline ico-cyan"><use href="#i-card"/></svg>До 20 USDT за Visa <span class="promo-sub">· если есть иностранный ID / ВНЖ</span></div>
             <div class="promo-row">
               <span class="promo-code">baronantonov</span>
               <button class="copy-btn" type="button" data-copy="baronantonov">Копировать</button>
@@ -2654,8 +2688,8 @@
         <div class="step-body">
           <p>Выбирай: <strong class="step-key">RUB</strong> → <strong class="step-key">Multitransfer</strong> → <strong class="step-key">USDT / Tether</strong> → сеть <strong class="step-key">BNB Smart Chain · BEP-20</strong> → <strong class="step-key">Внешний адрес</strong> и вставляй скопированный адрес.</p>
 
-          <p style="margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(34,211,238,0.28);background:rgba(34,211,238,0.06);font-size:13px;line-height:1.45;color:var(--text-soft);">
-            <strong style="color:#a5f3fc;">Важно при первом переводе:</strong> шлюз <strong>Multitransfer</strong> тоже попросит пройти базовый KYC по <strong>паспорту РФ</strong> прямо в процессе оплаты. При повторных переводах с того же устройства заполнять заново не нужно.
+          <p class="info-box">
+            <strong>Важно при первом переводе:</strong> шлюз <strong>Multitransfer</strong> тоже попросит пройти базовый KYC по <strong>паспорту РФ</strong> прямо в процессе оплаты. При повторных переводах с того же устройства заполнять заново не нужно.
           </p>
 
           <details class="acc" style="margin:0 0 12px;">
@@ -2703,7 +2737,7 @@
                   <div class="pay-desc"><strong>Лимиты:</strong> от 1 000 ₽ · до <strong>500 000 ₽</strong> за операцию/день · до <strong>15 000 000 ₽</strong> в месяц. 24/7 — работает и на сайте по QR, и в Telegram Mini App по ссылке.</div>
                 </div>
               </div>
-              <p style="font-size:12.5px;color:var(--muted);margin:0;">
+              <p class="note" style="margin:0;">
                 * Если нужного метода нет на экране быстрого обмена — сначала пополни <strong>электронный рублёвый счёт</strong> внутри сервиса, а затем обменяй на USDT.
               </p>
             </div>
@@ -2727,7 +2761,7 @@
                       <img src="assets/whitebird-web.jpg" alt="1/5: Заявка на whitebird.io с промокодом baronantonov" loading="lazy" />
                       <img src="assets/step4-mt-1.jpg" alt="2/5: Multitransfer — кнопка Перевести" loading="lazy" />
                       <img src="assets/step4-mt-2.jpg" alt="3/5: Выбор Беларуси и смена валюты с BYN на RUB" loading="lazy" />
-                      <img src="assets/step4-mt-3.jpg" alt="4/5: RUB → Whitebird ( На счёт )" loading="lazy" />
+                      <img src="assets/step4-mt-3.jpg" alt="4/5: RUB → WhiteBird ( На счёт )" loading="lazy" />
                       <img src="assets/step4-mt-4.jpg" alt="5/5: Заполнение KYC, номер заказа и оплата" loading="lazy" />
                     </div>
                   </div>
@@ -2751,7 +2785,7 @@
               <span class="promo-code">baronantonov</span>
               <button class="copy-btn" type="button" data-copy="baronantonov">Копировать</button>
             </div>
-            <div style="margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.45;">На первый тестовый обмен возьми <code>START</code> — он работает только один раз, а <code>baronantonov</code> прибереги на сумму покрупнее.</div>
+            <div class="note" style="margin-top:8px;">На первый тестовый обмен возьми <code>START</code> — он работает только один раз, а <code>baronantonov</code> прибереги на сумму покрупнее.</div>
           </div>
         </div>
       </article>
@@ -2768,7 +2802,7 @@
           <div class="cashback-layout" style="margin-top:8px;">
             <div>
               <div class="promo-head" style="margin-bottom:6px;align-items:center;"><svg class="ico ico-inline ico-green"><use href="#i-gift"/></svg>Кэшбэк-эйрдропы за QR</div>
-              <ul class="step-list" style="margin:0;font-size:13.5px;color:var(--text-soft);">
+              <ul class="step-list" style="margin:0;">
                 <li>Случайные эйрдропы за QR-оплату: обычно <strong>$0,01–$5</strong>, потолок по акциям — <strong>до $100</strong>.</li>
                 <li>Бывает больше чека: кофе за <strong>$1,2</strong> → прилетало <strong>$2</strong>. В месяц выходило ~<strong>$27</strong>.</li>
               </ul>
@@ -2799,7 +2833,7 @@
 
     <!-- BONUS: BITGET WALLET FEATURES -->
     <div class="section-head reveal" id="extras">
-      <h2><span class="wb-mark" style="box-shadow:0 6px 16px rgba(0,240,255,0.22);"><img src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" /></span>6 фишек Bitget Wallet</h2>
+      <h2><span class="wb-mark wb-glow"><img src="assets/bitget-wallet-logo.png" alt="Bitget Wallet" /></span>6 фишек Bitget Wallet</h2>
     </div>
 
     <div class="accordion reveal" style="margin-top:0;">
@@ -3227,7 +3261,7 @@
         "1/5 · Заявка на WhiteBird с промокодом baronantonov",
         "2/5 · Multitransfer → жми «Перевести»",
         "3/5 · Беларусь → RUB → поменяй BYN на RUB",
-        "4/5 · RUB → выбери «Whitebird · На счёт»",
+        "4/5 · RUB → выбери «WhiteBird · На счёт»",
         "5/5 · KYC один раз → номер заказа → ждём минутку, готово!"
       ];
       let s4Idx = 0;
